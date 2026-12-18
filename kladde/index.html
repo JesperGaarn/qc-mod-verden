@@ -390,7 +390,7 @@ function shop(tab='g',pos=0){const w=mk('div','cards wide'),[name,cur,L]=CAT[tab
 function gearIcon(k){if(k==='vest'){poly(INK,18,8,34,4,50,8,54,40,14,40);poly('#ff8a2f',20,10,34,7,48,10,51,38,17,38);rr(17,22,34,4,0,'#eef4ff');rr(17,31,34,4,0,'#eef4ff');poly(INK,29,7,34,20,39,7);poly('#3a1638',31,8,34,16,37,8)}
  else if(k==='zci'){rr(12,8,44,32,5,INK);rr(14,10,40,28,4,'#eef4ff');rr(14,10,40,8,0,'#2f63a0');txt('ZCI',34,14.5,9,'#fff');for(let i=0;i<3;i++)rr(19,22+i*5,i==2?18:30,2.4,1,'#9aa3b5');el(46,32,5,5,'#e5484d');el(46,32,3,3,SUN)}
  else{const h=(c,z)=>{g.fillStyle=c;g.beginPath();g.moveTo(34,24+15*z);g.bezierCurveTo(34-22*z,24-2*z,34-14*z,24-18*z,34,24-8*z);g.bezierCurveTo(34+14*z,24-18*z,34+22*z,24-2*z,34,24+15*z);g.fill()};h(INK,1.18);h('#f2545b',1);poly(SUN,36,10,28,26,34,26,30,38,41,20,35,20)}}
-const tIcon=(i,x,y,sz)=>{const m=S.mode,z=S.pos;S.mode='icon';S.pos=i<3?0:3;tool(i%3,x,y,sz,false);S.mode=m;S.pos=z};
+const tIcon=(i,x,y,sz)=>{const m=S.mode,z=S.pos;S.mode='icon';S.pos=i<3?0:99;tool(i%3,x,y,sz,false);S.mode=m;S.pos=z};
 const canMake=k=>!SHOP.gear.includes(k)&&CRAFT[k].c.every((n,i)=>SHOP.mat[i]>=n);
 function invRow(){const inv=mk('div','inv');SHOP.mat.forEach((n,i)=>{const e=mk('span','');e.append(icon(26,24,()=>tIcon(i,13,13,.62)),mk('b','',n));e.title=MATN()[i];inv.append(e)});return inv}
 const topBack=()=>{const b=$('back');b.hidden=false;b.onclick=()=>{wake();menu()}};
