@@ -401,7 +401,7 @@ function figure(){const w=document.createElement('div'),c=document.createElement
  for(const k in LOOK){const r=document.createElement('div'),a=document.createElement('button'),t=document.createElement('span'),b=document.createElement('button'),L=LOOK[k],u=()=>{t.textContent=L.t+': '+L.o[ME[k]][0];pv()};a.textContent='‹';b.textContent='›';a.ariaLabel=L.t+' forrige';b.ariaLabel=L.t+' næste';
   const go=n=>()=>{ME[k]=(ME[k]+n+L.o.length)%L.o.length;store.set('qcMe',ME);u()};a.onclick=go(-1);b.onclick=go(1);r.append(a,t,b);o.append(r);u()}
  w.append(c,o);show('Din figur','',[btn('Færdig',menu)],w,'menu')}
-const SB={url:'',key:''},ONLINE=()=>!!(SB.url&&SB.key),
+const SB={url:'https://tflbcgnjmoohccjrvbnz.supabase.co',key:'sb_publishable_sN6TeBz37nmU1KhrHTLVSg_bp9YlfIi'},ONLINE=()=>!!(SB.url&&SB.key),
  sbReq=(q,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);return fetch(SB.url+'/rest/v1/'+q,{...o,signal:c.signal,headers:{apikey:SB.key,...(SB.key.startsWith('eyJ')?{Authorization:'Bearer '+SB.key}:{}),'Content-Type':'application/json',...(o.headers||{})}}).then(x=>{clearTimeout(t);if(!x.ok)throw new Error(x.status);return o.method?null:x.json()})},
  sbSend=row=>{if(!ONLINE())return;const p=store.get('qcPend',[]),q=Array.isArray(p)?p:[];if(row)q.push(row);store.set('qcPend',q.slice(-10));const go=()=>{const a=store.get('qcPend',[]);if(!a.length)return;sbReq('scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(a[0])}).then(()=>{const b=store.get('qcPend',[]);b.shift();store.set('qcPend',b);go()}).catch(()=>{})};go()};
 const lvTxt=(l,v)=>(v?l>=7:false)?'Slog Piet':(v?l===6:l>=4)?'Slog JHH':'Bane '+(l+1);
