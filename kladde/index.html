@@ -170,7 +170,7 @@ function fresh(pos,boss,lvo){if(!boss)run.lvs={sg:0,hits:0,miss:0};if(SHOP.tag>0
  gear:boss?[]:L.g.map((a,i)=>({x:a[0],y:a[1],k:i%3})),stars:boss?[]:L.s.filter((a,i)=>!pot(i)).map(a=>({x:a[0],y:a[1]})),pots:boss?[]:L.s.map((a,i)=>({x:a[0],y:a[1],k:pot(i)})).filter(o=>o.k),
  bugs:boss?[]:L.b.map((x,i)=>({x,y:0,v:-(38+PS(pos)*6)*W().b,n:d.bug[i%d.bug.length],vy:0})).concat(L.f.map((a,i)=>({x:a[0],x0:a[0],y:a[1],y0:a[1],fly:1,v:-1,vy:0,n:d.bug[i%d.bug.length]}))),
  shots:[],waves:[],globs:[],fly:[],bits:[],pops:[],tears:[],tw:2,cw:pos===QS()?3:6,ci:0,rev:false,boss:null,cam:boss?L.A0-170:-60,shake:0,drop:1,tip:boss?0:3.2,zoom:S.zoom||0};
- S.auto=AUTO(d.kind);S.chase=lv===12;if(S.chase){S.left=999;S.tip=0;S.bandit={x:-250,y:0,vy:0,t:0,run:0,stun:0}}
+ S.auto=AUTO(d.kind)&&d.kind!=='skate';S.t3=d.kind==='skate'?t3Init():null;if(S.t3){S.L=t3Fake(S.t3);S.gear=[];S.stars=[];S.bugs=[];S.pots=[]}S.chase=lv===12;if(S.chase){S.left=999;S.tip=0;S.bandit={x:-250,y:0,vy:0,t:0,run:0,stun:0}}
  S.mm=!boss&&!S.chase&&!S.auto&&(run.w||1)>=3&&Math.random()<(window.QCMINI??[0,0,0,.35,.45,.55][run.w||1]);S.mmx=L.A0*rnd(.28,.55);
  off();hide()}
 const D0=i=>LV[i];
@@ -224,6 +224,7 @@ function step(d){
  for(const o of S.bits){o.x+=o.vx*d;o.y+=o.vy*d;o.vy+=700*d}
  if(S.mode==='dead'){S.end+=d;p.vy+=1300*d;p.y+=p.vy*d;if(S.end>1.5)lost();return}
  if(S.mode==='play'){S.left-=d;S.imm-=d;S.amm-=d;S.slow-=d;if(S.left<=0){S.left=0;die('time');return}if(S.left<10&&Math.ceil(S.left)!==Math.ceil(S.left+d))snd(880,880,.06)}
+ if(S.t3){t3Step(d,p);return}
  if(S.mode==='won'){S.end+=d;if(b)b.t+=d;p.vx=0;p.vy+=1500*d;p.y+=p.vy*d;if(p.y>=0){p.y=0;p.vy=-260}
   if(S.eaten.length&&S.end>.5&&Math.floor(S.end*6)!==Math.floor((S.end-d)*6)){const k=S.eaten.pop();S.bag.push(k);pop((b||p).x+rnd(-60,60),rnd(-150,-90),TYPES[k]+' reddet!',SUN);burst((b||p).x,-60,SUN,6);snd(500,1000,.12)}
   if(S.end>2.8&&!S.eaten.length)cleared();return}
@@ -359,6 +360,70 @@ function bossStep(d,b,p,L){
  S.pdrop-=d;if(S.pdrop<0&&!S.pots.length){S.pdrop=rnd(10,13);S.pots.push({x:spot(),y:-250,vy:0,k:Math.random()<.55?'im':'am'})}
  if(b.k==='jorgen'&&b.st!=='enter'){S.cdrop-=d;if(S.cdrop<0&&S.coins.length<4&&(b.cn|0)<15){b.cn=(b.cn|0)+1;S.cdrop=mad?1.5:1.9;S.coins.push({x:rnd(L.A0+30,L.A1-30),y:-250,vy:0})}}
  S.drop-=d;if(S.drop<0&&S.stars.length<2){S.drop=4.2;let x=rnd(L.A0+30,L.A1-30);if(Math.abs(x-b.x)<90)x=b.x<mid?rnd(L.A1-140,L.A1-30):rnd(L.A0+30,L.A0+140);S.stars.push({x,y:-250,vy:0})}}
+// ---- 3. person: skate inde i vingen
+const T3={LEN:540,PD:2.2,LW:1.0,FY:.8};
+function t3Init(){const o=[],it=[];let z=24,gi=0,si=0;const R=Math.random;
+ while(z<T3.LEN-18){const r=R();let free=[0,1,2];
+  if(r<.3){o.push({k:'fold',z});it.push({k:gi<9&&R()<.6?'g':'s',z,l:Math.floor(R()*3),hi:1})}
+  else if(r<.75){const n=R()<.35?2:1,ls=[0,1,2].sort(()=>R()-.5).slice(0,n);o.push({k:'delam',z,ls});free=[0,1,2].filter(l=>!ls.includes(l));it.push({k:'s',z:z+4,l:free[Math.floor(R()*free.length)],hi:0})}
+  else{const l=Math.floor(R()*3);o.push({k:'bub',z,l});it.push({k:'s',z,l:(l+1+Math.floor(R()*2))%3,hi:0})}
+  z+=Math.max(8.5,12.5-(run.w||1)*.5-z/T3.LEN*2)+R()*3+(o[o.length-1].ls&&o[o.length-1].ls.length>1?2:0)}
+ // fordel værktøj og stjerner/potions efter samme mønster som de andre baner
+ const pick=it.slice().sort(()=>R()-.5);let g=0,s=0;for(const q of pick){if(g<9&&(q.k==='g'||s>=12)){q.k='g';q.t=g%3;g++}else if(s<12){q.k=s%6===3?'im':s%6===5?'am':'s';s++}else q.k=null}
+ return{z:0,lane:1,x:0,jy:0,jv:0,pl:0,pr:0,cd:0,o,it:it.filter(q=>q.k),beam:0,bx:0,msg:[],n9:g,ns:s}}
+function t3Fake(t){return{g:Array(t.n9).fill(0),s:Array(t.ns).fill(0),b:[],f:t.o.filter(q=>q.k==='bub'),A0:0,A1:0,ground:[],plat:[],z:[]}}
+function t3Msg(t,s,c=PAPER){t.msg.push({s,c,t:0})}
+function t3Step(d,p){const t=S.t3;t.msg=t.msg.filter(m=>(m.t+=d)<1.2);t.beam-=d;
+ if(S.mode==='won'){S.end+=d;t.z+=d*6;if(S.end>2.2)cleared();return}
+ if(S.mode!=='play')return;p.inv-=d;
+ const k=keys,prog=t.z/T3.LEN,v=(13+7*prog)*W().f*(S.slow>0?.6:1)*(1+up('sko')*.04);
+ if(k.l&&!t.pl)t.lane=Math.max(0,t.lane-1);if(k.r&&!t.pr)t.lane=Math.min(2,t.lane+1);t.pl=k.l;t.pr=k.r;
+ t.x+=((t.lane-1)*T3.LW-t.x)*Math.min(1,d*14);
+ if(buf>0&&t.jy<=0){t.jv=4.3;buf=0;snd(300,620,.13,'square',.035)}buf-=d;
+ if(t.jy>0||t.jv>0){t.jv-=11*d;t.jy+=t.jv*d;if(t.jy<=0){t.jy=0;t.jv=0}}
+ t.cd-=d;if(k.t&&t.cd<=0){t.cd=S.amm>0?.18:.42-up('fart')*.06;const tg=t.o.find(q=>q.k==='bub'&&!q.dead&&q.l===t.lane&&q.z-(t.z+T3.PD)>0&&q.z-(t.z+T3.PD)<20);t.beam=.14;t.bl=t.lane;snd(rnd(700,850),380,.07,'sine',.07);
+  if(tg){tg.dead=1;S.kills++;t.bz=tg.z;t3Msg(t,'Luftlomme fundet!','#9fd0ff');snd(400,150,.14)}else{t.bz=t.z+T3.PD+20;if(run.lvs)run.lvs.miss=(run.lvs.miss|0)+1}}
+ const z0=t.z+T3.PD;t.z+=v*d;const z1=t.z+T3.PD;
+ for(const q of t.o)if(!q.done&&!q.dead&&q.z>z0-.01&&q.z<=z1){q.done=1;let hit=false;
+  if(q.k==='fold')hit=t.jy<.2;else if(q.k==='delam')hit=q.ls.includes(t.lane)&&Math.abs(t.x-(t.lane-1)*T3.LW)<.6;else if(q.k==='bub')hit=q.l===t.lane&&t.jy>.42;
+  if(hit){const was=p.inv;hurt('bug');if(was<=0&&!(S.imm>0))t3Msg(t,{fold:'Av! En fold!',delam:'Delaminering!',bub:'Luftlomme i hovedet!'}[q.k],'#ff8a7a')}}
+ for(const q of t.it)if(!q.got&&q.z>z0-.6&&q.z<=z1+.6&&q.l===t.lane&&(q.hi?t.jy>.35:t.jy<.5)){q.got=1;
+  if(q.k==='g'){S.bag.push(q.t);t3Msg(t,'+ '+TYPES[q.t],SUN);snd(520,880,.14)}else if(q.k==='s'){S.te++;run.st++;if(run.lvs)run.lvs.sg++;snd(900,1500,.1)}else{potion(q.k)}}
+ if(S.mode==='play'&&t.z+T3.PD>=T3.LEN){S.mode='won';S.end=0;snd(600,1200,.4,'triangle',.08);t3Msg(t,'Banen klaret!',SUN)}}
+function t3Draw(gy){const p=S.p,t=S.t3,W2=vw/2,hy=vh*.4,f=vh*.78,cz=t.z,prog=t.z/T3.LEN,sh=calm?0:S.shake*10,ox=rnd(-sh,sh),oy=rnd(-sh,sh);
+ const P=(X,Y,dz)=>[W2+ox+(X-t.x*.35)*f/dz,hy+oy+Y*f/dz],fog=(c,dz)=>{const a=Math.min(1,dz/55);return c.map((v,i)=>Math.round(v*(1-a)+[34,28,18][i]*a))},rgb=c=>'rgb('+c.join(',')+')';
+ g.fillStyle='#221c12';g.fillRect(0,0,vw,vh);const far=P(0,-.1,60);el(far[0],far[1],60,34,'#4a3e28');el(far[0],far[1],26,15,'#6a5a3a');
+ const ell=(dz)=>{const c=P(0,-.1,dz),rx=2.5*f/dz,ry=1.35*f/dz;return[c[0],c[1],rx,ry]};
+ const step=2,base=Math.floor(cz/step)*step;
+ for(let zz=base+60;zz>cz+.6;zz-=step){const d1=zz-cz,d0=Math.max(.6,d1-step),[x1,y1,a1,b1]=ell(d1),[x0,y0,a0,b0]=ell(d0),odd=Math.floor(zz/step)%2;
+  g.fillStyle=rgb(fog(odd?[217,199,154]:[200,182,138],d1));g.beginPath();g.ellipse(x0,y0,a0,b0,0,0,Math.PI*2);g.moveTo(x1+a1,y1);g.ellipse(x1,y1,a1,b1,0,0,Math.PI*2);g.fill('evenodd');
+  const fl=[P(-1.75,T3.FY,d1),P(1.75,T3.FY,d1),P(1.75,T3.FY,d0),P(-1.75,T3.FY,d0)];g.fillStyle=rgb(fog(odd?[150,132,96]:[138,120,86],d1));g.beginPath();fl.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.fill();
+  for(const lx of[-.5,.5]){const b=P(lx*T3.LW,T3.FY,d0),a2=P(lx*T3.LW,T3.FY,d1);g.strokeStyle=rgb(fog([240,220,170],d1));g.lineWidth=Math.max(1,3/d0*2);g.beginPath();g.moveTo(a2[0],a2[1]);g.lineTo(b[0],b[1]);g.stroke()}
+  if(Math.floor(zz/step)%6===0){for(const sx of[-1,1]){const tp=P(sx*2.05,-1.05,d1),bt=P(sx*1.75,T3.FY,d1),w=.22*f/d1;g.fillStyle=rgb(fog([120,98,66],d1));g.fillRect(Math.min(tp[0],bt[0])-w/2,tp[1],w,bt[1]-tp[1])}}
+  if(Math.floor(zz/step)%4===2){const l=P(0,-1.3,d1);el(l[0],l[1],.35*f/d1,.08*f/d1,rgb(fog([255,243,160],d1)));g.globalAlpha=.08;el(l[0],l[1]+.5*f/d1,1.2*f/d1,.6*f/d1,'#fff3a0');g.globalAlpha=1}}
+ // genstande og forhindringer, fjernest først
+ const all=[...t.o.filter(q=>!q.dead).map(q=>({...q,ob:1,ref:q})),...t.it.filter(q=>!q.got)].filter(q=>q.z-cz>T3.PD-.35&&q.z-cz<60).sort((a,b)=>b.z-a.z);
+ const drawPlayer=()=>{const pz=T3.PD,b=P(t.x,T3.FY,pz),s=f/pz/175,y=b[1]-t.jy*f/pz;if(p.inv>0&&S.mode==='play'&&Math.floor(T*14)%2)return[b[0],y];
+  el(b[0],b[1]+2,26*s*(1-Math.min(.5,t.jy)),6*s,'#00000055');at(b[0],y,s,()=>{const lean=((t.lane-1)*T3.LW-t.x)*.5;g.rotate(lean);
+   rr(-36,-10,72,12,6,INK);rr(-33,-8,66,7,4,'#e5484d');for(const q of[-26,26]){el(q,6,7,7,INK);el(q,6,4.5,4.5,'#eef4ff')}
+   limb(14,'#3d2a22',-10,-12,-12,-44);limb(14,'#3d2a22',10,-12,12,-44);rr(-26,-92,52,52,12,INK);rr(-23,-89,46,46,10,QC()?'#c9dc3f':'#ff7a2f');for(const yy of[-74,-58])rr(-23,yy,46,5,0,'#eef4ff');
+   limb(12,QC()?'#c9dc3f':'#ff7a2f',-22,-82,-40,-62+Math.sin(T*6)*4);limb(12,QC()?'#c9dc3f':'#ff7a2f',22,-82,40,-62-Math.sin(T*6)*4);el(-40,-60,7,7,'#f3c3a0');el(40,-60,7,7,'#f3c3a0');
+   el(0,-104,17,17,INK);el(0,-104,15,15,'#6b4322');el(0,-112,20,13,INK);el(0,-113,18,11,SUN);rr(-22,-108,44,6,3,'#f0b41c');if(SHOP.tag>0){rr(-11,-122,22,9,2,'#f4f7ff');txt(TAGS[SHOP.tag][0],0,-117.5,7,INK)}
+   if(S.imm>0){g.globalAlpha=.25;el(0,-55,58,72,'#8fe9ff');g.globalAlpha=1}});return [b[0],y]};
+ let pp=null;
+ for(const q of all){const dz=q.z-cz;if(dz<T3.PD&&!pp)pp=drawPlayer();const s=f/dz;
+  if(q.k==='fold'){const pts=[];for(let i=0;i<=16;i++){const X=-1.75+i*3.5/16;pts.push(P(X,T3.FY-(i%2?.12:.28),dz))}const a=P(1.75,T3.FY,dz),b0=P(-1.75,T3.FY,dz);g.fillStyle=INK;g.beginPath();g.moveTo(b0[0],b0[1]);pts.forEach(q=>g.lineTo(q[0],q[1]-2));g.lineTo(a[0],a[1]);g.fill();g.fillStyle=rgb(fog([232,217,176],dz));g.beginPath();g.moveTo(b0[0],b0[1]);pts.forEach(q=>g.lineTo(q[0],q[1]+1));g.lineTo(a[0],a[1]);g.fill();if(dz<25){const c=P(0,T3.FY-.18,dz);for(const ex of[-.12,.12]){el(c[0]+ex*s,c[1],.05*s,.055*s,PAPER);el(c[0]+ex*s+.015*s,c[1]+.01*s,.022*s,.03*s,INK)}}}
+  else if(q.k==='delam'){for(const l of q.ls){const X=(l-1)*T3.LW,b=P(X,T3.FY,dz),w=.85*s,h=1.05*s;for(let i=0;i<4;i++){rr(b[0]-w/2+i*.03*s,b[1]-h+i*h/4,w-i*.06*s,h/4+1,.05*s,INK);rr(b[0]-w/2+i*.03*s+2,b[1]-h+i*h/4+2,w-i*.06*s-4,h/4-3,.04*s,rgb(fog([[217,199,154],[201,181,131],[232,217,176],[190,170,120]][i],dz)))}limb(Math.max(1,.03*s),INK,b[0]-w*.3,b[1]-h*.55,b[0]-w*.05,b[1]-h*.7,b[0]+w*.15,b[1]-h*.5,b[0]+w*.32,b[1]-h*.66);if(dz<28){for(const ex of[-.14,.14]){el(b[0]+ex*s,b[1]-h*.82,.06*s,.065*s,PAPER);el(b[0]+ex*s,b[1]-h*.81,.026*s,.034*s,INK)}}if(dz<14)txt('DELAMINERING',b[0],b[1]-h-.12*s,Math.max(8,.13*s),PAPER,INK)}}
+  else if(q.k==='bub'){const c=P((q.l-1)*T3.LW,T3.FY-1.05+Math.sin(T*3+q.z)*.05,dz),r=.32*s;el(c[0],c[1],r+2,r+2,INK);g.globalAlpha=.7;el(c[0],c[1],r,r,'#cfe9ff');g.globalAlpha=1;el(c[0]-r*.35,c[1]-r*.4,r*.25,r*.18,'#fff');if(dz<25)for(const ex of[-.28,.28]){el(c[0]+ex*r,c[1]+r*.05,r*.16,r*.18,PAPER);el(c[0]+ex*r,c[1]+r*.08,r*.07,r*.09,INK)}}
+  else{const c=P((q.l-1)*T3.LW,T3.FY-(q.hi?1.0:.32)+Math.sin(T*4+q.z)*.04,dz),sz=s/110;if(q.k==='s')star(c[0],c[1],.22*s);else if(q.k==='g')at(c[0],c[1],sz*1.3,()=>tool(q.t,0,0,1,false));else{el(c[0],c[1],.2*s,.2*s,q.k==='im'?'#8fe9ff':SUN);el(c[0],c[1],.14*s,.14*s,'#fff')}}}
+ if(!pp)pp=drawPlayer();
+ if(t.beam>0){const a=pp,bz=Math.max(T3.PD+.5,(t.bz||cz+20)-cz),b=P((t.bl-1)*T3.LW,T3.FY-1.05,bz);g.strokeStyle='#8fe9ff';g.lineWidth=5;g.globalAlpha=t.beam/.14;g.beginPath();g.moveTo(a[0]+20,a[1]-60);g.lineTo(b[0],b[1]);g.stroke();g.globalAlpha=1}
+ // fart-streger og fremdrift
+ if(!calm&&S.mode==='play')for(let i=0;i<8;i++){const a=(T*3+i*.8)%1,ang=i*.8;g.strokeStyle='#fff3d022';g.lineWidth=2;g.beginPath();g.moveTo(W2+Math.cos(ang)*vw*.3*(1+a),hy+Math.sin(ang)*vh*.25*(1+a));g.lineTo(W2+Math.cos(ang)*vw*.3*(1.2+a),hy+Math.sin(ang)*vh*.25*(1.2+a));g.stroke()}
+ const bw=Math.min(260,vw*.4);rr(W2-bw/2,vh-26,bw,10,5,'#00000088');rr(W2-bw/2+2,vh-24,(bw-4)*Math.min(1,prog),6,3,SUN);txt('ROD',W2-bw/2-18,vh-21,9,PAPER);txt('TIP',W2+bw/2+16,vh-21,9,PAPER);
+ t.msg.forEach((m,i)=>{g.globalAlpha=Math.min(1,(1.2-m.t)*3);txt(m.s,W2,hy-30-i*24-m.t*30,18,m.c,INK);g.globalAlpha=1});
+ if(S.mode==='dead'){g.fillStyle='#00000066';g.fillRect(0,0,vw,vh)}}
+
 // ---- skærme
 const btn=(t,fn,alt)=>{const b=document.createElement('button');b.className='go'+(alt?' alt':'');b.textContent=t;b.onclick=()=>{wake();fn()};return b};
 function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui',cls==='mapui');$('over').classList.toggle('homeui',cls==='home');$('hs').hidden=cls!=='home';$('back').hidden=true;if(cls!=='home'&&S.home)S.home=0;off();if(mode)S.mode=mode;$('ot').textContent=title;$('op').textContent=text||'';$('op').hidden=!text;$('ex').replaceChildren(...(extra?[extra]:[]));$('bt').replaceChildren(...btns);
@@ -476,17 +541,17 @@ const RATE_MIN=3,rateAvg=()=>{const n=NL()-1;let t=0;for(let i=0;i<n;i++)t+=(run
 function rateLevel(){const z=run.lvs||{},L=S.L,lim=Math.round(W().t*.4),sTot=L.s.filter((a,i)=>!(i%6===3||i%6===5)).length,c=[['Bane klaret',1],['Hurtig: mindst '+lim+' sek. tilbage',S.left>=lim],['Ikke ramt',!z.hits],['Samlet alt værktøj og alle stjerner',S.bag.length>=L.g.length&&z.sg>=sTot],['Ingen missede skud',!z.miss]],n=c.filter(x=>x[1]).length;
  if(Array.isArray(run.rate)){run.rate[S.pos]=Math.max(run.rate[S.pos]|0,n)}if(n===5)achGet('perfekt');
  const li=mk('li','rate'),st=mk('div','stars');for(let i=0;i<5;i++)st.append(mk('i',i<n?'on':'','★'));const cl=mk('div','crit');for(const[t,ok]of c)cl.append(mk('span',ok?'ok':'',(ok?'✓ ':'✗ ')+t));li.append(st,cl);return li}
-function achLevel(){const z=run.lvs||{},L=S.L,k=D().kind;if(!S.auto)achGet('boss1');if(!z.hits)achGet('uskadt');if(S.bag.length>=L.g.length)achGet('kuffert');if(S.kills>=L.b.length+L.f.length)achGet('afvig');if(z.sg>=L.s.filter((a,i)=>!(i%6===3||i%6===5)).length)achGet('stjerner');if(S.left>=60)achGet('lyn');if(S.mmk)achGet('mini');
+function achLevel(){const z=run.lvs||{},L=S.L,k=D().kind;if(!AUTO(k))achGet('boss1');if(!z.hits)achGet('uskadt');if(S.bag.length>=L.g.length)achGet('kuffert');if(S.kills>=L.b.length+L.f.length)achGet('afvig');if(z.sg>=L.s.filter((a,i)=>!(i%6===3||i%6===5)).length)achGet('stjerner');if(S.left>=60)achGet('lyn');if(S.mmk)achGet('mini');
  if(RK.includes(k)){run.rk=run.rk||[];if(!run.rk.includes(k))run.rk.push(k);if(RK.every(x=>run.rk.includes(x)))achGet('ledelse')}
  if(k==='jhh')achGet('jhh');if(k==='piet'){achGet('piet');if(!run.usedTag&&!SHOP.tag)achGet('anonym');if((run.w||1)>=3)achGet('niv3');if((run.w||1)>=5)achGet('niv5')}if(run.score>=50000)achGet('point')}
 function cleared(){if(run.rp!=null){const n0=(run.rate&&run.rate[S.pos])|0,li=rateLevel(),n1=(run.rate&&run.rate[S.pos])|0;run.st=run.st0;run.rp=null;store.set('qcRun',run);achLevel();const ul=mk('ul');ul.id='ty';ul.append(li);
-  show((S.auto?D().n+' er klaret':D().boss+' er besejret')+' igen!',n1>n0?'Ny rekord på banen: '+n1+' stjerner. Snittet er nu '+fmt(Math.floor(rateAvg()*100)/100)+'.':'Du havde allerede '+n0+' stjerner på banen. Det bedste resultat tæller.',[btn('Til kortet',()=>map(null))],ul,'end');return}for(const k of S.bag)mats()[(QC()?3:0)+k]++;saveShop();const n=S.bag.length,tb=Math.round(S.left)*3,lb=S.life*50,pts=500+n*100+S.te*10+S.kills*25+tb+lb+S.coin*20+(S.mmk?400:0),mul=W().p;run.score+=Math.round(pts*mul*(TAG('QC')?1.1:1));const rli=rateLevel();run.lv=S.pos+1;S.ci=0;const fp=S.pos;achLevel();if(!run.hid&&S.pos<JP()&&Math.random()<(window.QCHID??.2)){run.hid=1;run.hidPos=S.pos;run.hidSeen=0}
- const ul=document.createElement('ul');ul.id='ty';ul.append(rli);for(const[a,c]of[[S.auto?'Banen klaret':'Boss besejret',500],[n+' stk. udstyr',n*100],[S.te+' TE'+(S.coin?' og '+S.coin+' mønter':' samlet'),S.te*10+S.coin*20],[S.kills+' afvigelser fundet',S.kills*25],[fmt(S.life)+' liv tilbage',lb],...(S.mmk?[['Banditten slået',400]]:[]),['Tidsbonus',tb],...(mul>1?[['Niveau '+run.w,'×'+String(mul).replace('.',',')]]:[]),['I alt',run.score]]){const li=document.createElement('li'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=c;li.append(x,y);ul.append(li)}
+  show((AUTO(D().kind)?D().n+' er klaret':D().boss+' er besejret')+' igen!',n1>n0?'Ny rekord på banen: '+n1+' stjerner. Snittet er nu '+fmt(Math.floor(rateAvg()*100)/100)+'.':'Du havde allerede '+n0+' stjerner på banen. Det bedste resultat tæller.',[btn('Til kortet',()=>map(null))],ul,'end');return}for(const k of S.bag)mats()[(QC()?3:0)+k]++;saveShop();const n=S.bag.length,tb=Math.round(S.left)*3,lb=S.life*50,pts=500+n*100+S.te*10+S.kills*25+tb+lb+S.coin*20+(S.mmk?400:0),mul=W().p;run.score+=Math.round(pts*mul*(TAG('QC')?1.1:1));const rli=rateLevel();run.lv=S.pos+1;S.ci=0;const fp=S.pos;achLevel();if(!run.hid&&S.pos<JP()&&Math.random()<(window.QCHID??.2)){run.hid=1;run.hidPos=S.pos;run.hidSeen=0}
+ const ul=document.createElement('ul');ul.id='ty';ul.append(rli);for(const[a,c]of[[AUTO(D().kind)?'Banen klaret':'Boss besejret',500],[n+' stk. udstyr',n*100],[S.te+' TE'+(S.coin?' og '+S.coin+' mønter':' samlet'),S.te*10+S.coin*20],[S.kills+' afvigelser fundet',S.kills*25],[fmt(S.life)+' liv tilbage',lb],...(S.mmk?[['Banditten slået',400]]:[]),['Tidsbonus',tb],...(mul>1?[['Niveau '+run.w,'×'+String(mul).replace('.',',')]]:[]),['I alt',run.score]]){const li=document.createElement('li'),x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=c;li.append(x,y);ul.append(li)}
  [523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,f,.22),i*130));
  if(run.lv<run.order.length){store.set('qcRun',run);if(S.pos===JP()){const w=run.w||1,nw=w>lvMax,pz=givePrize(w);if(nw){lvMax=w;store.set('qcNiv',w)}show('JHH er besejret!',(pz?'Du vandt: '+pz+'! ':'')+(nw&&w<5?'Niveau '+(w+1)+' er låst op: „'+NIV[w].n+'“. ':'')+'Men vent … der banker nogen venligt på døren.',[btn('Åbn døren',()=>map(JP())),btn('Stop og gem',()=>nameForm('Godt gået!','Du slog JHH og fik '+run.score+' point.',29),1)],ul,'end');return}
-  show(S.auto?D().n+' er klaret!':D().boss+' er besejret!',S.pos===QS()-1?'For meget NDT har gjort dig tosset. Nu er du visuel QC, og når du bliver forvirret, går du modsat.':S.pos===NL()-4?'Du ryster mere og mere, men du må videre.':S.pos===NL()-3?'Nu græder du. Pas på, du kan glide i dine egne tårer.':'',[btn('Til kortet',()=>map(fp))],ul,'end')}
+  show(AUTO(D().kind)?D().n+' er klaret!':D().boss+' er besejret!',S.pos===QS()-1?'For meget NDT har gjort dig tosset. Nu er du visuel QC, og når du bliver forvirret, går du modsat.':S.pos===NL()-4?'Du ryster mere og mere, men du må videre.':S.pos===NL()-3?'Nu græder du. Pas på, du kan glide i dine egne tårer.':'',[btn('Til kortet',()=>map(fp))],ul,'end')}
  else{store.set('qcRun',null);nameForm('Piet er imponeret!','Sikkerhed, kvalitet, output og performance: alt i top! Du slog den hemmelige boss og fik '+run.score+' point.',30)}}
-const TIP={surf:'Du surfer af dig selv. Hop over indikationerne, og undvig porøsitets-boblerne.',skate:'Du skater af dig selv. Hop over folder og delamineringer, og pas på luftlommerne.',tl:'Hop over opgaverne på gulvet. Råber Team Lead om møde, bliver du langsom et øjeblik, så hold afstand.',gl:'Stil dig mellem tallene, der daler ned. Lyser budgetskjoldet, preller skuddene af, så vent lidt.',amr:'Hop over skiltene og trykbølgerne. Råber AMR, at du skal gå stille, bliver du langsom et øjeblik.',tr:'Bøgerne kommer i en bue. Holder TR faglig pause, falder der en TE-stjerne, så snup den.',jari:'Hop over Jari, når han kommer på rullebrættet. Han triller tilbage igen. Mærkerne kommer i en bue.',palle:'Hop over Palles kommentarer, og lad være med at tage dem tungt.',piet:'Piet mener det godt. Hop over skiltene på gulvet, og stil dig mellem dem, der daler ned.',kasper:'Hop over det, han råber, og over knallerten. Glasskår fra øllene forsvinder igen.',tang:'Flyt dig, når Tang kaster ZCI, og hop over de lange fingre.',bo:'Hop over boldene og prutskyerne. Råber han mosle, så hop over ham, når han kommer løbende.',luther:'Champagnen flyver lige ud, så hop. Vinen kommer i en bue og efterlader glasskår.',lasse:'Hop op på en platform, når Lasse kører. Rammer skuffelsen dig, bliver du langsom.',morten:'Hop over bilen, og stil dig mellem pengesedlerne.',jorgen:'Snup mønterne, før Jørgen når dem. Får han 10, har du tabt.',jul:'Hop over F95, der flyver lige ud. F76 kommer i en bue og hopper én gang.',jhh:'Hop over det, han råber, og hop igen, når han lander og laver en chokbølge.'};
+const TIP={surf:'Du surfer af dig selv. Hop over indikationerne, og undvig porøsitets-boblerne.',skate:'Skift spor med pilene, og hop over folderne. Delamineringer skal du køre udenom. Hop ikke ind i luftlommerne – skyd dem.',tl:'Hop over opgaverne på gulvet. Råber Team Lead om møde, bliver du langsom et øjeblik, så hold afstand.',gl:'Stil dig mellem tallene, der daler ned. Lyser budgetskjoldet, preller skuddene af, så vent lidt.',amr:'Hop over skiltene og trykbølgerne. Råber AMR, at du skal gå stille, bliver du langsom et øjeblik.',tr:'Bøgerne kommer i en bue. Holder TR faglig pause, falder der en TE-stjerne, så snup den.',jari:'Hop over Jari, når han kommer på rullebrættet. Han triller tilbage igen. Mærkerne kommer i en bue.',palle:'Hop over Palles kommentarer, og lad være med at tage dem tungt.',piet:'Piet mener det godt. Hop over skiltene på gulvet, og stil dig mellem dem, der daler ned.',kasper:'Hop over det, han råber, og over knallerten. Glasskår fra øllene forsvinder igen.',tang:'Flyt dig, når Tang kaster ZCI, og hop over de lange fingre.',bo:'Hop over boldene og prutskyerne. Råber han mosle, så hop over ham, når han kommer løbende.',luther:'Champagnen flyver lige ud, så hop. Vinen kommer i en bue og efterlader glasskår.',lasse:'Hop op på en platform, når Lasse kører. Rammer skuffelsen dig, bliver du langsom.',morten:'Hop over bilen, og stil dig mellem pengesedlerne.',jorgen:'Snup mønterne, før Jørgen når dem. Får han 10, har du tabt.',jul:'Hop over F95, der flyver lige ud. F76 kommer i en bue og hopper én gang.',jhh:'Hop over det, han råber, og hop igen, når han lander og laver en chokbølge.'};
 function lost(){if(run.rp!=null){const pos=S.pos;show('Det gik ikke denne gang','Banen tæller stadig med dit bedste resultat. Prøv igen, eller gå tilbage til kortet.',[btn('Prøv igen',()=>fresh(pos)),btn('Til kortet',()=>{run.rp=null;map(null)},1)],null,'over');return}
  if(S.chase){const pos=S.pos;show('Banditten fangede dig!',S.why==='caught'?'Han har nye QC’ere på radaren og var hurtigst. Bliv ved med at løbe, og hop over hullerne i tide.':'Du løb tør for liv. Hop over afvigelserne, så de ikke bremser dig.',[btn('Prøv igen',()=>fresh(pos,false,12)),btn('Drop banen (ingen bonus)',()=>{run.hid=3;store.set('qcRun',run);map('h')},1)],null,'over');return}
 const c=Math.min(200,run.score),again=S.boss&&S.why==='life',pos=S.pos,b=[btn((again?'Prøv bossen igen':'Prøv banen igen')+(c?' (−'+c+' point)':''),()=>{run.score-=c;fresh(pos,again)})];
@@ -1018,6 +1083,7 @@ function draw(){
  const z=S.boss?1:0;S.zoom=(S.zoom||0)+(z-(S.zoom||0))*.05;const asp=cssW/cssH;vw=Math.max(360+70*S.zoom,340*asp);sc=cssW/vw;vh=cssH/sc;GM=cssH<520&&touch?82:56;if(GM>56){vh=372;sc=cssH/vh;vw=cssW/sc}const gy=vh-(S.mode==='menu'&&GM>56?42:GM),dpr=cv.width/cssW;
  g.setTransform(dpr*sc,0,0,dpr*sc,0,0);
  if(S.mode==='menu'){homeScene(gy,!S.home);return}if(S.mode==='map'){mapScene(gy);g.setTransform(dpr,0,0,dpr,0,0);if(S.fmT>0)fmDraw();return}
+ if(S.t3){t3Draw(gy);g.setTransform(dpr,0,0,dpr,0,0);if(['play','won','dead'].includes(S.mode))hud();return}
  const p=S.p,L=S.L;let tx=p.x+p.f*26-vw*.45;if(S.boss)tx=vw>L.A1-L.A0+40?(L.A0+L.A1-vw)/2:cl(p.x*.6+S.boss.x*.4-vw/2,L.A0-20,L.A1+20-vw);S.cam+=(Math.max(tx,-60)-S.cam)*.1;
  back(S.lv,S.cam,gy);const dim=[.34,.06,.2,.12,.2,.12,0,0,.04,.1,0,.12,0][S.lv];if(dim){g.globalAlpha=dim;g.fillStyle='#0d0a14';g.fillRect(0,0,vw,gy);g.globalAlpha=1}g.save();const k=calm?0:S.shake*14;g.translate(-S.cam+rnd(-k,k),gy+rnd(-k,k));world(gy);g.restore();g.setTransform(dpr,0,0,dpr,0,0);if(['play','won','dead'].includes(S.mode))hud();if(S.fmT>0)fmDraw()}
 function size(){const r=$('stage').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cssW=r.width||1;cssH=r.height||1;cv.width=cssW*d;cv.height=cssH*d;draw()}
