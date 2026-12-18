@@ -318,7 +318,7 @@ function bossStep(d,b,p,L){
  S.globs=S.globs.filter(o=>o.land?o.t<(o.k===12?1.5:.25):o.x>L.A0-60&&o.x<L.A1+60);
  const spot=()=>{let x=rnd(L.A0+30,L.A1-30);if(Math.abs(x-b.x)<90)x=b.x<mid?rnd(L.A1-140,L.A1-30):rnd(L.A0+30,L.A0+140);return x};
  S.pdrop-=d;if(S.pdrop<0&&!S.pots.length){S.pdrop=rnd(10,13);S.pots.push({x:spot(),y:-250,vy:0,k:Math.random()<.55?'im':'am'})}
- if(b.k==='jorgen'&&b.st!=='enter'){S.cdrop-=d;if(S.cdrop<0&&S.coins.length<4){S.cdrop=mad?1.5:1.9;S.coins.push({x:rnd(L.A0+30,L.A1-30),y:-250,vy:0})}}
+ if(b.k==='jorgen'&&b.st!=='enter'){S.cdrop-=d;if(S.cdrop<0&&S.coins.length<4&&(b.cn|0)<15){b.cn=(b.cn|0)+1;S.cdrop=mad?1.5:1.9;S.coins.push({x:rnd(L.A0+30,L.A1-30),y:-250,vy:0})}}
  S.drop-=d;if(S.drop<0&&S.stars.length<2){S.drop=4.2;let x=rnd(L.A0+30,L.A1-30);if(Math.abs(x-b.x)<90)x=b.x<mid?rnd(L.A1-140,L.A1-30):rnd(L.A0+30,L.A0+140);S.stars.push({x,y:-250,vy:0})}}
 // ---- skærme
 const btn=(t,fn,alt)=>{const b=document.createElement('button');b.className='go'+(alt?' alt':'');b.textContent=t;b.onclick=()=>{wake();fn()};return b};
