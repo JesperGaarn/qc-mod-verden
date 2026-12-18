@@ -1,0 +1,1 @@
+alter table public.scores drop constraint if exists scores_lvl_check; alter table public.scores add constraint scores_lvl_check check (lvl between 0 and 30); alter table public.scores drop constraint if exists scores_score_check; alter table public.scores add constraint scores_score_check check (score between 0 and 200000);
