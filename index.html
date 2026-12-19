@@ -327,7 +327,7 @@ function bossStep(d,b,p,L){
  else if(b.st==='idle'){b.f=p.x<b.x?-1:1;const D=Math.abs(p.x-b.x),v={tang:38,bo:46,jul:92,jari:125,palle:80,piet:44,jhh:50,luther:48,lasse:110,morten:60,kasper:56,tl:62,gl:52,amr:54,tr:58}[b.k]*(mad?1.3:1);
   b.x=cl(b.x+b.f*(D>190?v:D<120?-v:0)*d,lo,hi);b.walk=(b.walk||0)+(D>190||D<120?v*d*.09:0);
   if(b.t>{tang:1.15,bo:1.1,jul:.85,jari:.8,palle:.85,piet:.95,jhh:.9,luther:.95,lasse:.9,morten:.95,kasper:.9,tl:.95,gl:.9,amr:1,tr:.95}[b.k]*(mad?.7:1)){b.n++;
-   if(b.n%4===0||D<70)go('crouch');else if(b.k==='tang')go(b.n%4===3&&D<230?'reachT':'throwT');else go({jul:b.n%2?'flatT':'lobT',bo:['fartT','ballT','mosleT'][b.n%3],jari:b.n%2?'spinT':'tagT',palle:'jokeT',piet:b.n%2?'sheetT':'rainT',jhh:b.n%2?'yellT':'tagT',luther:b.n%2?'wineT':'champT',lasse:b.n%2?'sighT':'rideT',morten:b.n%2?'cashT':'carT',kasper:['carT','beerT','yellT'][b.n%3],tl:['taskT','meetT',['coffeeT','rushT','mailT'][b.v]][b.n%3],gl:['kpiT','budgetT',['shieldT','rushT','waveT'][b.v]][b.n%3],amr:['stopT','earT',['glassT','checkT','whistleT'][b.v]][b.n%3],tr:['bookT','voteT',['pauseT','rushT','strikeT'][b.v]][b.n%3]}[b.k])}}
+   if(b.n%4===0||D<70)go('crouch');else if(b.k==='tang')go(b.n%4===3&&D<230?'reachT':'throwT');else go({jul:b.n%2?'flatT':'lobT',bo:['fartT','ballT','mosleT'][b.n%3],jari:b.n%2?'spinT':'tagT',palle:'jokeT',piet:b.n%2?'sheetT':'rainT',jhh:b.n%2?'yellT':'tagT',luther:b.n%2?'wineT':'champT',lasse:b.n%2?'sighT':'rideT',morten:b.n%2?'cashT':'carT',kasper:['carT','beerT','yellT'][b.n%3],tl:['taskT','meetT',['coffeeT','rushT','mailT'][b.v]][b.n%3],gl:['kpiT','budgetT',b.v===0&&b.n%6!==2?'rushT':['shieldT','rushT','waveT'][b.v]][b.n%3],amr:['stopT','earT',['glassT','checkT','whistleT'][b.v]][b.n%3],tr:['bookT','voteT',['pauseT','rushT','strikeT'][b.v]][b.n%3]}[b.k])}}
  else if(RK.includes(b.k)){const R=ROLE[b.k],st=b.st,pick=a=>a[(b.pq=(b.pq||0)+1)%a.length],lbl=t=>({s:t,hw:t.length*3.1+6});b.shield=(b.shield||0)-d;
   if(/T$/.test(st)&&b.t>.1&&!b.told){b.told=1;const l=R.say[st];if(l)say(b,pick(l))}
   if(st==='rush'){b.x+=b.f*(mad?330:275)*d;b.walk=(b.walk||0)+d*20;if(b.x<lo||b.x>hi){b.x=cl(b.x,lo,hi);S.shake=.2;snd(200,90,.12);go('idle')}}
@@ -339,7 +339,7 @@ function bossStep(d,b,p,L){
    else if(st==='bookT'){for(const o of mad?[-70,0,70]:[0,60])S.globs.push({x:b.x+b.f*24,y:-112,vx:cl((p.x+o-b.x-b.f*24)/1,-330,330),vy:-240,k:10,t:0,...lbl(pick(['§ 12','§ 7','OK 27','REGEL']))})}
    else if(['earT','waveT','strikeT'].includes(st)){S.waves.push({x:b.x-40,v:-(mad?240:210),t:0},{x:b.x+40,v:mad?240:210,t:0});S.shake=.3;snd(110,35,.4,'sawtooth',.1)}
    else if(st==='meetT'||st==='whistleT'){S.slow=Math.max(S.slow,mad?2:1.5);pop(p.x,p.y-96,st==='meetT'?'Møde!':'Gå stille!','#ff8a7a');snd(st==='meetT'?400:1800,st==='meetT'?300:1500,.3,'square',.06)}
-   else if(st==='shieldT'){b.shield=mad?2.4:1.8;snd(300,700,.3,'triangle',.08)}
+   else if(st==='shieldT'){b.shield=mad?1.3:1;snd(300,700,.3,'triangle',.08)}
    else if(st==='rushT'){go('rush');snd(120,300,.4,'sawtooth',.08);return}
    else if(st==='pauseT'){S.stars.push({x:cl(p.x+rnd(-90,90),L.A0+30,L.A1-30),y:-250,vy:0});go('pause');return}
    snd(600,280,.15,'triangle',.07);go('idle')}}
@@ -457,7 +457,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219154052',NOTES=["Platforme, der styrter sammen, holder nu over dobbelt så længe, før de falder", "Blinkende platforme er synlige meget længere og forsvinder kun kort"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261219154852',NOTES=["Group Lead bruger sit budgetskjold halvt så tit, og det holder kun cirka 1 sekund"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:['Små rettelser og forbedringer']))u.appendChild(mk('li','',t));return u}
 function updPrompt(){show('Ny opdatering!','Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.',[btn('Opdatér nu',()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st','Nyt i denne version:'),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
