@@ -430,6 +430,10 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
+const BUILD='20261219060848';let NEWV='';
+function verCheck(){if(!/github\.io$/.test(location.hostname))return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD){NEWV=j.v;if(S.mode==='menu'||S.mode==='map')verReload();else{const e=$('toast');if(e){e.textContent='Ny version klar. Den hentes, når du er tilbage på kortet.';e.hidden=false;setTimeout(()=>e.hidden=true,6000)}}}}).catch(()=>{})}
+function verReload(){if(!NEWV)return false;try{if(run&&Array.isArray(run.order)&&run.lv>0)store.set('qcRun',run)}catch(e){}location.replace(location.pathname+'?v='+NEWV+location.hash);return true}
+setInterval(verCheck,90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});setTimeout(verCheck,4000);
 let movedSeen=0;
 function moved(){const c=makeCode(),a=mk('textarea');a.readOnly=true;a.value=c;a.rows=3;a.onfocus=()=>a.select();
  const st=mk('p','st','Kopiér koden, åbn det nye link, og indsæt koden under Gem-kode. Så følger dine point, TE og udstyr med.');
@@ -437,7 +441,7 @@ function moved(){const c=makeCode(),a=mk('textarea');a.readOnly=true;a.value=c;a
  const l=document.createElement('a');l.href=NEWURL;l.target='_blank';l.rel='noopener';l.className='go';l.textContent='Åbn det nye spil';
  const u=mk('p','st',NEWURL);u.style.userSelect='all';
  show('Spillet er flyttet!','Det nye sted har et fælles leaderboard, så du kan se, hvordan du klarer dig mod de andre.',[cp,btn('Spil her alligevel',()=>{movedSeen=1;menu()},1)],panel(l,u,a,st),'menu')}
-function menu(){if(!HOSTOK&&!movedSeen)return moved();sbSend();const r=store.get('qcRun',null);
+function menu(){if(NEWV&&verReload())return;if(!HOSTOK&&!movedSeen)return moved();sbSend();const r=store.get('qcRun',null);
  if(r&&(Array.isArray(r.mat)||r.gear)){if(Array.isArray(r.mat))r.mat.forEach((n,i)=>SHOP.mat[i]+=Math.max(0,+n||0));for(const k in r.gear||{})if(GK.includes(k)&&!SHOP.gear.includes(k))SHOP.gear.push(k);delete r.mat;delete r.gear;saveShop();store.set('qcRun',r)}
  const res=r&&r.lv>0&&Array.isArray(r.order)&&r.lv<r.order.length;S={mode:'menu',home:1,res,rlv:res?r.lv+1:0};
  const go=()=>{if(res){run=r;run.w=run.w||1;run.st=run.st||0;run.up=run.up||{};map(null)}else levels()};
@@ -478,7 +482,7 @@ function rack(){const w=mk('div','cards');
   const b=mk('button','buy',on?'Tag af':own?'Tag på':'Ikke bygget');b.disabled=!own;b.onclick=()=>{wake();SHOP.wear=on?'':k;saveShop();snd(on?500:600,on?300:1000,.12,'triangle',.08);rack()};
   e.append(icon(68,48,()=>{if(!own)g.globalAlpha=.3;gearIcon(k);g.globalAlpha=1}),mk('strong','',C.t),mk('span','',own?C.d:'Byg den på arbejdsbænken.'),...(on?[mk('span','nt','Har den på')]:[]),b);w.append(e)}
  show('Knagerække','Du kan have ét stykke udstyr på ad gangen.',[btn('Gå til arbejdsbænken',bench,1)],w,'menu');topBack()}
-function map(from){run.rp=null;S={mode:'map',from,wt:from==null?1:0,fmT:0,shake:0,zoom:0};run.st0=run.st;store.set('qcRun',run);
+function map(from){if(NEWV){run.rp=null;if(verReload())return}run.rp=null;S={mode:'map',from,wt:from==null?1:0,fmT:0,shake:0,zoom:0};run.st0=run.st;store.set('qcRun',run);
  if(run.hid===1&&!run.hidSeen){run.hidSeen=1;store.set('qcRun',run);S.fmDelay=.8;S.wt=-1.9}
  const h=run.hid===1,i=run.lv,d=h?LV[12]:LV[run.order[i]];
  const pl=!h&&pietLocked(),b=[btn(h&&!(S.fmDelay>0)?'Løb fra Banditten!':pl?'Piet er låst':'Spil bane '+(i+1),()=>{wake();if(pl)return;run.st0=run.st;store.set('qcRun',run);if(h)fresh(Math.max(0,i-1),false,12);else fresh(i)}),...(Array.isArray(run.rate)&&i>0&&!h?[btn('Forbedr en bane',replayList,1)]:[]),btn('Opgrader ('+run.st+' TE)',upgrade,1),btn('Menu',menu,1)];b.slice(1).forEach(x=>x.classList.add('sm'));if(pl)b[0].disabled=true;
