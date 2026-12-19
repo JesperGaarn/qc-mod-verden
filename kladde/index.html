@@ -430,7 +430,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219062434';let NEWV='';
+const BUILD='20261219065928';let NEWV='';
 function verCheck(){if(!/github\.io$/.test(location.hostname))return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD){NEWV=j.v;if(S.mode==='menu'||S.mode==='map')verReload();else{const e=$('toast');if(e){e.textContent='Ny version klar. Den hentes, når du er tilbage på kortet.';e.hidden=false;setTimeout(()=>e.hidden=true,6000)}}}}).catch(()=>{})}
 function verReload(){if(!NEWV)return false;try{if(run&&Array.isArray(run.order)&&run.lv>0)store.set('qcRun',run)}catch(e){}location.replace(location.pathname+'?v='+NEWV+location.hash);return true}
 setInterval(verCheck,90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});setTimeout(verCheck,4000);
@@ -524,14 +524,14 @@ function figure(){const w=document.createElement('div'),c=document.createElement
  w.append(c,o);show('Din figur','',[btn('Færdig',menu)],w,'menu')}
 const SB={url:'https://tflbcgnjmoohccjrvbnz.supabase.co',key:'sb_publishable_sN6TeBz37nmU1KhrHTLVSg_bp9YlfIi'},NEWURL='https://jespergaarn.github.io/qc-mod-verden/',HOSTOK=location.protocol==='file:'||/github\.io$/.test(location.hostname),ONLINE=()=>!!(SB.url&&SB.key)&&HOSTOK,
  sbReq=(q,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);return fetch(SB.url+'/rest/v1/'+q,{...o,signal:c.signal,headers:{apikey:SB.key,...(SB.key.startsWith('eyJ')?{Authorization:'Bearer '+SB.key}:{}),'Content-Type':'application/json',...(o.headers||{})}}).then(x=>{clearTimeout(t);if(!x.ok)throw new Error(x.status);return o.method?null:x.json()})},
- sbSend=row=>{if(!ONLINE())return;const p=store.get('qcPend',[]),q=Array.isArray(p)?p:[];if(row)q.push(row);store.set('qcPend',q.slice(-10));const go=()=>{const a=store.get('qcPend',[]);if(!a.length)return;sbReq('scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(a[0])}).then(()=>{const b=store.get('qcPend',[]);b.shift();store.set('qcPend',b);go()}).catch(()=>{})};go()};
+ SBV=6,sbSend=row=>{if(!ONLINE())return;const p=store.get('qcPend',[]),q=(Array.isArray(p)?p:[]).filter(x=>x&&x.ver===SBV);if(row)q.push({...row,ver:SBV});store.set('qcPend',q.slice(-10));const go=()=>{const a=store.get('qcPend',[]);if(!a.length)return;sbReq('scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(a[0])}).then(()=>{const b=store.get('qcPend',[]);b.shift();store.set('qcPend',b);go()}).catch(()=>{})};go()};
 const lvTxt=(l,v)=>v>=5?(l>=30?'Slog Piet':l===29?'Slog JHH':'Bane '+(l+1)):(v?l>=7:false)?'Slog Piet':(v?l===6:l>=4)?'Slog JHH':'Bane '+(l+1);
 function boardList(l,hi){const o=document.createElement('ol');o.id='lb';l.forEach((r,i)=>{const li=document.createElement('li');if(i===hi)li.className='me';for(const[c,t]of[['rk',i+1],['nm',r.n],['lv',lvTxt(r.l,r.v)],['wv','Niv. '+(r.w||1)],['sc',r.s]]){const e=document.createElement('span');e.className=c;e.textContent=t;li.append(e)}o.append(li)});return o}
 function showBoard(hi,tab,mine){tab=tab||(ONLINE()?'all':'me');
  const tabs=ONLINE()?[['all','Alle spillere'],['me','Denne telefon']].map(([k,t])=>{const b=btn(t,()=>showBoard(-1,k,mine),1);b.classList.add('sm');if(k===tab)b.classList.add('on');return b}):[];
  const back=btn('Til menuen',menu);
  if(tab==='all'){const p=mk('p','',"Henter listen …");show('Leaderboard','',[back,...tabs],p,'menu');
-  sbReq('scores?select=name,score,lvl,w&order=score.desc,created_at.asc&limit=50').then(a=>{if(S.mode!=='menu'||$('ot').textContent!=='Leaderboard')return;const l=a.map(x=>({n:String(x.name),s:x.score|0,l:x.lvl|0,v:5,w:x.w|0}));
+  sbReq('scores?select=name,score,lvl,w&ver=gte.'+SBV+'&order=score.desc,created_at.asc&limit=50').then(a=>{if(S.mode!=='menu'||$('ot').textContent!=='Leaderboard')return;const l=a.map(x=>({n:String(x.name),s:x.score|0,l:x.lvl|0,v:5,w:x.w|0}));
    if(!l.length){p.textContent='Ingen resultater endnu. Det første navn på listen kan blive dit.';return}const h=mine?l.findIndex(x=>x.n===mine.n&&x.s===mine.s):-1;const o=boardList(l,h);p.replaceWith(o);if(h>0)o.querySelector('.me')?.scrollIntoView({block:'nearest'})})
   .catch(()=>{p.textContent='Kunne ikke hente listen. Tjek internettet, og prøv igen.'});return}
  const l=board();if(!l.length){const e=document.createElement('p');e.textContent='Ingen resultater endnu på denne telefon.';show('Leaderboard','',[back,...tabs],e,'menu');return}
