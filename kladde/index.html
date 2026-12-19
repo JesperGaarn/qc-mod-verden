@@ -197,7 +197,7 @@ function fresh(pos,boss,lvo){if(!boss)run.lvs={sg:0,hits:0,miss:0};if(SHOP.tag>0
  bugs:boss?[]:L.b.map((x,i)=>({x,y:0,v:-(38+PS(pos)*6)*W().b,n:d.bug[i%d.bug.length],vy:0})).concat(L.f.map((a,i)=>({x:a[0],x0:a[0],y:a[1],y0:a[1],fly:1,v:-1,vy:0,n:d.bug[i%d.bug.length]}))),
  shots:[],waves:[],globs:[],fly:[],bits:[],pops:[],tears:[],tw:2,cw:pos===QS()?3:6,ci:0,rev:false,boss:null,cam:boss?L.A0-170:-60,shake:0,drop:1,tip:boss?0:3.2,zoom:S.zoom||0};
  S.auto=AUTO(d.kind)&&d.kind!=='skate';S.t3=d.kind==='skate'?t3Init():null;if(S.t3){S.L=t3Fake(S.t3);S.gear=[];S.stars=[];S.bugs=[];S.pots=[]}S.chase=lv===12;if(S.chase){S.left=999;S.tip=0;S.bandit={x:-250,y:0,vy:0,t:0,run:0,stun:0}}
- S.mm=!boss&&!S.chase&&!S.auto&&(run.w||1)>=3&&Math.random()<(window.QCMINI??[0,0,0,.35,.45,.55][run.w||1]);S.mmx=L.A0*rnd(.28,.55);
+ S.mm=!boss&&!S.chase&&!S.auto&&(run.w||1)>=3&&Math.random()<(window.QCMINI??[0,0,0,.35,.45,.55][run.w||1]);S.mmx=L.A0*rnd(.28,.55);S.mmHp=15;S.amb=!boss&&!S.chase&&!S.auto&&!S.t3&&!S.mm&&Math.random()<(window.QCAMB??.2);S.ambx=L.A0*rnd(.22,.55);S.ambT=-1;
  off();hide()}
 const D0=i=>LV[i];
 run=newRun();
@@ -219,7 +219,7 @@ const sumList=rows=>{const ul=mk('ul');ul.id='ty';for(const[a,c]of rows){const l
 function chaseWon(){S.mode='end';achGet('gyde');for(const k of S.bag)mats()[(QC()?3:0)+k]++;saveShop();const n=S.bag.length,mul=W().p,base=800+n*80+S.life*40+S.kills*25;run.score+=Math.round(base*mul*(TAG('QC')?1.1:1));run.st+=2;run.hid=2;run.st0=run.st;store.set('qcRun',run);[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,f,.22),i*130));
  show('Du slap væk!','Banditten må finde sig en anden ny QC. Han tabte sin mappe i farten.',[btn('Til kortet',()=>map('h'))],sumList([['Slap fra Banditten',800],[n+' stk. udstyr',n*80],[fmt(S.life)+' liv tilbage',S.life*40],[S.kills+' afvigelser fundet',S.kills*25],...(mul>1?[['Niveau '+run.w,'×'+String(mul).replace('.',',')]]:[]),['Bandittens mappe','+6 TE'],['I alt',run.score]]),'end')}
 function miniStep(d,p,L){
- if(S.mm&&!S.mini){if(p.x>L.A0-330){S.mm=false;const hp=Math.round(15*W().hp);S.mini={x:L.A0-140,y:-330,vy:0,vx:0,st:'enter',t:0,f:-1,hp,max:hp,hurt:0,run:0};freshMeat();return}if(p.on&&!p.std&&p.x>S.mmx&&p.x<L.A0-260){const q=L.ground.find(z=>p.x>z[0]&&p.x<z[1]);if(q&&q[1]-q[0]>=230&&!L.z.some(z=>z[0]+z[1]>q[0]&&z[0]<q[1])){S.mm=false;const hp=Math.round(15*W().hp);let x=cl(p.x+190,q[0]+40,q[1]-40);if(Math.abs(x-p.x)<110)x=cl(p.x-190,q[0]+40,q[1]-40);S.mini={x,y:-330,vy:0,vx:0,st:'enter',t:0,f:x<p.x?1:-1,hp,max:hp,hurt:0,run:0};freshMeat()}}return}
+ if(S.mm&&!S.mini){if(p.x>L.A0-330){S.mm=false;const hp=Math.round(S.mmHp*W().hp);S.mini={x:L.A0-140,y:-330,vy:0,vx:0,st:'enter',t:0,f:-1,hp,max:hp,hurt:0,run:0};freshMeat();return}if(p.on&&!p.std&&p.x>S.mmx&&p.x<L.A0-260){const q=L.ground.find(z=>p.x>z[0]&&p.x<z[1]);if(q&&q[1]-q[0]>=230&&!L.z.some(z=>z[0]+z[1]>q[0]&&z[0]<q[1])){S.mm=false;const hp=Math.round(S.mmHp*W().hp);let x=cl(p.x+190,q[0]+40,q[1]-40);if(Math.abs(x-p.x)<110)x=cl(p.x-190,q[0]+40,q[1]-40);S.mini={x,y:-330,vy:0,vx:0,st:'enter',t:0,f:x<p.x?1:-1,hp,max:hp,hurt:0,run:0};freshMeat()}}return}
  const m=S.mini;if(!m)return;m.t+=d;m.hurt-=d;const go=z=>{m.st=z;m.t=0},sp=W().f,hit=()=>{const was=p.inv;hurt();if(was<=0)knock(m.x)};
  if(m.st==='enter'||m.st==='leap'){m.vy+=1500*d;m.y+=m.vy*d;m.x+=m.vx*d;if(m.y>=0){m.y=0;m.vy=m.vx=0;S.shake=.35;snd(110,40,.35,'sawtooth',.12);burst(m.x,0,'#c98a7a',10);go('idle')}}
  else if(m.st==='idle'){m.f=p.x<m.x?-1:1;const D=Math.abs(p.x-m.x);if(D>60&&inGround(m.x+m.f*40)){m.x+=m.f*70*sp*d;m.run+=d*7}if(m.t>1/sp+.15)go(D<100&&p.y>-70?'swingT':'leapT')}
@@ -227,6 +227,8 @@ function miniStep(d,p,L){
  else if(m.st==='swing'){if(m.t<.2&&Math.abs(p.x-(m.x+m.f*40))<52&&p.y>-75)hit();if(m.t>.35)go('idle')}
  else if(m.st==='leapT'&&m.t>.35/sp){let tx=Math.min(p.x-m.f*55,L.A0-90);const q=L.ground.find(z=>tx>z[0]+30&&tx<z[1]-30)||L.ground.slice().sort((a,c)=>Math.abs((a[0]+a[1])/2-tx)-Math.abs((c[0]+c[1])/2-tx))[0];tx=cl(tx,q[0]+30,q[1]-30);m.vy=-560;m.vx=cl((tx-m.x)/.75,-440,440);m.f=m.vx<0?-1:1;go('leap')}
  if(m.st!=='enter'&&Math.abs(p.x-m.x)<26&&p.y>m.y-100&&p.y-40<m.y)hit()}
+const bankLyd=v=>{snd(150,50,.09,'square',v);snd(75,32,.16,'sine',v*1.8);snd(900,300,.03,'square',v*.4)};
+function ambStep(d,p){const t0=S.ambT,t=S.ambT+=d;for(const k of[0,.28])if(t0<=k&&t>k){bankLyd(.12);S.shake=Math.max(S.shake,.22)}for(const k of[1.05,1.3,1.55])if(t0<=k&&t>k){bankLyd(.2);S.shake=.45}if(t0<1.9&&t>=1.9)snd(220,90,.5,'sawtooth',.08);if(t>=2.2){S.amb=false;const L=S.L,on=x=>L.ground.some(z=>x>z[0]+30&&x<z[1]-30)&&!onZ(x,40);let x=[p.x-230,p.x+230,p.x-150,p.x+150].find(on);if(x==null)x=p.x-200;x=Math.min(x,L.A0-200);const hp=Math.round(13*W().hp);S.mini={x,y:-330,vy:0,vx:0,st:'enter',t:0,f:x<p.x?1:-1,hp,max:hp,hurt:0,run:0};freshMeat()}}
 function miniDead(){const m=S.mini;S.mini=null;S.mmk=1;S.shake=.5;burst(m.x,-50,'#ff6a5a',22);pop(m.x,-140,'Banditten giver op!',SUN);for(let i=0;i<6;i++)S.stars.push({x:m.x+(i-2.5)*26,y:-200-i*20,vy:0});snd(600,40,1,'sawtooth',.1)}
 function die(why){if(S.mode!=='play')return;S.why=why;S.mode='dead';S.end=0;S.p.vy=-420;snd(400,60,.8,'sawtooth',.08)}
 function hurt(by){const p=S.p;if(p.inv>0||S.imm>0||S.mode!=='play')return;
@@ -295,6 +297,7 @@ function step(d){
   if(Math.abs(u.x-p.x)<24&&p.y>u.y-28&&p.y-44<u.y){if(p.vy>60&&p.y<u.y-8){kill(u);p.vy=-380;p.hold=false}else{const was=p.inv;hurt();if(was<=0)knock(u.x)}}}
  S.bugs=S.bugs.filter(u=>!u.dead);
  if(S.chase){chaseStep(d,p,L);if(S.mode!=='play')return;if(p.x>L.A0+40){chaseWon();return}}
+ if(S.amb){if(S.ambT<0&&p.x>S.ambx&&p.x<L.A0-520)S.ambT=0;if(S.ambT>=0)ambStep(d,p)}
  if(S.mm||S.mini){miniStep(d,p,L);if(S.mode!=='play')return;if(S.mini&&p.x>L.A0-70){p.x=L.A0-70;p.vx=Math.min(p.vx,0)}}
  if(S.auto&&p.x>L.A0+40){S.mode='won';S.end=0;S.waves=[];S.globs=[];S.bugs=[];snd(600,1200,.4,'triangle',.08);pop(p.x,p.y-90,'Banen klaret!',SUN);return}
   if(!b&&p.x>L.A0+40){S.life=FINAL(D().kind)?S.max:Math.max(S.life,3);saved={bag:S.bag.slice(),te:S.te,st:run.st,t:S.t,kills:S.kills,left:S.left,el:S.el};const k=D().kind,hp=Math.round((D().hp+(FINAL(k)?0:Math.round(PS(S.pos)*2)))*W().hp*(FINAL(k)?1+((run.w||1)-1)*.16:1)),z={tang:[26,132],bo:[34,102],jul:[26,112],jari:[25,108],palle:[24,66],piet:[26,136],jhh:[36,112],luther:[28,120],lasse:[34,82],morten:[26,112],jorgen:[36,94],kasper:[30,110],tl:[26,136],gl:[26,136],amr:[26,140],tr:[26,136]}[k];
@@ -457,7 +460,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219192619',NOTES=["Kortet snor sig nu som en slange frem og tilbage, og kisterne er felter på stien: åbn dem eller spring over", "Hver bane har nu sin egen top 10 med de hurtigste tider og flest point", "Ny forside: Klik på ID Buzz-bussen i garagen, på diplomrammen og på tv’et for leaderboardet", "Du kan nu grinde baner og beholde de TE og det udstyr, du samler"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261219195336',NOTES=["Kortet snor sig nu som en slange frem og tilbage, og kisterne er felter på stien: åbn dem eller spring over", "Hver bane har nu sin egen top 10 med de hurtigste tider og flest point", "Ny forside: Klik på ID Buzz-bussen i garagen, på diplomrammen og på tv’et for leaderboardet", "Du kan nu grinde baner og beholde de TE og det udstyr, du samler"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:['Små rettelser og forbedringer']))u.appendChild(mk('li','',t));return u}
 function updPrompt(){show('Ny opdatering!','Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.',[btn('Opdatér nu',()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st','Nyt i denne version:'),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
@@ -1324,6 +1327,7 @@ function hud(){const b=S.boss,w=cssW<392?52:58;let x=10;const y=32;for(let k=0;k
  if(SHOP.wear){rr(10,84,34,26,9,'#3a1638d9');at(27,97,.42,()=>{g.translate(-34,-24);gearIcon(SHOP.wear)})}
  if(b&&b.k==='jorgen'&&b.st!=='dead'){const Q=26+S.max*23;rr(Q,57,124,23,9,b.coins>6?'#c4161c':'#3a1638d9');coinDraw(Q+14,68.5);txt('Jørgen: '+b.coins+'/10',Q+72,69,14,PAPER)}
  for(const[v,m,c,n]of[[S.imm,TAG('MAL')?6:4,'#8fe9ff','Immun'],[S.amm,TAG('MAL')?4.5:3,SUN,'Turbo']])if(v>0&&S.mode==='play'){const X=cssW/2-60,Yy=n==='Immun'?84:104;rr(X,Yy,120,16,8,'#3a1638d9');rr(X+2,Yy+2,Math.max(12,116*v/m),12,6,c);txt(n,X+60,Yy+8.5,12,PAPER,INK)}
+ if(S.amb&&S.ambT>=0&&S.mode==='play'){const t=S.ambT,big=t<1,w=big?'KNOCK KNOCK!':'BANK! BANK! BANK!',sz=(big?44:38)*(1+Math.max(0,.25-((t%(big?.28:.25))))*.8),j=calm?0:rnd(-4,4);g.globalAlpha=Math.min(1,(2.3-t)*3);txt(w,cssW/2+j,cssH*.36+j,sz,big?SUN:'#ff5a4a',INK);if(!big)txt('Banditten er her!',cssW/2,cssH*.36+44,18,PAPER,INK);g.globalAlpha=1}
  if(S.mini){const m=S.mini,W2=Math.min(cssW-20,300),X=(cssW-W2)/2,Y=86;rr(X,Y,W2,30,10,'#3a1638d9');txt('Banditten',X+50,Y+16,15,'#ff8a7a');rr(X+96,Y+8,W2-106,14,7,'#6b3565');if(m.hp>0)rr(X+96,Y+8,Math.max(14,(W2-106)*m.hp/m.max),14,7,'#ff5a4a')}
  if(b&&b.st!=='dead'){const top=cssW>640,Y=top?17:86,W=top?Math.min(cssW-x-122,460):Math.min(cssW-20,460),X=top?(x+cssW-112-W)/2:(cssW-W)/2,n=D().boss;g.font='16px '+F;const tw=g.measureText(n).width+22;rr(X,Y,W,30,10,'#3a1638d9');txt(n,X+tw/2,Y+16,16,SUN);const q=W-tw-10;rr(X+tw,Y+8,q,14,7,'#6b3565');if(b.hp>0)rr(X+tw,Y+8,Math.max(14,q*b.hp/b.max),14,7,'#f2545b')}
  if(S.tip>0&&!b){const y=Math.max(90,cssH*.27),z=Math.min(34,cssW/11);g.globalAlpha=Math.min(1,S.tip*2);txt('Bane '+(S.pos+1)+': '+D().n,cssW/2,y,z,PAPER,INK);
