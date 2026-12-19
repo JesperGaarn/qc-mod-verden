@@ -457,7 +457,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219154852',NOTES=["Group Lead bruger sit budgetskjold halvt så tit, og det holder kun cirka 1 sekund"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261219155155',NOTES=["Ny Download-knap i menuen, så du kan installere spillet som en app"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:['Små rettelser og forbedringer']))u.appendChild(mk('li','',t));return u}
 function updPrompt(){show('Ny opdatering!','Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.',[btn('Opdatér nu',()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st','Nyt i denne version:'),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
@@ -471,12 +471,17 @@ function moved(){const c=makeCode(),a=mk('textarea');a.readOnly=true;a.value=c;a
  const l=document.createElement('a');l.href=NEWURL;l.target='_blank';l.rel='noopener';l.className='go';l.textContent='Åbn det nye spil';
  const u=mk('p','st',NEWURL);u.style.userSelect='all';
  show('Spillet er flyttet!','Det nye sted har et fælles leaderboard, så du kan se, hvordan du klarer dig mod de andre.',[cp,btn('Spil her alligevel',()=>{movedSeen=1;menu()},1)],panel(l,u,a,st),'menu')}
+let BIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e});addEventListener('appinstalled',()=>{BIP=null});
+function dlApp(){wake();if(BIP){const e=BIP;BIP=null;e.prompt();e.userChoice.then(()=>menu(),()=>menu());return}
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,and=/Android/.test(navigator.userAgent);
+ const L=ios?['Åbn spillet i Safari.','Tryk på Del-knappen (firkanten med pilen op).','Vælg "Føj til hjemmeskærm" og tryk Tilføj.','Tip: Appen får sit eget gem. Tag en Gem-kode med fra Safari først.']:and?['Åbn spillet i Chrome.','Tryk på menuen med de tre prikker øverst til højre.','Vælg "Installer app" eller "Føj til startskærm".']:['Åbn spillet i Chrome eller Edge.','Klik på installér-ikonet i adresselinjen, eller vælg "Installer QC mod Verden" i menuen.'];
+ show('Download spillet','Så ligger spillet som en app på din skærm, i fuld skærm og altid opdateret.',[btn('Tilbage',menu,1)],panel(notesList(L)),'menu')}
 function menu(){if(NEWV)return updPrompt();if(!HOSTOK&&!movedSeen)return moved();if(!wnDone){wnDone=1;if(whatsNew()){wnShown=1;return show('Nyt i spillet!','Spillet er blevet opdateret. Her er det nye:',[btn('Spil!',()=>menu(),1)],panel(notesList(NOTES)),'menu')}}sbSend();const r=store.get('qcRun',null);
  if(r&&(Array.isArray(r.mat)||r.gear)){if(Array.isArray(r.mat))r.mat.forEach((n,i)=>SHOP.mat[i]+=Math.max(0,+n||0));for(const k in r.gear||{})if(GK.includes(k)&&!SHOP.gear.includes(k))SHOP.gear.push(k);delete r.mat;delete r.gear;saveShop();store.set('qcRun',r)}
  const res=r&&r.lv>0&&Array.isArray(r.order)&&r.lv<r.order.length;S={mode:'menu',home:1,res,rlv:res?r.lv+1:0};
  const go=()=>{if(res){run=r;run.w=run.w||1;run.st=run.st||0;run.up=run.up||{};map(null)}else levels()};
  HS.door[1]=res?'Fortsæt bane '+(r.lv+1):'Start spillet';HS.door[2]=go;
- const b=[...(res?[btn('Nyt spil',()=>levels(),1)]:[]),btn('ID Buzz'+(SHOP.bz.b?' (lvl '+SHOP.bz.b+')':''),bzMenu,1),btn('Diplomer '+SHOP.ach.length+'/'+ACH.length,diplomas,1),btn('Leaderboard',()=>showBoard(),1),btn('Guide',guide,1),btn('Gem-kode',()=>saveScreen(),1)];b.forEach(x=>x.classList.add('sm'));
+ const b=[...(res?[btn('Nyt spil',()=>levels(),1)]:[]),btn('ID Buzz'+(SHOP.bz.b?' (lvl '+SHOP.bz.b+')':''),bzMenu,1),btn('Diplomer '+SHOP.ach.length+'/'+ACH.length,diplomas,1),btn('Leaderboard',()=>showBoard(),1),btn('Guide',guide,1),btn('Gem-kode',()=>saveScreen(),1),...(APP?[]:[btn('Download',dlApp,1)])];b.forEach(x=>x.classList.add('sm'));
  show(NAVN,'',b,null,null,'home')}
 const icon=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.style.width=w+'px';c.style.height=h+'px';const z=g;g=c.getContext('2d');g.scale(2,2);fn();g=z;return c},mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function upgrade(){store.set('qcRun',run);const w=mk('div','cards'),nx=LV[run.order[run.lv]];
