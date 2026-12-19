@@ -133,7 +133,7 @@ const LV=[
 {n:'Lasses Mareridt',boss:'Lasse',kind:'lasse',hp:17,gc:['#2a1f45','#3d2f61'],bug:['Suk','Dårlig drøm'],c:['blink','fly','blink','wind','blink','twin']},
 {n:'Mortens Villa',boss:'Morten',kind:'morten',hp:17,gc:['#4b5563','#68758a'],bug:['Regning','Ridse i lakken'],c:['flat','mower','lift','mower','fire','steps']},
 {n:'Jørgens Losseplads',boss:'Jørgen',kind:'jorgen',hp:16,gc:['#4d3a22','#6a5233'],bug:['Møl','Rust'],c:['belt','scrap','steps','belt','scrap','tower']},
-{n:'Jans Mødelokale',boss:'Jan',kind:'jhh',hp:46,gc:['#3b2030','#553045'],bug:['Spørgsmål','Fejl','Mødeindkaldelse'],c:['laser','press','tower','blink','steam','twin']},
+{n:'Jans Mødelokale',boss:'Jan',kind:'jhh',hp:31,gc:['#3b2030','#553045'],bug:['Spørgsmål','Fejl','Mødeindkaldelse'],c:['laser','press','tower','blink','steam','twin']},
 {n:'Piets Kontor',boss:'Piet',kind:'piet',hp:42,gc:['#27364a','#37495f'],bug:['Mødeindkaldelse','Regneark'],c:['flat','laser','blink','steam']},
 {n:'Møgsvinene',boss:'Kasper',kind:'kasper',hp:17,gc:['#33271f','#4a3a2e'],bug:['Tom øldåse','Oliepøl'],c:['mud','barrel','gap','mud','barrel','fly']},
 {n:'Bandittens Gyde',boss:'Banditten',kind:'bandit',hp:0,gc:['#262a36','#353a4a'],bug:['Rotte','Tom dåse'],dark:1,c:['flat','gap','barrel','steps','spikes','barrel','twin','tower','fly','barrel','steps','flat']},
@@ -457,7 +457,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219155155',NOTES=["Ny Download-knap i menuen, så du kan installere spillet som en app"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261219155744',NOTES=["Jan har en tredjedel mindre liv på alle niveauer"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:['Små rettelser og forbedringer']))u.appendChild(mk('li','',t));return u}
 function updPrompt(){show('Ny opdatering!','Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.',[btn('Opdatér nu',()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st','Nyt i denne version:'),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
