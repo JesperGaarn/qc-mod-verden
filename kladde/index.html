@@ -87,6 +87,8 @@ const touch=matchMedia('(pointer:coarse)').matches;
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,R){const a=Array.isArray(R)?R:[R,R,R,R],m=Math.min(w,h)/2,[p,q,t,u]=a.map(v=>Math.max(0,Math.min(v,m)));this.moveTo(x+p,y);this.arcTo(x+w,y,x+w,y+h,q);this.arcTo(x+w,y+h,x,y+h,t);this.arcTo(x,y+h,x,y,u);this.arcTo(x,y,x+w,y,p);this.closePath()};
 for(const n of['gesturestart','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// Nulstilling af alles fremskridt: hæv EPOCH for at nulstille igen
+const EPOCH=2;if(store.get('qcEpoch',1)!==EPOCH){for(const k of['qcRun','qcShop','qcNiv','ndtBoard','qcPend'])try{localStorage.removeItem(k)}catch(e){}store.set('qcEpoch',EPOCH)}
 // ---- banestykker: w bredde, h huller, p platforme [x,y,b,dx,dy], g udstyr, s stjerner, b afvigelser, f flyvende, z pigge [x,b]
 const C={
 flat:{w:300,p:[[90,-74,110]],g:[[145,-106]],s:[[40,-24],[255,-24]],b:[190]},
@@ -431,7 +433,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219112047';let NEWV='';
+const BUILD='20261219121144';let NEWV='';
 function verCheck(){if(!/github\.io$/.test(location.hostname))return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD){NEWV=j.v;if(S.mode==='menu'||S.mode==='map')verReload();else{const e=$('toast');if(e){e.textContent='Ny version klar. Den hentes, når du er tilbage på kortet.';e.hidden=false;setTimeout(()=>e.hidden=true,6000)}}}}).catch(()=>{})}
 function verReload(){if(!NEWV)return false;try{if(run&&Array.isArray(run.order)&&run.lv>0)store.set('qcRun',run)}catch(e){}location.replace(location.pathname+'?v='+NEWV+location.hash);return true}
 setInterval(verCheck,90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});setTimeout(verCheck,4000);
@@ -499,8 +501,8 @@ function levels(){const w=mk('div','cards wide niv');NIV.forEach((N,i)=>{const l
 // ---- gem-kode: alt på telefonen pakket til én tekst med kontrolsum
 const hash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 function makeCode(){const r=store.get('qcRun',null),d={s:CATS.map(k=>[SHOP[k],SHOP[CAT[k][1]]]),b:SHOP.bank,m:Object.values(ME),n:lvMax,u:store.get('ndtName',''),l:board().slice(0,8).map(x=>[x.n,x.s,x.l,x.v||0,x.w||1]),r:r&&r.lv>0&&!r.banked?[r.order,r.lv,r.score,r.st||0,r.st0||0,r.w||1,Object.keys(UPS).map(k=>r.up?.[k]||0),[r.hid||0,r.hidPos||0],Array.isArray(r.rate)?r.rate:0]:0,c:[SHOP.mat,GK.map(k=>SHOP.gear.includes(k)?1:0),GK.indexOf(SHOP.wear)],a:ACH.map(x=>SHOP.ach.includes(x[0])?1:0)};
- const t=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'QC1.'+hash(t)+'.'+t}
-function readCode(c){try{const m=/QC1\.([0-9a-z]+)\.([\w-]+)/.exec(String(c).replace(/\s+/g,''));if(!m||hash(m[2])!==m[1])return null;const d=JSON.parse(decodeURIComponent(escape(atob(m[2].replace(/-/g,'+').replace(/_/g,'/')))));return d&&Array.isArray(d.s)&&Array.isArray(d.m)?d:null}catch(e){return null}}
+ const t=btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'QC2.'+hash(t)+'.'+t}
+function readCode(c){try{const m=/QC2\.([0-9a-z]+)\.([\w-]+)/.exec(String(c).replace(/\s+/g,''));if(!m||hash(m[2])!==m[1])return null;const d=JSON.parse(decodeURIComponent(escape(atob(m[2].replace(/-/g,'+').replace(/_/g,'/')))));return d&&Array.isArray(d.s)&&Array.isArray(d.m)?d:null}catch(e){return null}}
 const int=(v,a,b)=>cl(Math.floor(+v)||0,a,b);
 function useCode(d){const o={bank:int(d.b,0,99999),mat:[0,1,2,3,4,5].map(i=>int(d.c?.[0]?.[i],0,9999)),gear:GK.filter((k,i)=>d.c?.[1]?.[i]),wear:GK[d.c?.[2]]||'',ach:ACH.filter((x,i)=>Array.isArray(d.a)&&d.a[i]).map(x=>x[0])};CATS.forEach((k,i)=>{o[k]=d.s[i]?.[0]||[0];o[CAT[k][1]]=d.s[i]?.[1]||0});store.set('qcShop',o);Object.assign(SHOP,loadShop());const m={};Object.keys(LOOK).forEach((k,i)=>m[k]=d.m[i]);store.set('qcMe',m);Object.assign(ME,loadMe());
  lvMax=int(d.n,0,5);store.set('qcNiv',lvMax);for(let i=1;i<=lvMax;i++)givePrize(i);if(typeof d.u==='string'&&d.u)store.set('ndtName',d.u.slice(0,12));
@@ -525,7 +527,7 @@ function figure(){const w=document.createElement('div'),c=document.createElement
  w.append(c,o);show('Din figur','',[btn('Færdig',menu)],w,'menu')}
 const SB={url:'https://tflbcgnjmoohccjrvbnz.supabase.co',key:'sb_publishable_sN6TeBz37nmU1KhrHTLVSg_bp9YlfIi'},NEWURL='https://jespergaarn.github.io/qc-mod-verden/',HOSTOK=location.protocol==='file:'||/github\.io$/.test(location.hostname),ONLINE=()=>!!(SB.url&&SB.key)&&HOSTOK,
  sbReq=(q,o={})=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);return fetch(SB.url+'/rest/v1/'+q,{...o,signal:c.signal,headers:{apikey:SB.key,...(SB.key.startsWith('eyJ')?{Authorization:'Bearer '+SB.key}:{}),'Content-Type':'application/json',...(o.headers||{})}}).then(x=>{clearTimeout(t);if(!x.ok)throw new Error(x.status);return o.method?null:x.json()})},
- SBV=6,sbSend=row=>{if(!ONLINE())return;const p=store.get('qcPend',[]),q=(Array.isArray(p)?p:[]).filter(x=>x&&x.ver===SBV);if(row)q.push({...row,ver:SBV});store.set('qcPend',q.slice(-10));const go=()=>{const a=store.get('qcPend',[]);if(!a.length)return;sbReq('scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(a[0])}).then(()=>{const b=store.get('qcPend',[]);b.shift();store.set('qcPend',b);go()}).catch(()=>{})};go()};
+ SBV=7,sbSend=row=>{if(!ONLINE())return;const p=store.get('qcPend',[]),q=(Array.isArray(p)?p:[]).filter(x=>x&&x.ver===SBV);if(row)q.push({...row,ver:SBV});store.set('qcPend',q.slice(-10));const go=()=>{const a=store.get('qcPend',[]);if(!a.length)return;sbReq('scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify(a[0])}).then(()=>{const b=store.get('qcPend',[]);b.shift();store.set('qcPend',b);go()}).catch(()=>{})};go()};
 const lvTxt=(l,v)=>v>=5?(l>=30?'Slog Piet':l===29?'Slog Jan':'Bane '+(l+1)):(v?l>=7:false)?'Slog Piet':(v?l===6:l>=4)?'Slog Jan':'Bane '+(l+1);
 function boardList(l,hi){const o=document.createElement('ol');o.id='lb';l.forEach((r,i)=>{const li=document.createElement('li');if(i===hi)li.className='me';for(const[c,t]of[['rk',i+1],['nm',r.n],['lv',lvTxt(r.l,r.v)],['wv','Niv. '+(r.w||1)],['sc',r.s]]){const e=document.createElement('span');e.className=c;e.textContent=t;li.append(e)}o.append(li)});return o}
 function showBoard(hi,tab,mine){tab=tab||(ONLINE()?'all':'me');
