@@ -457,7 +457,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219153650',NOTES=["Platformene i Møgsvinene, Mortens Villa, Bandittens Gyde, Frokoststuen og banerne med damp er sænket, så man kan nå op på dem"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261219154052',NOTES=["Platforme, der styrter sammen, holder nu over dobbelt så længe, før de falder", "Blinkende platforme er synlige meget længere og forsvinder kun kort"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:['Små rettelser og forbedringer']))u.appendChild(mk('li','',t));return u}
 function updPrompt(){show('Ny opdatering!','Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.',[btn('Opdatér nu',()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st','Nyt i denne version:'),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
@@ -1212,8 +1212,8 @@ function bossDraw(b){const st=b.st,dead=st==='dead',tell=/T$/.test(st),s=dead?Ma
 const trapZone=x=>S.L.t.some(t=>t.k==='roll'?x>t.x-40&&x<t.x+t.w+40:t.k==='press'?x>t.x-50&&x<t.x+110:['vent','laser','swing'].includes(t.k)&&Math.abs(x-t.x)<(t.k==='swing'?330:70));
 function th(p){if(p.inv>0||S.imm>0)return;hurt();p.vy=-380;p.hold=false}
 function trapStep(d,p,oy){const L=S.L,f=Math.min(W().f||1,1.25);S.ice=S.mud=0;
- for(const q of L.plat){if(q.fl==='bl0'||q.fl==='bl1'){const u=(S.clock/1.7+(q.fl==='bl1'?.5:0))%2;q.off=u>1;q.warn=!q.off&&u>.72}
-  else if(q.fl==='cr'){if(q.ct==null)q.ct=-1;if(q.ct<0&&p.std===q){q.ct=0;snd(180,120,.2,'square',.03)}if(q.ct>=0){q.ct+=d;q.warn=q.ct<=.55;q.off=q.ct>.55&&q.ct<3.4;if(q.ct>=3.4)q.ct=-1}}}
+ for(const q of L.plat){if(q.fl==='bl0'||q.fl==='bl1'){const u=(S.clock+(q.fl==='bl1'?1.6:0))%4;q.off=u>2.9;q.warn=!q.off&&u>2.2}
+  else if(q.fl==='cr'){if(q.ct==null)q.ct=-1;if(q.ct<0&&p.std===q){q.ct=0;snd(180,120,.2,'square',.03)}if(q.ct>=0){q.ct+=d;q.warn=q.ct<=1.3;q.off=q.ct>1.3&&q.ct<3.3;if(q.ct>=3.3)q.ct=-1}}}
  const og=p.on&&!p.std&&p.y>=-1;
  for(const t of L.t){const k=t.k;
   if(k==='ice'||k==='mud'||k==='belt'){if(og&&p.x>t.x&&p.x<t.x+t.w){if(k==='ice')S.ice=1;else if(k==='mud')S.mud=1;else p.x+=t.v*d}}
