@@ -430,7 +430,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219061004';let NEWV='';
+const BUILD='20261219061240';let NEWV='';
 function verCheck(){if(!/github\.io$/.test(location.hostname))return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD){NEWV=j.v;if(S.mode==='menu'||S.mode==='map')verReload();else{const e=$('toast');if(e){e.textContent='Ny version klar. Den hentes, når du er tilbage på kortet.';e.hidden=false;setTimeout(()=>e.hidden=true,6000)}}}}).catch(()=>{})}
 function verReload(){if(!NEWV)return false;try{if(run&&Array.isArray(run.order)&&run.lv>0)store.set('qcRun',run)}catch(e){}location.replace(location.pathname+'?v='+NEWV+location.hash);return true}
 setInterval(verCheck,90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});setTimeout(verCheck,4000);
@@ -1117,5 +1117,5 @@ const mi=()=>$('mute').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4
 $('mute').onclick=e=>{e.currentTarget.blur();muted=!muted;mi();wake();store.set('ndtMute2',muted)};
 if(location.hash==='#test')window.NT={get S(){return S},get run(){return run},set run(v){run=v},step,draw,keys,jump,fresh,menu,map,hurt,bench,rack,HS,SB,LV,achGet,diplomas,set saved(v){saved=v}};
 if(!lvMax&&board().some(r=>r.v&&r.l>=6)){lvMax=1;store.set('qcNiv',1)}for(let i=1;i<=lvMax;i++)givePrize(i);
-menu();if(location.hash!=='#test')disclaimer();size();document.fonts?.ready.then(draw);requestAnimationFrame(loop)}
+menu();if(location.hash!=='#test'&&!/[?&]v=/.test(location.search))disclaimer();size();document.fonts?.ready.then(draw);requestAnimationFrame(loop)}
 </script></body></html>
