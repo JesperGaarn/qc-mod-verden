@@ -187,7 +187,7 @@ const CATS=Object.keys(CAT);
 const NIV=[{n:'Praktikant med støttehjul',d:'Her må man godt græde',hp:1,f:1,b:1,t:120,p:1},{n:'Har set en vinge på YouTube',d:'Du ved lige nok til at være farlig',hp:1.15,f:1.07,b:1.15,t:110,p:1.25},{n:'Certificeret (på papiret)',d:'Nogen har skrevet under. Hvem?',hp:1.3,f:1.14,b:1.3,t:100,p:1.5},{n:'Overarbejde uden tillæg',d:'Du sagde selv ja',hp:1.45,f:1.22,b:1.5,t:90,p:2},{n:'Dumpet på forhånd',d:'Jan har allerede skrevet rapporten',hp:1.6,f:1.3,b:1.7,t:80,p:2.5}];
 const W=()=>NIV[(run.w||1)-1],prize=w=>{for(const k in CAT){const i=CAT[k][2].findIndex(x=>x[2]===w);if(i>0)return{k,i,n:CAT[k][2][i][0]}}},givePrize=w=>{const z=prize(w);if(z&&!SHOP[z.k].includes(z.i)){SHOP[z.k].push(z.i);saveShop();return z.n}return''};
 let lvMax=cl(store.get('qcNiv',0)|0,0,5);
-const up=k=>run.up?.[k]||0,bankRun=r=>{if(r&&!r.banked&&r.st>0){SHOP.bank+=r.st;saveShop()}if(r)r.banked=1};
+const teGain=(x,y)=>{run.stF=(run.stF||0)+1;if(run.stF>=3){run.stF-=3;run.st++;if(x!=null)pop(x,y-24,'+1 TE',SUN)}},up=k=>run.up?.[k]||0,bankRun=r=>{if(r&&!r.banked&&r.st>0){SHOP.bank+=r.st;saveShop()}if(r)r.banked=1};
 const NL=()=>run&&Array.isArray(run.order)?run.order.length:7,JP=()=>NL()-2,QS=()=>Math.round((NL()-2)*.6),FEAR=q=>q>=NL()-2?q-(NL()-2)+5:Math.min(4,Math.floor(q*5/(NL()-2))),PS=q=>Math.min(4,q*4/Math.max(1,NL()-3)),
  QC=()=>S.pos>=QS(),TYPES=new Proxy({},{get:(_,k)=>(QC()?T2:T1)[k]});
 const D=()=>LV[S.lv];
@@ -216,7 +216,7 @@ function chaseStep(d,p,L){const B=S.bandit,w=run.w||1;B.t+=d;
  if(B.y<0||B.vy<0){B.vy+=1500*d;B.y=Math.min(0,B.y+B.vy*d);if(B.y===0)B.vy=0}
  if(D<18&&p.y-B.y>-70&&!(S.imm>0))die('caught')}
 const sumList=rows=>{const ul=mk('ul');ul.id='ty';for(const[a,c]of rows){const li=mk('li');li.append(mk('span','',a),mk('b','',c));ul.append(li)}return ul};
-function chaseWon(){S.mode='end';achGet('gyde');for(const k of S.bag)mats()[(QC()?3:0)+k]++;saveShop();const n=S.bag.length,mul=W().p,base=800+n*80+S.life*40+S.kills*25;run.score+=Math.round(base*mul*(TAG('QC')?1.1:1));run.st+=6;run.hid=2;run.st0=run.st;store.set('qcRun',run);[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,f,.22),i*130));
+function chaseWon(){S.mode='end';achGet('gyde');for(const k of S.bag)mats()[(QC()?3:0)+k]++;saveShop();const n=S.bag.length,mul=W().p,base=800+n*80+S.life*40+S.kills*25;run.score+=Math.round(base*mul*(TAG('QC')?1.1:1));run.st+=2;run.hid=2;run.st0=run.st;store.set('qcRun',run);[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,f,.22),i*130));
  show('Du slap væk!','Banditten må finde sig en anden ny QC. Han tabte sin mappe i farten.',[btn('Til kortet',()=>map('h'))],sumList([['Slap fra Banditten',800],[n+' stk. udstyr',n*80],[fmt(S.life)+' liv tilbage',S.life*40],[S.kills+' afvigelser fundet',S.kills*25],...(mul>1?[['Niveau '+run.w,'×'+String(mul).replace('.',',')]]:[]),['Bandittens mappe','+6 TE'],['I alt',run.score]]),'end')}
 function miniStep(d,p,L){
  if(S.mm&&!S.mini){if(p.x>L.A0-330){S.mm=false;const hp=Math.round(15*W().hp);S.mini={x:L.A0-140,y:-330,vy:0,vx:0,st:'enter',t:0,f:-1,hp,max:hp,hurt:0,run:0};freshMeat();return}if(p.on&&!p.std&&p.x>S.mmx&&p.x<L.A0-260){const q=L.ground.find(z=>p.x>z[0]&&p.x<z[1]);if(q&&q[1]-q[0]>=230&&!L.z.some(z=>z[0]+z[1]>q[0]&&z[0]<q[1])){S.mm=false;const hp=Math.round(15*W().hp);let x=cl(p.x+190,q[0]+40,q[1]-40);if(Math.abs(x-p.x)<110)x=cl(p.x-190,q[0]+40,q[1]-40);S.mini={x,y:-330,vy:0,vx:0,st:'enter',t:0,f:x<p.x?1:-1,hp,max:hp,hurt:0,run:0};freshMeat()}}return}
@@ -273,7 +273,7 @@ function step(d){
  if(p.y>110){p.y=0;p.x=p.safe;p.vx=p.vy=0;p.on=true;p.inv=0;hurt();p.kb=.45;buf=0}
  if(p.y>-7&&onZ(p.x,4)&&p.inv<=0){hurt();p.vy=-400;p.hold=false}
  S.gear=S.gear.filter(o=>{if(Math.hypot(o.x-p.x,o.y-(p.y-22))<(TAG('VIS')?70:32)){S.bag.push(o.k);pop(o.x,o.y-20,'+ '+TYPES[o.k]);burst(o.x,o.y,SUN,6);snd(520,880,.14);return false}return true});
- S.stars=S.stars.filter(o=>{if(o.vy!=null){o.vy=Math.min(o.vy+300*d,120);o.y=Math.min(o.y+o.vy*d,-18)}if(Math.hypot(o.x-p.x,o.y-(p.y-22))<(TAG('VIS')?70:30)){S.te++;run.st++;if(!S.boss&&run.lvs)run.lvs.sg++;burst(o.x,o.y,SUN,4);snd(900,1500,.1);return false}return true});
+ S.stars=S.stars.filter(o=>{if(o.vy!=null){o.vy=Math.min(o.vy+300*d,120);o.y=Math.min(o.y+o.vy*d,-18)}if(Math.hypot(o.x-p.x,o.y-(p.y-22))<(TAG('VIS')?70:30)){S.te++;teGain(o.x,o.y);if(!S.boss&&run.lvs)run.lvs.sg++;burst(o.x,o.y,SUN,4);snd(900,1500,.1);return false}return true});
  S.pots=S.pots.filter(o=>{if(o.vy!=null){o.vy=Math.min(o.vy+300*d,110);o.y=Math.min(o.y+o.vy*d,-20)}if(Math.hypot(o.x-p.x,o.y-(p.y-22))<(TAG('VIS')?70:32)){potion(o.k);burst(o.x,o.y,o.k==='im'?'#8fe9ff':SUN,12);return false}return true});
  S.coins=S.coins.filter(o=>{o.vy=Math.min(o.vy+300*d,130);o.y=Math.min(o.y+o.vy*d,-12);if(Math.hypot(o.x-p.x,o.y-(p.y-18))<30){S.coin++;burst(o.x,o.y,SUN,5);snd(1200,1800,.09);return false}
   if(b&&o.y>-30&&Math.abs(o.x-(b.x+b.f*20))<30&&b.y>-10&&b.st!=='dead'){b.coins++;burst(o.x,o.y,'#d8a020',6);snd(300,200,.12);pop(b.x,-b.h-20,b.coins+' af 10!','#ff8a7a');if(b.coins>=10)die('coins');return false}return true});
@@ -415,7 +415,7 @@ function t3Step(d,p){const t=S.t3;t.msg=t.msg.filter(m=>(m.t+=d)<1.2);t.beam-=d;
   if(q.k==='fold')hit=t.jy<.2;else if(q.k==='delam')hit=q.ls.includes(t.lane)&&Math.abs(t.x-(t.lane-1)*T3.LW)<.6;else if(q.k==='bub')hit=q.l===t.lane&&t.jy>.42;
   if(hit){const was=p.inv;hurt('bug');if(was<=0&&!(S.imm>0))t3Msg(t,{fold:'Av! En fold!',delam:'Delaminering!',bub:'Luftlomme i hovedet!'}[q.k],'#ff8a7a')}}
  for(const q of t.it)if(!q.got&&q.z>z0-.6&&q.z<=z1+.6&&q.l===t.lane&&(q.hi?t.jy>.35:t.jy<.5)){q.got=1;
-  if(q.k==='g'){S.bag.push(q.t);t3Msg(t,'+ '+TYPES[q.t],SUN);snd(520,880,.14)}else if(q.k==='s'){S.te++;run.st++;if(run.lvs)run.lvs.sg++;snd(900,1500,.1)}else{potion(q.k)}}
+  if(q.k==='g'){S.bag.push(q.t);t3Msg(t,'+ '+TYPES[q.t],SUN);snd(520,880,.14)}else if(q.k==='s'){S.te++;teGain();if(run.lvs)run.lvs.sg++;snd(900,1500,.1)}else{potion(q.k)}}
  if(S.mode==='play'&&t.z+T3.PD>=T3.LEN){S.mode='won';S.end=0;snd(600,1200,.4,'triangle',.08);t3Msg(t,'Banen klaret!',SUN)}}
 function t3Draw(gy){const p=S.p,t=S.t3,W2=vw/2,hy=vh*.4,f=vh*.78,cz=t.z,prog=t.z/T3.LEN,sh=calm?0:S.shake*10,ox=rnd(-sh,sh),oy=rnd(-sh,sh);
  const P=(X,Y,dz)=>[W2+ox+(X-t.x*.35)*f/dz,hy+oy+Y*f/dz],fog=(c,dz)=>{const a=Math.min(1,dz/55);return c.map((v,i)=>Math.round(v*(1-a)+[34,28,18][i]*a))},rgb=c=>'rgb('+c.join(',')+')';
@@ -457,7 +457,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261219160446',NOTES=["Alle opgraderinger er nerfet: vandtryk, skudtempo og løbesko virker 59 % svagere, og ekstra liv giver et halvt hjerte pr. køb"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261219161011',NOTES=["TE er nerfet kraftigt: du skal nu samle 3 stjerner for at få 1 TE", "Banditten og kisterne giver også meget mindre TE"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:['Små rettelser og forbedringer']))u.appendChild(mk('li','',t));return u}
 function updPrompt(){show('Ny opdatering!','Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.',[btn('Opdatér nu',()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st','Nyt i denne version:'),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
@@ -1171,7 +1171,7 @@ function chOpen(i){const c=run.ch[i];if(!c||c.o)return;const cost=CHC[c.z];if(ru
  run.st-=cost;c.o=1;c.at=T;const r=Math.random();let m;
  if(r<.4){c.r=[0];m=['Tom! Bare støv og en gammel kaffekop.','#d8cbb4'];snd(300,150,.3,'sine',.06)}
  else if(r<.75){const k=Math.floor(Math.random()*6),n=[2,4,7][c.z]+Math.floor(Math.random()*3);SHOP.mat[k]+=n;saveShop();c.r=[1,k,n];m=['+'+n+' '+MATN()[k]+'!',SUN];snd(600,1100,.3,'triangle',.07)}
- else{const n=[4,8,13][c.z]+Math.floor(Math.random()*4);run.st+=n;c.r=[2,0,n];m=['+'+n+' TE!',SUN];snd(700,1400,.35,'triangle',.08)}
+ else{const n=[2,4,7][c.z]+Math.floor(Math.random()*3);run.st+=n;c.r=[2,0,n];m=['+'+n+' TE!',SUN];snd(700,1400,.35,'triangle',.08)}
  store.set('qcRun',run);map(null);S.chMsg=m;S.chT=2.6}
 function chestDraw(x,y,z,c,hov){const s=[.8,1,1.22][z]*(hov?1.08:1),op=c.o,u=op?cl((T-(c.at||0))*3,0,1):0;g.save();g.translate(x,y);g.scale(s,s);el(0,10,17,4,'#0003');
  rr(-15,-6,30,17,3,INK);rr(-13.5,-4.5,27,14,2,['#9a6a3a','#8a5a2c','#6e3f9a'][z]);rr(-13.5,0,27,2.4,0,SUN);rr(-2.4,-2,4.8,6,1,SUN);
