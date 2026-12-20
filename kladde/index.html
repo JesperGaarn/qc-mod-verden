@@ -495,7 +495,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261220131519',NOTES=["Du skal nu have en bruger for at spille. Log ind eller opret en bruger, når du åbner spillet"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261220131911',NOTES=["Du skal nu have en bruger for at spille. Log ind eller opret en bruger, når du åbner spillet"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:[_T('Små rettelser og forbedringer')]))u.appendChild(mk('li','',_T(t)));return u}
 function updPrompt(){show(_T('Ny opdatering!'),_T('Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.'),[btn(_T('Opdatér nu'),()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st',_T('Nyt i denne version:')),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
@@ -514,7 +514,7 @@ function dlApp(){wake();if(BIP){const e=BIP;BIP=null;e.prompt();e.userChoice.the
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,and=/Android/.test(navigator.userAgent);
  const L=ios?[_T('Åbn spillet i Safari.'),_T('Tryk på Del-knappen (firkanten med pilen op).'),_T('Vælg "Føj til hjemmeskærm" og tryk Tilføj.'),_T('Tip: Appen får sit eget gem. Tag en Gem-kode med fra Safari først.')]:and?[_T('Åbn spillet i Chrome.'),_T('Tryk på menuen med de tre prikker øverst til højre.'),_T('Vælg "Installer app" eller "Føj til startskærm".')]:[_T('Åbn spillet i Chrome eller Edge.'),_T('Klik på installér-ikonet i adresselinjen, eller vælg "Installer QC mod Verden" i menuen.')];
  show(_T('Download spillet'),_T('Så ligger spillet som en app på din skærm, i fuld skærm og altid opdateret.'),[btn(_T('Tilbage'),menu,1)],panel(notesList(L)),'menu')}
-function menu(){if(NEWV)return updPrompt();if(ONLINE()&&!AUTH&&location.hash!=='#test')return account();achCheck('cos');achCheck('bank');{const h=new Date().getHours();if(h<5)achGet('nat')}if(LANG==='en')achGet('eng');if(APP)achGet('app');if(!HOSTOK&&!movedSeen)return moved();if(!wnDone){wnDone=1;if(whatsNew()){wnShown=1;return show(_T('Nyt i spillet!'),_T('Spillet er blevet opdateret. Her er det nye:'),[btn(_T('Spil!'),()=>menu(),1)],panel(notesList(NOTES)),'menu')}}sbSend();const r=store.get('qcRun',null);
+function menu(){if(NEWV)return updPrompt();if(ONLINE()&&!AUTH&&location.hash!=='#test'){account();S.login=1;return}achCheck('cos');achCheck('bank');{const h=new Date().getHours();if(h<5)achGet('nat')}if(LANG==='en')achGet('eng');if(APP)achGet('app');if(!HOSTOK&&!movedSeen)return moved();if(!wnDone){wnDone=1;if(whatsNew()){wnShown=1;return show(_T('Nyt i spillet!'),_T('Spillet er blevet opdateret. Her er det nye:'),[btn(_T('Spil!'),()=>menu(),1)],panel(notesList(NOTES)),'menu')}}sbSend();const r=store.get('qcRun',null);
  if(r&&(Array.isArray(r.mat)||r.gear)){if(Array.isArray(r.mat))r.mat.forEach((n,i)=>SHOP.mat[i]+=Math.max(0,+n||0));for(const k in r.gear||{})if(GK.includes(k)&&!SHOP.gear.includes(k))SHOP.gear.push(k);delete r.mat;delete r.gear;saveShop();store.set('qcRun',r)}
  const res=r&&r.lv>0&&Array.isArray(r.order)&&r.lv<r.order.length;S={mode:'menu',home:1,res,rlv:res?r.lv+1:0};
  const go=()=>{if(res){run=r;run.w=run.w||1;run.st=run.st||0;run.up=run.up||{};map(null)}else levels()};
@@ -603,6 +603,55 @@ function account(msg){if(!ONLINE())return show(_T('Bruger'),_T('Brugere virker k
 async function cloudPull(){try{const c=await cloudLoad();if(!c){await cloudSave();return account(_T('Der lå ikke noget gem på brugeren, så dit spil fra denne enhed er nu gemt.'))}const d=readCode(c.code);if(!d)return account(_T('Gemmet på brugeren kunne ikke læses.'));
   const when=new Date(c.updated_at).toLocaleString('da-DK',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   show(_T('Hent dit spil?'),_T('Din bruger har et gem fra ')+when+_T('. Vil du hente det? Det erstatter fremgangen på denne enhed.'),[btn(_T('Ja, hent det'),()=>{useCode(d);cloudMsg=_T('Hentet fra skyen');menu()}),btn(_T('Nej, brug denne enhed'),async()=>{await cloudSave();account(_T('Dit spil fra denne enhed er gemt på brugeren.'))},1)],null,'menu')}catch(e){if(String(e.message)==='bad_token')authOut();account(authErr(e))}}
+// ===== baggrunde til login-skærmen =====
+let LOGINBG=(()=>{const m=/[?&]bg=(\d)/.exec(location.search);return m?+m[1]:1})();
+function lgBuzz(x,y,s){g.save();g.translate(x,y);g.scale(s,s);el(88,2,88,6,'#0006');rr(0,-112,176,92,22,INK);rr(3,-109,170,86,20,'#ff9e2c');rr(3,-109,170,44,20,'#fff4e6');rr(3,-72,170,8,0,'#fff4e6');for(let k=0;k<3;k++)rr(14+k*42,-100,36,28,6,'#2b3a55');rr(140,-100,30,30,8,'#2b3a55');el(168,-48,5,4,'#fff6a0');for(const wx of[38,138]){el(wx,-18,17,17,INK);el(wx,-18,13,13,'#2c3036');el(wx,-18,6,6,'#b9c0c8')}rr(52,-50,72,16,4,'#fff');txt(_T('QC-VAGT'),88,-42,10,INK);g.restore()}
+function lgTurb(x,y,h,a){limb(Math.max(2,h*.035),'#e8eef2',x,y,x,y-h);el(x,y-h,h*.04,h*.04,'#f4f4f4');for(let k=0;k<3;k++){const b=a+k*2.094;limb(Math.max(1.6,h*.03),'#f4f6f8',x,y-h,x+Math.cos(b)*h*.45,y-h+Math.sin(b)*h*.45)}}
+function lgBug(x,y,s,c){at(x,y,s,()=>{el(0,-12,16,13,INK);el(0,-12,13.5,10.5,c);limb(2,INK,-6,-20,-3,-14,-7,-8);el(-5,-15,3.4,3.4,'#fff');el(5,-15,3.4,3.4,'#fff');el(-4.4,-14.6,1.6,1.6,INK);el(5.6,-14.6,1.6,1.6,INK);rr(-4,-8,8,2,1,INK)})}
+function lgBubble(x,y,t,sz){g.font=sz+'px '+F;const w=g.measureText(t).width+22;rr(x-w/2,y-sz-6,w,sz+14,10,INK);rr(x-w/2+2,y-sz-4,w-4,sz+10,8,'#fff');poly('#fff',x-8,y+5,x+4,y+5,x-12,y+18);txt(t,x,y-sz/2+1,sz,INK)}
+function loginScene(){const k=LOGINBG,gy=vh*.94,cx=vw/2;
+ if(k===1){// plakat: QC mod alle bosserne
+  const G=g.createLinearGradient(0,0,0,vh);G.addColorStop(0,'#1a1036');G.addColorStop(.6,'#3b1d4a');G.addColorStop(1,'#14101f');g.fillStyle=G;g.fillRect(0,0,vw,vh);
+  g.save();g.globalAlpha=.16;g.translate(vw*.5,vh*.1);g.rotate(-.35);rr(-vw*.7,-30,vw*1.4,60,30,'#cfd8e3');g.restore();
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2+(calm?0:T*.05);g.globalAlpha=.06;poly('#ffd23d',cx,gy-120,cx+Math.cos(a)*vw,gy-120+Math.sin(a)*vw,cx+Math.cos(a+.12)*vw,gy-120+Math.sin(a+.12)*vw)}g.globalAlpha=1;
+  rr(0,gy,vw,vh-gy,0,'#0d0a16');
+  const row=[['tang',.18,-1],['bo',.3,-1],['jari',.42,-1],['piet',.58,1],['jorgen',.7,1],['luther',.82,1]],back=[['tl',.1],['palle',.24],['morten',.37],['kasper',.63],['amr',.76],['gl',.9]];
+  for(const[f,x]of back){g.globalAlpha=.55;at(vw*x,gy-vh*.05,Math.min(.8,vh/700),()=>FIG[f](x<.5?1:-1,{walk:calm?0:T*3}));g.globalAlpha=1}
+  for(const[f,x,d]of row)at(vw*x,gy,Math.min(1,vh/560),()=>FIG[f](-d,{walk:calm?0:T*4}));
+  at(cx+vw*.02,gy,Math.min(1.2,vh/470),()=>FIG.jhh(-1,{st:'yellT'}));
+  ndt(cx-vw*.06,gy,Math.min(2.2,vh/250),1,{qc:1,fear:0,still:calm,run:T*8});
+  for(let i=0;i<5;i++)star(vw*(.08+i*.21),vh*(.14+(i%2)*.06),10+(i%3)*3)}
+ else if(k===2){// en bane i fuld gang
+  const G=g.createLinearGradient(0,0,0,vh);G.addColorStop(0,'#5a3d2b');G.addColorStop(1,'#2e1f16');g.fillStyle=G;g.fillRect(0,0,vw,vh);
+  for(let x=-20;x<vw;x+=120){rr(x,vh*.18,100,gy-vh*.18,4,'#7a4c2c');for(let y=vh*.22;y<gy-20;y+=46){rr(x+6,y,88,6,2,'#5a361e');for(let b=0;b<8;b++)rr(x+10+b*10,y-30+((b*7+x)%9),8,30-((b*7+x)%9),2,['#c0392b','#2a9d8f','#e9c46a','#6a4c93','#f4a261'][(b+x/120|0)%5])}}
+  rr(0,gy,vw,vh-gy,0,'#3a2418');rr(0,gy,vw,6,0,'#8a5a3a');
+  blade(vw*.32,gy-vh*.26,vw*.18);blade(vw*.6,gy-vh*.4,vw*.14);
+  lgBug(vw*.22,gy,1.6,'#e5484d');lgBug(vw*.68,gy-vh*.4,1.4,'#7fc8ff');lgBug(vw*.5,gy,1.5,'#9fd06a');
+  for(let i=0;i<4;i++)at(vw*(.3+i*.12),vh*(.12+((i*37)%5)*.04)+(calm?0:(T*80+i*60)%(vh*.3)),1,()=>{g.rotate(i+(calm?0:T*2));rr(-15,-10,30,20,3,INK);rr(-13,-8,26,16,2,['#c0392b','#2a9d8f','#e9c46a','#6a4c93'][i]);rr(-13,-2,26,3,0,PAPER)});
+  for(let i=0;i<4;i++)star(vw*(.08+i*.05),gy-vh*.2,8);
+  ndt(vw*.4,gy-vh*.1,Math.min(1.9,vh/280),1,{qc:1,fear:1,mv:1,run:T*14});
+  for(let i=0;i<4;i++){const u=((calm?0:T*2)+i/4)%1;el(vw*.46+u*vw*.2,gy-vh*.16+u*u*20,5,4,'#7fd3ff')}
+  at(vw*.86,gy,Math.min(1.25,vh/450),()=>FIG.tang(-1,{tell:1}));lgBubble(vw*.7,gy-vh*.3,_T('Har du læst ZCI?'),18)}
+ else if(k===3){// fabrikken ved solnedgang
+  const G=g.createLinearGradient(0,0,0,vh);G.addColorStop(0,'#2b4c7e');G.addColorStop(.55,'#f2a65a');G.addColorStop(1,'#f7d08a');g.fillStyle=G;g.fillRect(0,0,vw,vh);
+  el(vw*.72,vh*.48,vh*.12,vh*.12,'#ffe7a0');
+  for(const[x,h,s]of[[.08,.5,1.1],[.2,.38,.9],[.88,.55,1],[.97,.4,.8],[.62,.3,.7]])lgTurb(vw*x,gy-vh*.12,vh*h,(calm?0:T*s)+x*9);
+  rr(vw*.22,gy-vh*.4,vw*.42,vh*.4,6,INK);rr(vw*.22+3,gy-vh*.4+3,vw*.42-6,vh*.4-6,4,'#c9d2dc');for(let i=0;i<6;i++)rr(vw*.22+3,gy-vh*.4+10+i*vh*.055,vw*.42-6,3,0,'#aab5c2');
+  rr(vw*.34,gy-vh*.34,vw*.18,vh*.08,6,'#2fb8a6');txt('VINGEFABRIK',vw*.43,gy-vh*.3,Math.min(22,vw*.025),'#fff');rr(vw*.46,gy-vh*.2,vw*.1,vh*.2,3,'#3b4350');
+  g.save();g.translate(vw*.3,gy-vh*.43);g.rotate(-.06);rr(0,-10,vw*.5,20,10,INK);rr(2,-8,vw*.5-4,16,8,'#eef2f6');g.restore();
+  rr(0,gy-vh*.12,vw,vh*.12+vh*.06,0,'#4a4f58');for(let x=(calm?0:-(T*120)%80);x<vw;x+=80)rr(x,gy-vh*.06,40,4,2,'#f2e6b0');rr(0,gy,vw,vh,0,'#2c6b3f');
+  lgBuzz(vw*.08+(calm?0:(T*60)%(vw*.4)),gy-vh*.03,Math.min(1.1,vh/420));
+  ndt(vw*.8,gy-vh*.04,Math.min(1.8,vh/300),-1,{qc:1,fear:0,still:1})}
+ else {// bosskamp mod Jan
+  const G=g.createLinearGradient(0,0,0,vh);G.addColorStop(0,'#3a4a5c');G.addColorStop(1,'#1e2733');g.fillStyle=G;g.fillRect(0,0,vw,vh);
+  rr(vw*.12,vh*.1,vw*.3,vh*.3,8,INK);rr(vw*.12+4,vh*.1+4,vw*.3-8,vh*.3-8,6,'#f4f6f8');txt(_T('Q4 RESULTATER'),vw*.27,vh*.15,16,INK);for(let i=0;i<5;i++)rr(vw*.15+i*vw*.05,vh*.36-(i*13+9)%60-10,vw*.03,(i*13+9)%60+10,2,['#2fa866','#e5484d','#3f7fd6','#ffd23d','#e5484d'][i]);
+  rr(0,gy,vw,vh-gy,0,'#161d26');rr(vw*.5,gy-vh*.12,vw*.36,vh*.12,6,'#6b4a33');
+  const bx=vw*.72;at(bx,gy,Math.min(1.45,vh/390),()=>FIG.jhh(-1,{st:'yellT',tell:1}));
+  lgBubble(bx-vw*.2,gy-vh*.36,_T('EVALUER SELV!'),22);lgBubble(bx+vw*.17,gy-vh*.42,'STEP Y!',18);
+  ndt(vw*.18,gy,Math.min(2,vh/260),1,{qc:1,fear:2,still:calm});
+  for(let i=0;i<6;i++){const u=((calm?0:T*1.6)+i/6)%1;el(vw*.25+u*(bx-vw*.28),gy-vh*.2-Math.sin(u*Math.PI)*vh*.08,6,5,'#7fd3ff')}
+  rr(vw*.3,vh*.06,vw*.4,14,7,INK);rr(vw*.3+3,vh*.06+3,(vw*.4-6)*.35,8,4,'#e5484d');txt('JAN',vw*.5,vh*.06-10,16,'#fff',INK)}
+ g.fillStyle='#0b0a1488';g.fillRect(0,0,vw,vh*.08)}
 function saveScreen(){const c=makeCode(),a=mk('textarea'),st=mk('p','st',_T('Koden er din gemte fremgang lige nu.')),cp=btn(_T('Kopiér koden'),async()=>{let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){a.focus();a.select();a.setSelectionRange(0,c.length);try{ok=document.execCommand('copy')}catch(x){}}st.textContent=ok?_T('Kopieret! Send den til dig selv, fx i en besked eller en note.'):_T('Koden er markeret. Hold fingeren på den, og vælg Kopiér.')});
  a.id='kode';a.readOnly=true;a.value=c;a.rows=2;a.setAttribute('aria-label',_T('Din gem-kode'));a.onfocus=()=>a.select();cp.classList.add('sm');
  const i=mk('textarea'),s2=mk('p','st',_T('Har du en kode fra en anden telefon eller computer?'));let d=null;const us=btn(_T('Hent fremgang'),()=>{if(d){useCode(d);d=null;menu();return}d=readCode(i.value);if(!d){s2.textContent=i.value.trim()?_T('Koden virker ikke. Tjek, at du fik det hele med.'):_T('Sæt koden ind i feltet først.');return}s2.textContent=_T('Fundet: ')+int(d.b,0,99999)+_T(' TE og niveau ')+Math.min(5,int(d.n,0,5)+1)+_T('. Det erstatter din fremgang her.');us.textContent=_T('Ja, erstat den')},1);
@@ -1396,7 +1445,7 @@ function hud(){const b=S.boss,w=cssW<392?52:58;let x=10;const y=32;for(let k=0;k
 function draw(){
  const z=S.boss?1:0;S.zoom=(S.zoom||0)+(z-(S.zoom||0))*.05;const asp=cssW/cssH;vw=Math.max(360+70*S.zoom,340*asp);sc=cssW/vw;vh=cssH/sc;GM=cssH<520&&touch?82:56;if(GM>56){vh=372;sc=cssH/vh;vw=cssW/sc}const gy=vh-(S.mode==='menu'&&GM>56?42:GM),dpr=cv.width/cssW;
  g.setTransform(dpr*sc,0,0,dpr*sc,0,0);if(S.bz){bzDraw();return}
- if(S.mode==='menu'){homeScene(gy,!S.home);return}if(S.mode==='map'){mapScene(gy);g.setTransform(dpr,0,0,dpr,0,0);if(S.fmT>0)fmDraw();return}
+ if(S.mode==='menu'){if(S.login){loginScene();return}homeScene(gy,!S.home);return}if(S.mode==='map'){mapScene(gy);g.setTransform(dpr,0,0,dpr,0,0);if(S.fmT>0)fmDraw();return}
  if(S.t3){t3Draw(gy);g.setTransform(dpr,0,0,dpr,0,0);if(['play','won','dead'].includes(S.mode))hud();return}
  const p=S.p,L=S.L;let tx=p.x+p.f*26-vw*.45;if(S.boss)tx=vw>L.A1-L.A0+40?(L.A0+L.A1-vw)/2:cl(p.x*.6+S.boss.x*.4-vw/2,L.A0-20,L.A1+20-vw);S.cam+=(Math.max(tx,-60)-S.cam)*.1;
  back(S.lv,S.cam,gy);const dim=[.34,.06,.2,.12,.2,.12,0,0,.04,.1,0,.12,0][S.lv];if(dim){g.globalAlpha=dim;g.fillStyle='#0d0a14';g.fillRect(0,0,vw,gy);g.globalAlpha=1}g.save();const k=calm?0:S.shake*14;g.translate(-S.cam+rnd(-k,k),gy+rnd(-k,k));world(gy);g.restore();g.setTransform(dpr,0,0,dpr,0,0);if(['play','won','dead'].includes(S.mode))hud();if(S.fmT>0)fmDraw()}
