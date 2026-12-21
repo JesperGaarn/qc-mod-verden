@@ -326,13 +326,25 @@ function weeklyMenu(){const W0=wkInfo(),d=LV[W0.lv],M=WMOD[W0.m],best=store.get(
 function weeklyDone(won){const r=run,pts=won?lvPts():0,t=Math.max(1000,Math.round(S.el*1000)),b=store.get('qcWeek',{});let msg='';
  if(won){const first=b.st!==r.wk,better=first||!b.t||t<b.t;if(first){SHOP.bank+=5;achStat('weekly');const j=stok(3);saveShop();msg=' Første gang i denne uge: +5 TE'+(j?_T(' og +3 julestokke'):'')+'.'}else if(better)msg=_T(' Ny personlig rekord i denne uge!');if(better)store.set('qcWeek',{st:r.wk,t});if(ONLINE())sbReq('weekly_scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({wk:r.wk,name:String(store.get('ndtName','')||'QC').slice(0,12),lv:S.lv,w:r.w,t,pts,ver:SBV})}).catch(()=>{})}
  show(won?_T('Ugens udfordring klaret!'):_T('Ugens udfordring gik ikke'),won?_T('Tid: ')+lvT(t)+_T(' · ')+pts+_T(' point.')+msg:_T('Prøv igen. Din bedste tid tæller.'),[btn(_T('Prøv igen'),()=>{spxStart('weekly',r.order,r.w,{wk:r.wk,wm:r.wm});fresh(7)}),btn(_T('Ugens liste'),()=>spxEnd(weeklyMenu),1),btn(_T('Til menuen'),()=>spxEnd(),1)],null,'end')}
-// ===== udfordrings-tavle på startsiden =====
-function chalBoard(){const x=176,y=-298,w=168,h=62,D0=dailyInfo(),W0=wkInfo(),nd=store.get('qcDaily',{}).d!==D0.d,nw=store.get('qcWeek',{}).st!==W0.st,bg=SEA?SEA.bg:'#1d3f6e',hv=S.hov==='chal';
- limb(2,'#0b1416',x+30,y-26,x+30,y);limb(2,'#0b1416',x+w-30,y-26,x+w-30,y);g.save();if(hv&&!calm){g.translate(x+w/2,y+h/2);g.scale(1.04,1.04);g.translate(-x-w/2,-y-h/2)}
- rr(x-4,y-4,w+8,h+8,10,INK);rr(x,y,w,h,8,bg);rr(x+4,y+4,w-8,h-8,6,'#0006');
- for(let k=0;k<14;k++){const t=k/14,px=k<7?x+6+t*2*(w-12):x+6+(1-(t-.5)*2)*(w-12),py=k<7?y+2:y+h-2,on=calm||Math.floor(T*4+k)%2;el(px,py,2.6,2.6,on?SUN:'#6b5a20')}
- txt((SEA?SEA.ic+' ':'')+_T('UDFORDRINGER'),x+w/2,y+19,14,SUN,INK);txt(_T('I dag · Ugen · Boss rush'),x+w/2,y+37,10,'#fff6ea');if(SEA)txt(SEA.n+_T(' til ')+SEA.end,x+w/2,y+51,8.5,'#ffd9a8');
- if(nd||nw){const bx=x+2,by=y-2,u=calm?1:1+.08*Math.sin(T*6);g.save();g.translate(bx,by);g.scale(u,u);el(0,0,15,11,INK);el(0,0,13,9,'#e5484d');txt(_T('NY!'),0,.5,9,'#fff');g.restore()}g.restore()}
+// ===== udfordringstavle (ny) og nedtælling til udrustning =====
+const ARMOR_AT=Date.parse('2026-12-25T11:00:00Z'),armorLeft=()=>ARMOR_AT-Date.now();
+function chalBoard(){const x=162,y=-306,w=196,h=84,D0=dailyInfo(),W0=wkInfo(),nd=store.get('qcDaily',{}).d!==D0.d,nw=store.get('qcWeek',{}).st!==W0.st,nb=store.get('qcWbTry','')!==W0.st,bg=SEA?SEA.bg:'#1d3f6e',hv=S.hov==='chal',pul=calm?1:.5+.5*Math.sin(T*3);
+ limb(2,'#0b1416',x+36,y-30,x+36,y);limb(2,'#0b1416',x+w-36,y-30,x+w-36,y);g.save();if(hv&&!calm){g.translate(x+w/2,y+h/2);g.scale(1.04,1.04);g.translate(-x-w/2,-y-h/2)}
+ g.globalAlpha=.25*pul;rr(x-10,y-10,w+20,h+20,18,SUN);g.globalAlpha=1;
+ rr(x-4,y-4,w+8,h+8,13,INK);rr(x,y,w,h,10,bg);rr(x+4,y+24,w-8,h-28,7,'#0b1416aa');
+ for(let k=0;k<16;k++){const t=k/15,on=calm||Math.floor(T*4+k)%2;el(x+8+t*(w-16),y+3,2.4,2.4,on?SUN:'#6b5a20');el(x+8+t*(w-16),y+h-3,2.4,2.4,on?SUN:'#6b5a20')}
+ txt((SEA?SEA.ic+' ':'')+_T('UDFORDRINGER'),x+w/2,y+14,14,SUN,INK);
+ const T4=[[_T('I DAG'),nd,'cal'],[_T('UGEN'),nw,'wk'],['RUSH',0,'sw'],['BOSS',nb,'sk']],tw=(w-20)/4;
+ T4.forEach(([n,dot,ic],i)=>{const cx=x+10+tw*i+tw/2,cy=y+44;rr(cx-tw/2+2,y+28,tw-4,h-36,6,'#ffffff14');
+  if(ic==='cal'){rr(cx-10,cy-11,20,18,3,INK);rr(cx-8.5,cy-7,17,12.5,2,'#fff6ea');rr(cx-8.5,cy-9.5,17,4,1,'#e5484d');txt(String(+D0.d.slice(8)),cx,cy-.5,9,INK)}
+  if(ic==='wk'){rr(cx-10,cy-11,20,18,3,INK);rr(cx-8.5,cy-7,17,12.5,2,'#fff6ea');rr(cx-8.5,cy-9.5,17,4,1,'#3f7fd6');txt('7',cx,cy-.5,10,INK)}
+  if(ic==='sw'){for(const sd of[-1,1]){limb(4,INK,cx-sd*9,cy+8,cx+sd*9,cy-10);limb(2.4,'#dfe6ea',cx-sd*8,cy+7,cx+sd*8,cy-9);limb(3,'#a8743f',cx-sd*9,cy+8,cx-sd*6,cy+5)}}
+  if(ic==='sk'){el(cx,cy-3,10,9,INK);el(cx,cy-3,8.6,7.6,'#b46cf0');el(cx-3,cy-4,2.2,2.4,INK);el(cx+3,cy-4,2.2,2.4,INK);rr(cx-5,cy+3,10,4,1,INK);rr(cx-4,cy+3.6,8,2.6,1,'#e9d6ff')}
+  txt(n,cx,y+h-12,9,'#fff6ea');
+  if(dot){const u=calm?1:1+.12*Math.sin(T*6+i);el(cx+tw/2-7,y+31,4.6*u,4.6*u,INK);el(cx+tw/2-7,y+31,3.4*u,3.4*u,'#e5484d')}});
+ g.restore()}
+function armorBanner(){const ms=armorLeft();if(ms<=0)return;const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60,x=96,y=-208,u=calm?0:Math.sin(T*2)*.03;
+ g.save();g.translate(x,y);g.rotate(-.06+u);rr(-64,-17,128,34,9,INK);rr(-61,-14,122,28,7,'#c4161c');rr(-61,-14,122,8,4,'#e5484d');txt('NY UDRUSTNING',0,-6,9.5,'#fff6ea');txt((d?d+'d ':'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'),0,6,12,SUN,INK);g.restore()}
 
 const D0=i=>LV[i];
 run=newRun();
@@ -600,7 +612,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){FADE=.38;$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261221141559',NOTES=["World boss: én kæmpe-boss for alle med fælles liv. Du har ét forsøg om ugen, og en ny boss lander hver onsdag", "Julestokke: tjen dem i juleeventet og køb vinger og auraer i Julebutikken", "Stjernerne på en bane giver nu højst 2 TE", "Månedens affixes: fra niveau 2 kører der 3 affixes ad gangen, og de skifter hver måned. Der er 15 i alt", "Ny opgradering: Salve skyder 3 skud ad gangen", "Højere niveauer er sværere: opgraderinger koster mere, og bosserne har mere liv", "Din minion kan blive slået ud af en udfordring og er så væk resten af banen", "Juleevent til og med 6. januar: klar baner og vind to præmier, der kun kan fås nu (Rensdyrgevir og Snefnug-spor)"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261221142924',NOTES=["World boss: én kæmpe-boss for alle med fælles liv. Du har ét forsøg om ugen, og en ny boss lander hver onsdag", "Julestokke: tjen dem i juleeventet og køb vinger og auraer i Julebutikken", "Stjernerne på en bane giver nu højst 2 TE", "Månedens affixes: fra niveau 2 kører der 3 affixes ad gangen, og de skifter hver måned. Der er 15 i alt", "Ny opgradering: Salve skyder 3 skud ad gangen", "Højere niveauer er sværere: opgraderinger koster mere, og bosserne har mere liv", "Din minion kan blive slået ud af en udfordring og er så væk resten af banen", "Juleevent til og med 6. januar: klar baner og vind to præmier, der kun kan fås nu (Rensdyrgevir og Snefnug-spor)"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:[_T('Små rettelser og forbedringer')]))u.appendChild(mk('li','',_T(t)));return u}
 function updPrompt(){show(_T('Ny opdatering!'),_T('Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.'),[btn(_T('Opdatér nu'),()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st',_T('Nyt i denne version:')),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
@@ -973,7 +985,7 @@ function backMenu(gy){const m=vw/2,f=calm?1:Math.sin(T*2.3)+Math.sin(T*5.1)+Math
  rr(X+58,gy-110,66,44,4,'#05090a');rr(X+62,gy-106,58,36,2,f<1?'#1a0a0a':'#3a0d10');txt(_T('DUMPET!'),X+91,gy-88,12.5,f<1?'#5a1a1a':'#ff4b3e');rr(X+86,gy-66,10,9,0,'#05090a');for(let n=0;n<7;n++)rr(X+10+(n*7%5),gy-62-n*4,36,3.2,0,n%3?'#d8cfb4':'#b0342f');rr(X+138,gy-72,13,14,2,'#d8cfb4');limb(2.4,'#d8cfb4',X+151,gy-69,X+156,gy-65,X+151,gy-61);
  for(const[a,d]of[[0,1],[vw,-1]]){g.strokeStyle='#b9cfc733';g.lineWidth=1.2;g.beginPath();for(const[q,w]of[[70,6],[54,34],[34,54],[6,74]]){g.moveTo(a,0);g.lineTo(a+d*q,w)}for(const k of[.45,.75,1]){g.moveTo(a+d*70*k,6*k);g.quadraticCurveTo(a+d*52*k,20*k,a+d*54*k,34*k);g.quadraticCurveTo(a+d*36*k,36*k,a+d*34*k,54*k);g.quadraticCurveTo(a+d*14*k,58*k,a+d*6*k,74*k)}g.stroke()}
  const sy=44+(calm?0:Math.sin(T*.9)*9),sx=vw-62;limb(1,'#b9cfc766',sx,0,sx,sy);for(const n of[-1,1])for(const q of[-4,0,4])limb(1.4,'#05090a',sx,sy+4,sx+n*9,sy+q,sx+n*12,sy+q+6);el(sx,sy+4,5,6,'#05090a')}
-const HS={rack:[[30,-212,124,212],_T('Knagerække'),()=>rack()],bench:[[166,-214,206,214],_T('Arbejdsbænk'),()=>bench()],me:[[390,-126,62,128],_T('Figur'),()=>figure()],shop:[[468,-192,100,192],_T('Butik'),()=>shop()],door:[[590,-212,112,212],_T('Start spillet'),()=>{}],dip:[[380,-262,74,62],_T('Diplomer'),()=>diplomas()],tv:[[46,-302,90,64],'Leaderboard',()=>showBoard()],buzz:[[724,-232,206,232],'ID Buzz',()=>bzMenu()],chal:[[172,-302,176,70],_T('Udfordringer'),()=>chalMenu()]};
+const HS={rack:[[30,-212,124,212],_T('Knagerække'),()=>rack()],bench:[[166,-214,206,214],_T('Arbejdsbænk'),()=>bench()],me:[[390,-126,62,128],_T('Figur'),()=>figure()],shop:[[468,-192,100,192],_T('Butik'),()=>shop()],door:[[590,-212,112,212],_T('Start spillet'),()=>{}],dip:[[380,-262,74,62],_T('Diplomer'),()=>diplomas()],tv:[[46,-302,90,64],'Leaderboard',()=>showBoard()],buzz:[[724,-232,206,232],'ID Buzz',()=>bzMenu()],chal:[[156,-312,208,96],_T('Udfordringer'),()=>chalMenu()]};
 let hsKey='';
 (()=>{const h=$('hs');for(const k in HS){const b=document.createElement('button');b.className='hs'+(k==='door'||k==='chal'?' main':'');b.id='hs_'+k;const t=document.createElement('span');t.textContent=HS[k][1];b.append(t);b.setAttribute('aria-label',HS[k][1]);
  b.onclick=()=>{wake();snd(700,900,.06,'triangle',.05);HS[k][2]()};b.onpointerenter=()=>{S.hov=k};b.onpointerleave=()=>{if(S.hov===k)S.hov=''};b.onfocus=()=>{S.hov=k};b.onblur=()=>{if(S.hov===k)S.hov=''};h.append(b)}})();
@@ -1011,7 +1023,7 @@ function homeScene(gy,dim){const s=Math.min(1.08,vw/950),ox=(vw-940*s)/2,P=(x,y)
  glow('dip',380,-262,74,62);rr(382,-260,70,52,4,INK);rr(385,-257,64,46,3,'#e0b44a');rr(389,-253,56,38,2,'#fff8e6');el(406,-237,8,8,'#c4161c');poly('#c4161c',401,-231,398,-220,404,-224,406,-219,408,-231);for(let i=0;i<3;i++)rr(418,-246+i*7,22-i*4,2,1,'#b9a98a');txt(SHOP.ach.length+'/'+ACH.length,417,-224,10,INK);
  // tv med leaderboard
  g.save();g.translate(-424,-34);glow('tv',470,-268,90,64);limb(2,'#0b1416',490,-268,500,-280,520,-268);rr(472,-266,86,58,6,INK);rr(476,-262,78,50,4,'#0d2a3a');txt('TOP 10',515,-252,9,SUN);for(let i=0;i<3;i++){el(486,-240+i*11,3.4,3.4,['#e0b44a','#c0c8d0','#c98a4a'][i]);rr(493,-242+i*11,(52-i*9)*(calm?1:.92+.08*Math.sin(T*2+i)),4,2,'#5fc4e8')}g.restore();
- chalBoard();
+ chalBoard();armorBanner();
  // garage med ID Buzz
  glow('buzz',724,-232,206,232);rr(728,-236,200,236,4,INK);rr(732,-232,192,232,2,'#1b2a2c');for(let i=0;i<5;i++)rr(732,-232+i*7,192,5,1,'#4a5a5c');rr(732,-197,192,4,0,'#0b1416');
  for(let i=0;i<6;i++)rr(740+i*32,-10,16,3,1,SUN);el(800,-4,26,4,'#0e1517');
