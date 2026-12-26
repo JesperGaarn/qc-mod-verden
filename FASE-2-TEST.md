@@ -33,7 +33,7 @@ Alle tal er målt i testen. "Portræt" = billedet blev vist i VS-introen på mob
 | Boss (kind) | Portræt mobil | Portræt lille mobil | Portræt PC | Hitbox (b × h) | Liv | Gameplay ens | Fallback | Visuelt |
 |---|---|---|---|---|---|---|---|---|
 | Tang (tang) | PASS | PASS | PASS | 26 × 132 | 17 | PASS | PASS | PASS |
-| Lasse Bo (bo) | PASS | PASS | PASS | 34 × 102 | 17 | PASS | PASS | PASS |
+| Lasse Bo (bo) | Taget ud | Taget ud | Taget ud | 34 × 102 | 17 | PASS | PASS | FAIL – portrættet viser ham tyk, det er han ikke (Jesper). Midlertidigt taget ud, viser tegnet figur, indtil et nyt portræt er klar |
 | Julian (jul) | PASS | PASS | PASS | 26 × 112 | 17 | PASS | PASS | PASS |
 | Jari (jari) | PASS | PASS | PASS | 25 × 108 | 17 | PASS | PASS | PASS |
 | Palle (palle) | PASS | PASS | PASS | 24 × 66 | 17 | PASS | PASS | PASS – replikken dækker bunden af gaven |
