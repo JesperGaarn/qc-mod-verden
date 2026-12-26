@@ -2,7 +2,7 @@
 
 **Dato:** 26-12-2026
 **Pakke:** QC-mod-Verden-Fase-3-v0.1 (tang.png, bo.png, jul.png – 1672 × 941 PNG, RGB)
-**Commit (kode og billeder på kladden):** `e956ae9` – build 20261226214331
+**Commit (kode og billeder på kladden):** `13d21c7` – build 20261226214331
 **Hvor:** kun `kladde/`. Live-versionen er ikke ændret. Ingen changelog-punkter, fordi det er ren grafik.
 
 ## Testmiljø
