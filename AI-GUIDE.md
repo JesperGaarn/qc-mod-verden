@@ -123,6 +123,9 @@ Samme placering af de fem bygninger som i Aalborg-billedet. Ingen tekst, ingen p
 
 ## 5. Regler for ændringer i spillet
 
+- **Før hver release:** Claude kører `python3 tools/qa.py kladde`, som tager skærmbilleder af de vigtigste skærme på telefon, lille telefon og PC og finder JavaScript-fejl og knapper uden for skærmen. En separat testassistent, der ikke har bygget ændringen, gennemser billederne. Fejl rettes før release.
+- **Hver morgen:** En planlagt opgave tjekker, at det live spil kører, og laver en kort rapport om spillerne.
+
 - Alt bygges først på kladden: https://jespergaarn.github.io/qc-mod-verden/kladde/
 - Det går først live, når Jesper skriver "release".
 - "Nyt i spillet" nævner kun nyheder i selve spillet – ikke ren grafik.
