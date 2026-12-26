@@ -659,7 +659,7 @@ function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui'
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){FADE=.38;$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
-const BUILD='20261226121522',NOTES=["Nye baner: Lasses bane foregår nu i omklædningen, hvor Monika styrer ham som en marionet, og Mortens villa er blevet til Stagis’ Monsterdal", "Piet kræver nu 2,5 stjerner i snit i stedet for 3. Månedens affixes ses som dødningehoveder på kortet – tryk på dem for at se, hvad de gør", "Dit spil hentes nu automatisk fra din bruger, når du logger ind, så du kan skifte enhed uden at miste noget", "Leaderboardet viser nu, hvem der er nået længst, ikke flest point. Aalborg har nu 4 niveauer", "Fra fredag 25. december kl. 12:00: udrustning, nærkamp med 1-hånds våben og stave med ild, is og lyn. Vandpistolen skal nu genlades efter 6 skud", "World boss: én kæmpe-boss for alle med fælles liv. Du har ét forsøg om ugen, og en ny boss lander hver onsdag", "Julestokke: tjen dem i juleeventet og køb vinger og auraer i Julebutikken", "Stjernerne på en bane giver nu højst 2 TE", "Månedens affixes: fra niveau 2 kører der 3 affixes ad gangen, og de skifter hver måned. Der er 15 i alt", "Ny opgradering: Salve skyder 3 skud ad gangen", "Højere niveauer er sværere: opgraderinger koster mere, og bosserne har mere liv", "Din minion kan blive slået ud af en udfordring og er så væk resten af banen", "Juleevent til og med 6. januar: klar baner og vind to præmier, der kun kan fås nu (Rensdyrgevir og Snefnug-spor)"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
+const BUILD='20261226124459',NOTES=["Nye baner: Lasses bane foregår nu i omklædningen, hvor Monika styrer ham som en marionet, og Mortens villa er blevet til Stagis’ Monsterdal", "Piet kræver nu 2,5 stjerner i snit i stedet for 3. Månedens affixes ses som dødningehoveder på kortet – tryk på dem for at se, hvad de gør", "Dit spil hentes nu automatisk fra din bruger, når du logger ind, så du kan skifte enhed uden at miste noget", "Leaderboardet viser nu, hvem der er nået længst, ikke flest point. Aalborg har nu 4 niveauer", "Fra fredag 25. december kl. 12:00: udrustning, nærkamp med 1-hånds våben og stave med ild, is og lyn. Vandpistolen skal nu genlades efter 6 skud", "World boss: én kæmpe-boss for alle med fælles liv. Du har ét forsøg om ugen, og en ny boss lander hver onsdag", "Julestokke: tjen dem i juleeventet og køb vinger og auraer i Julebutikken", "Stjernerne på en bane giver nu højst 2 TE", "Månedens affixes: fra niveau 2 kører der 3 affixes ad gangen, og de skifter hver måned. Der er 15 i alt", "Ny opgradering: Salve skyder 3 skud ad gangen", "Højere niveauer er sværere: opgraderinger koster mere, og bosserne har mere liv", "Din minion kan blive slået ud af en udfordring og er så væk resten af banen", "Juleevent til og med 6. januar: klar baner og vind to præmier, der kun kan fås nu (Rensdyrgevir og Snefnug-spor)"];let NEWV='',NEWN=[],wnDone=0,wnShown=0;
 function notesList(n){const u=mk('ul','notes');for(const t of(n&&n.length?n:[_T('Små rettelser og forbedringer')]))u.appendChild(mk('li','',_T(t)));return u}
 function updPrompt(){show(_T('Ny opdatering!'),_T('Der er kommet en ny version af spillet. Dit fremskridt bliver gemt.'),[btn(_T('Opdatér nu'),()=>{store.set('qcSeenV',NEWV);verReload()},1)],panel(mk('p','st',_T('Nyt i denne version:')),notesList(NEWN)),'menu')}
 function whatsNew(){const s=store.get('qcSeenV','');store.set('qcSeenV',BUILD);return s!==BUILD&&!!(s||store.get('ndtName',''))&&NOTES.length>0}
@@ -1101,7 +1101,77 @@ function aalKiosk(){ib(462,0,112,200,34,'#2f6fdb','#2459b5','#1d3f86');rr(462,-2
 function aalHall(){ib(580,0,132,300,96,'#c9d2de','#9eabbd','#e8edf3');rr(580,-300,132,300,0,'#c9d2de');for(let k=0;k<7;k++)rr(580,-300+k*42,132,1.6,0,'#a9b4c4');
  const r=[[600,-300],[662,-338]];poly(INK,592,-302,660,-345,700,-352,702,-346,648,-312,606,-300);poly('#fbfdff',596,-302,660,-342,698,-349,646,-312,608,-302);limb(1.2,'#c9d2de',604,-302,690,-347);
  rr(590,-292,112,22,4,INK);rr(592,-290,108,18,3,'#0f2a44');txt('QC-HALLEN',646,-281,11,'#ffd23d');if(XMAS)poly('#f4f7fb',580,-300,657,-348,789,-348,712,-300)}
+const IS=(i,j)=>[470+(i-j)*44,-255+(i+j)*11.5];
+function isoBox(i0,j0,wi,wj,h,cT,cL,cR,snow){const A=IS(i0,j0),B=IS(i0+wi,j0),C=IS(i0+wi,j0+wj),D=IS(i0,j0+wj);
+ poly(INK,D[0]-2,D[1]+1,C[0],C[1]+2.5,B[0]+2,B[1]+1,B[0]+2,B[1]-h-1,A[0],A[1]-h-2.5,D[0]-2,D[1]-h-1);
+ poly(cL,D[0],D[1],C[0],C[1],C[0],C[1]-h,D[0],D[1]-h);poly(cR,C[0],C[1],B[0],B[1],B[0],B[1]-h,C[0],C[1]-h);poly(snow?'#f4f7fb':cT,A[0],A[1]-h,B[0],B[1]-h,C[0],C[1]-h,D[0],D[1]-h);
+ limb(1.2,'#0003',C[0],C[1],C[0],C[1]-h);return[Math.min(D[0],A[0]),A[1]-h,Math.max(B[0],C[0])-Math.min(D[0],A[0]),C[1]-(A[1]-h)]}
+function isoFaceL(i,j,wi,h0,h1,c){const a=IS(i,j),b=IS(i+wi,j);poly(c,a[0],a[1]-h0,b[0],b[1]-h0,b[0],b[1]-h1,a[0],a[1]-h1)}
+function sign(x,y,w,h,bg,t,ts,tc){rr(x-w/2-2,y-h/2-2,w+4,h+4,6,INK);rr(x-w/2,y-h/2,w,h,5,bg);txt(t,x,y,ts,tc||'#fff')}
+function homeIso(gy,dim,s,ox,P,hv,bob){const N=aalNight(),X=XMAS;
+ // baggrund i skærmkoordinater
+ sky(gy,N?'#1d2b52':'#7cc6f2',N?'#3b4f86':'#b4e2fb',N?'#55608f':'#e8f6ff');
+ if(N)for(let i=0;i<40;i++){const x=(i*137.5)%vw,y=(i*61)%(gy*.5);el(x,y,1.2,1.2,'#fff8')}else{el(vw*.86,gy-360*s,20*s,20*s,'#ffe066')}
+ const H=gy-232*s;poly(N?'#2c3a63':'#7aa7c9',0,H,vw*.2,H-18*s,vw*.45,H-6*s,vw*.7,H-22*s,vw,H-10*s,vw,H+8*s,0,H+8*s);
+ for(let i=0;i<6;i++){const tx=ox+(600+i*58)*s,ty=H-12*s-(i%2)*3*s,h=44*s,sp=calm?i:T*1.6+i,c=N?'#c9d3e8':'#f4f7fb';limb(2*s,c,tx,ty,tx,ty-h);for(let k=0;k<3;k++){const a=sp+k*2.094;limb(1.6*s,c,tx,ty-h,tx+Math.cos(a)*17*s,ty-h+Math.sin(a)*17*s)}if(N)el(tx,ty-h-2*s,1.5*s,1.5*s,'#ff5050')}
+ rr(0,H+6*s,vw,vh,0,N?'#22406e':'#3d8fc4');for(let i=0;i<22;i++){const x=((i*97+T*8)%(vw+60))-30,y=H+14*s+(i*53%Math.max(20,vh-H))*.9;rr(x,y,22*s,1.6*s,1,N?'#5f86c0':'#a9dcf5')}
+ {const bx=ox+560*s,bw=300*s,by=H+6*s;rr(bx,by,bw,4*s,2,N?'#5a6684':'#d9dee8');for(let k=0;k<5;k++){const x=bx+k*bw/5;g.strokeStyle=N?'#5a6684':'#d9dee8';g.lineWidth=2*s;g.beginPath();g.moveTo(x,by+4*s);g.quadraticCurveTo(x+bw/10,by+14*s,x+bw/5,by+4*s);g.stroke()}}
+ {const hx=ox+150*s;el(hx,H+2*s,150*s,40*s,N?'#22392e':'#4f9a52');const tx=ox+120*s,tb=H-10*s,th=Math.max(90*s,Math.min(H-60,170*s));poly(INK,tx-7*s,tb,tx-3*s,tb-th,tx+3*s,tb-th,tx+7*s,tb);poly(N?'#8b93a8':'#e9edf2',tx-5.5*s,tb,tx-2*s,tb-th,tx+2*s,tb-th,tx+5.5*s,tb);
+  rr(tx-15*s,tb-th-16*s,30*s,15*s,5*s,INK);rr(tx-13*s,tb-th-14*s,26*s,11*s,4*s,'#e5484d');rr(tx-13*s,tb-th-10*s,26*s,3.5*s,0,N?'#ffd86b':'#9fdcff');rr(tx-1*s,tb-th-28*s,2*s,12*s,1,INK);el(tx,tb-th-29*s,1.8*s,1.8*s,'#ff5050')}
+ xmasLights(-20,vw+20,4);
+ g.save();g.translate(ox,gy);g.scale(s,s);
+ // kaj / plads
+ const pv=N?'#77718a':'#d8cfbd',pl=N?'#625d74':'#bfb49e',a=IS(0,0),b=IS(10,0),c=IS(10,10),d=IS(0,10);
+ poly(N?'#4a4658':'#9c9280',a[0],a[1]+10,b[0]+8,b[1]+10,c[0],c[1]+12,d[0]-8,d[1]+10);poly(pv,a[0],a[1],b[0],b[1],c[0],c[1],d[0],d[1]);
+ for(let k=1;k<10;k++){let p=IS(k,0),q=IS(k,10);limb(1,pl,p[0],p[1],q[0],q[1]);p=IS(0,k);q=IS(10,k);limb(1,pl,p[0],p[1],q[0],q[1])}
+ for(let k=0;k<=10;k+=2.5){const p=IS(10,k),q=IS(k,10);rr(p[0]-3,p[1]-8,6,9,3,'#2a2f3a');rr(q[0]-3,q[1]-8,6,9,3,'#2a2f3a')}
+ // Jomfru Ane Gade (huse langs venstre bagkant)
+ const C=['#e5484d','#ffd23d','#3fc4b4','#7c5cff','#ff9f43','#5ab0ff','#f78fb3','#9bdc6a'];
+ for(let k=0;k<6;k++){const h=56+((k*37)%4)*12,cc=C[k%8];isoBox(-1.3,k*1.15+.2,1.1,1.05,h,X?'#f4f7fb':'#8a4a3a',cc,cc,X);const p=IS(-.2,k*1.15+.72);for(let r=0;r<2;r++)rr(p[0]+4,p[1]-h+12+r*22,9,12,2,N?'#ffd86b':'#cfe8f5')}
+ {const p=IS(-.2,7.4);rr(p[0]-1,p[1]-70,3,70,1,'#3a3f4a');sign(p[0],p[1]-74,92,14,'#2f6fdb','JOMFRU ANE GADE',7.5)}
+ const glow=(k,r)=>{if(hv(k)){g.globalAlpha=.25+.1*Math.sin(T*6);rr(r[0]-8,r[1]-8,r[2]+16,r[3]+16,16,SUN);g.globalAlpha=1}},HR={};
+ // tv
+ {const p=IS(6.6,.2);rr(p[0]-2,p[1]-56,4,56,1,'#2a2f3a');const r=[p[0]-34,p[1]-104,68,48];HR.tv=r;glow('tv',r);rr(r[0],r[1],r[2],r[3],6,INK);rr(r[0]+4,r[1]+4,r[2]-8,r[3]-8,4,'#0d2a3a');txt('TOP 10',p[0],r[1]+13,8,SUN);for(let i=0;i<3;i++){el(r[0]+12,r[1]+24+i*7,2.4,2.4,['#e0b44a','#c0c8d0','#c98a4a'][i]);rr(r[0]+18,r[1]+22.5+i*7,(36-i*7)*(calm?1:.92+.08*Math.sin(T*2+i)),3,1.5,'#5fc4e8')}}
+ // QC-hallen med dør
+ {const r=isoBox(2.4,.4,2.6,2.2,105,X?'#f4f7fb':'#e8edf3','#c9d2de','#9eabbd',X);r[1]-=40;r[3]+=40;HR.door=r;
+  const top=IS(3.6,1.4);poly(INK,top[0]-50,top[1]-105,top[0]+20,top[1]-126,top[0]+58,top[1]-121,top[0]+54,top[1]-116,top[0]-42,top[1]-103);poly('#fbfdff',top[0]-46,top[1]-105,top[0]+20,top[1]-123,top[0]+54,top[1]-119,top[0]-38,top[1]-104);
+  for(let k=1;k<4;k++)isoFaceL(2.4,2.6,2.6,k*26,k*26+1.4,'#a9b4c4');
+  const d0=IS(3.2,2.6),d1=IS(4.3,2.6);if(!dim){const u=calm?.5:.5+.5*Math.sin(T*3.2);g.globalAlpha=.3+u*.4;poly(SUN,d0[0]-5,d0[1]+3,d1[0]+5,d1[1]+3,d1[0]+5,d1[1]-80,d0[0]-5,d0[1]-80);g.globalAlpha=1}
+  poly(INK,d0[0]-2,d0[1]+1,d1[0]+2,d1[1]+1,d1[0]+2,d1[1]-76,d0[0]-2,d0[1]-76);poly('#7a4c2c',d0[0],d0[1],d1[0],d1[1],d1[0],d1[1]-74,d0[0],d0[1]-74);
+  const w0=IS(3.45,2.6),w1=IS(4.05,2.6);poly('#9fc6c9',w0[0],w0[1]-64,w1[0],w1[1]-64,w1[0],w1[1]-44,w0[0],w0[1]-44);el(d1[0]-8,d1[1]-36,2.6,2.6,'#e0b44a');
+  if(X){const m=IS(3.75,2.6);for(let k=0;k<12;k++){const a=k/12*Math.PI*2;el(m[0]+Math.cos(a)*8,m[1]-30+Math.sin(a)*8,3.4,3.4,k%3?'#2f8f3f':'#3fae4f')}el(m[0],m[1]-22,3,3,'#e5484d')}
+  const m=IS(3.75,2.6);sign(m[0],m[1]-90,60,16,'#c4161c',_T('BANE ')+(S.rlv||1),10,PAPER);if(!dim){const ay=m[1]-122+(calm?0:Math.sin(T*4)*5);poly(INK,m[0]-14,ay-4,m[0]+14,ay-4,m[0]+14,ay+8,m[0]+24,ay+8,m[0],ay+26,m[0]-24,ay+8,m[0]-14,ay+8);poly(SUN,m[0]-11,ay-1,m[0]+11,ay-1,m[0]+11,ay+11,m[0]+18,ay+11,m[0],ay+22,m[0]-18,ay+11,m[0]-11,ay+11)}
+  const hs=IS(5,1.5);sign(hs[0]-4,hs[1]-96,74,16,'#0f2a44','QC-HALLEN',10,'#ffd23d');
+  const dp=IS(5,1.05);HR.dip=[dp[0]-22,dp[1]-58,44,36];glow('dip',HR.dip);rr(dp[0]-22,dp[1]-58,44,34,4,INK);rr(dp[0]-19,dp[1]-55,38,28,3,'#e0b44a');rr(dp[0]-16,dp[1]-52,32,22,2,'#fff8e6');el(dp[0]-7,dp[1]-43,5,5,'#c4161c');txt(SHOP.ach.length+'/'+ACH.length,dp[0]+6,dp[1]-37,7,INK)}
+ // butik
+ {const r=isoBox(6.2,1.6,1.4,1.4,64,'#1d3f86','#2f6fdb','#2459b5',X);HR.shop=r;glow('shop',r);const p=IS(6.9,3);for(let k=0;k<5;k++){const q=IS(6.2+k*.28,3);poly(k%2?'#fff':'#e5484d',q[0],q[1]-64,q[0]+12.3,q[1]-64+3.2,q[0]+15,q[1]-50,q[0]+3,q[1]-53)}
+  sign(p[0],p[1]-82,58,18,'#ffd23d',_T('BUTIK'),11,INK);rr(p[0]-26,p[1]-46,52,16,4,INK);txt('★ '+(S.te|0)+' TE',p[0],p[1]-38,9,SUN)}
+ // værksted
+ {const r=isoBox(.6,4,2.2,2.6,76,X?'#f4f7fb':'#7a3a2a','#e9d6ad','#c9b48a',X);HR.bench=r;glow('bench',r);for(let k=1;k<7;k++){const q=IS(.6+k*.31,6.6);limb(1,'#c9b48a',q[0],q[1],q[0],q[1]-76)}
+  const f0=IS(.85,6.6),f1=IS(2.55,6.6);poly(INK,f0[0]-2,f0[1]-24,f1[0]+2,f1[1]-24,f1[0]+2,f1[1]-66,f0[0]-2,f0[1]-66);poly('#c9a26b',f0[0],f0[1]-26,f1[0],f1[1]-26,f1[0],f1[1]-64,f0[0],f0[1]-64);
+  for(let i=0;i<4;i++){const q=IS(1.05+i*.42,6.6);tIcon(i,q[0],q[1]-45+bob('bench')*(i%2?1:-1),.48)}const m=IS(1.7,6.6);sign(m[0],m[1]-88,74,16,'#5a3a1a',_T('VÆRKSTED'),9);
+  if(GK.some(canMake)&&!dim){const y=m[1]-110+(calm?0:Math.sin(T*4)*3);el(m[0]+40,y,11,11,INK);el(m[0]+40,y,9,9,SUN);txt('!',m[0]+40,y+1,13,INK)}}
+ // juletræ
+ if(X){const p=IS(3,5.6);rr(p[0]-3,p[1]-14,6,14,1,'#6b4428');for(let k=0;k<3;k++)poly(k%2?'#2f8f3f':'#3fae4f',p[0]-22+k*5,p[1]-12-k*18,p[0]+22-k*5,p[1]-12-k*18,p[0],p[1]-40-k*18);for(let k=0;k<7;k++)el(p[0]-12+((k*7)%24),p[1]-22-k*8,2,2,['#e5484d','#ffd23d','#5ab0ff'][k%3]);el(p[0],p[1]-88,4,4,SUN)}
+ // figur
+ {const p=IS(4.6,4.9);HR.me=[p[0]-30,p[1]-118,60,120];if(SHOP.pet)at(p[0]-34,p[1]-(SHOP.pet===3?50:0),.9,()=>petDraw(SHOP.pet,0,0,1,0));glow('me',HR.me);ndt(p[0],p[1]-bob('me')*-1,1.1,1,{qc:1,fear:0,still:calm});const tt=titleTxt();if(tt){g.font='10px '+F;const w=g.measureText(tt).width+14;rr(p[0]-w/2,p[1]-132,w,15,6,INK);rr(p[0]-w/2+1.5,p[1]-130.5,w-3,12,5,'#6a3fb0');txt(tt,p[0],p[1]-125,10,SUN)}}
+ // udrustning-bod
+ {const r=isoBox(7.4,4.2,1.4,1.4,56,'#a8703e','#7a4a2a','#5a3420',X);HR.rack=r;glow('rack',r);for(let k=0;k<6;k++){const q=IS(7.4+k*.233,5.6);poly(k%2?'#fff':'#e5484d',q[0],q[1]-56,q[0]+10.3,q[1]-56+2.7,q[0]+13,q[1]-44,q[0]+3,q[1]-46)}
+  const p=IS(8.1,5.6);GK.slice(0,3).forEach((k,i)=>{const own=SHOP.gear.includes(k);at(p[0]-22+i*22,p[1]-26+bob('rack')*(i%2?1:-1),.36,()=>{g.translate(-34,-24);g.globalAlpha=own?1:.3;gearIcon(k);g.globalAlpha=1})});sign(p[0],p[1]-74,ARM()?78:82,15,'#5a3420',ARM()?'UDRUSTNING':'KNAGERÆKKE',8)}
+ // udfordringstavle (bagerst)
+ {const k=.74,q=IS(1.5,9.5),x0=q[0]-196*k/2,y0=q[1]-104;HR.chal=[x0,y0,196*k,84*k];for(const px of[x0+20,x0+196*k-20])rr(px-2,y0+84*k,4,104-84*k,1,'#2a2f3a');glow('chal',HR.chal);g.save();g.translate(x0-162*k,y0+306*k);g.scale(k,k);chalBoard();g.restore()}
+ // ID Buzz på kajen
+ {const p=IS(8.4,8.4);const r=[p[0]-62,p[1]-64,170,68];HR.buzz=r;glow('buzz',r);poly('#0002',p[0]-54,p[1]+2,p[0]+56,p[1]+2,p[0]+46,p[1]-7,p[0]-62,p[1]-7);const j=hv('buzz')&&!calm?Math.sin(T*12)*1:0;buzzSide(p[0]-60,p[1]-4+j,.6);sign(p[0]+62,p[1]-40,92,14,'#2fb8a6','ID BUZZ · ENDLESS',7.5);if(SHOP.bz.b)txt('lvl '+SHOP.bz.b,p[0]+62,p[1]-24,8,SUN)}
+ armorBannerIso&&armorBannerIso(HR);
+ for(const k in HR)if(HS[k])HS[k][0]=HR[k];
+ g.restore();
+ if(dim){g.fillStyle='#061012c0';g.fillRect(0,0,vw,vh);return}
+ let key='';for(const k in HS){const[x,y,w,h]=HS[k][0],[a2,b2]=P(x,y);key+=k+':'+Math.round(a2*sc)+','+Math.round(b2*sc)+','+Math.round(w*s*sc)+','+Math.round(h*s*sc)+';'}
+ if(key!==hsKey){hsKey=key;for(const k in HS){const[x,y,w,h]=HS[k][0],[a2,b2]=P(x,y),e=$('hs_'+k);if(!e)continue;Object.assign(e.style,{left:a2*sc+'px',top:b2*sc+'px',width:w*s*sc+'px',height:h*s*sc+'px'})}}
+ for(const k in HS){const e=$('hs_'+k);if(e&&e.firstChild.textContent!==HS[k][1])e.firstChild.textContent=HS[k][1]}}
+function armorBannerIso(HR){const ms=armorLeft();if(ms<=0)return;const r=HR.rack;g.save();g.translate(r[0]+r[2]/2-92*.6,r[1]-26+208*.6);g.scale(.6,.6);armorBanner();g.restore()}
 function homeScene(gy,dim){const s=Math.min(1.7,vw/(vh<420?1010:950),(gy-70)/330),ox=(vw-940*s)/2,P=(x,y)=>[ox+x*s,gy+y*s],hv=k=>S.hov===k&&!dim,bob=k=>hv(k)&&!calm?Math.sin(T*9)*1.5:0;
+ if(!window.QCOLDHOME)return homeIso(gy,dim,s,ox,P,hv,bob);
  aalborgBack(gy,s,ox);
  g.save();g.translate(ox,gy);g.scale(s,s);aalborgPlaza(dim);aalStall();aalShed();aalKiosk();aalHall();
  // knagerække
