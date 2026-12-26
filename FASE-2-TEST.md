@@ -1,7 +1,7 @@
-# Fase 2 – Boss- og spillerportrætter (v1.0): testrapport
+# Fase 2 – Boss- og spillerportrætter (v1.1): testrapport
 
 **Status:** Integreret på kladden (build 20261226205341). Ikke udgivet – live er uændret.
-**Pakke:** QC-mod-Verden-Fase-2-v1.0 (erstatter pilotpakken v0.1). 15 boss-portrætter + QC-spillerportræt, inkl. de rettede Tang, Luther og Stagis.
+**Pakke:** QC-mod-Verden-Fase-2-v1.1 (erstatter v1.0 og pilotpakken v0.1). I v1.1 er kun `bo.png` (Lasse Bo) ny – de øvrige 15 filer er byte-identiske med v1.0 (md5 tjekket). 15 boss-portrætter + QC-spillerportræt, inkl. de rettede Tang, Luther og Stagis.
 
 **Testmetode:** Automatiske browsertests (Chromium via Playwright) mod det lokalt byggede spil i testtilstand, en gameplay-sammenligning med kladden fra før fase 2, og visuel gennemgang af alle skærmbilleder. Kun emulerede skærme – ikke en fysisk telefon.
 
@@ -33,7 +33,7 @@ Alle tal er målt i testen. "Portræt" = billedet blev vist i VS-introen på mob
 | Boss (kind) | Portræt mobil | Portræt lille mobil | Portræt PC | Hitbox (b × h) | Liv | Gameplay ens | Fallback | Visuelt |
 |---|---|---|---|---|---|---|---|---|
 | Tang (tang) | PASS | PASS | PASS | 26 × 132 | 17 | PASS | PASS | PASS |
-| Lasse Bo (bo) | Taget ud | Taget ud | Taget ud | 34 × 102 | 17 | PASS | PASS | FAIL – portrættet viser ham tyk, det er han ikke (Jesper). Midlertidigt taget ud, viser tegnet figur, indtil et nyt portræt er klar |
+| Lasse Bo (bo) | PASS | PASS | PASS | 34 × 102 | 17 | PASS | PASS | PASS (v1.1) – nyt portræt, normalbygget. v1.0-portrættet var FAIL (for tyk, Jesper) og blev taget ud indtil v1.1. Se `docs/fase2/lasse-bo.jpg` |
 | Julian (jul) | PASS | PASS | PASS | 26 × 112 | 17 | PASS | PASS | PASS |
 | Jari (jari) | PASS | PASS | PASS | 25 × 108 | 17 | PASS | PASS | PASS |
 | Palle (palle) | PASS | PASS | PASS | 24 × 66 | 17 | PASS | PASS | PASS – replikken dækker bunden af gaven |
@@ -90,7 +90,7 @@ Langsom forbindelse – Lasse og Stagis, mens billederne stadig hentes, og efter
 | 8 | Fallback ved manglende billede | PASS | Med alle portrætfiler blokeret viste alle 15 bosser og QC deres tegnede figur. Ingen fejl. |
 | 9 | Langsom forbindelse | PASS | Mens billederne blev holdt tilbage, viste Lasse, Stagis og Tang tegnede figurer. Efter billederne kom frem, viste de næste VS-introer portrætterne. Et billede skifter aldrig midt i en intro. |
 | 10 | Datamængde | PASS | Ved opstart hentes kun hjemmebanen og QC-portrættet. Bossens portræt hentes først, når banen starter (målt: `jan.png` ved Jans bane). |
-| 11 | Gameplay, animationer og hitboxes uændrede | PASS | 20 sekunders simuleret bosskamp med fast tilfældighed for 16 bosser: Bossens tilstand, position, liv og størrelse var identiske før og efter i alle målinger. Gameplay-figurerne tegnes af uændret kode. |
+| 11 | Gameplay, animationer og hitboxes uændrede | PASS | 20 sekunders simuleret bosskamp for 16 bosser, med tilfældigheden nulstillet til samme seed før hver kamp: Bossens tilstand, position, liv og størrelse var identiske før og efter i alle målinger. Gameplay-figurerne tegnes af uændret kode. **Rettelse til v1.0-rapporten:** Den første testmetode seedede kun ved sidestart, så spillets egen løkke kunne bruge tilfældige tal mellem kampene. En kørsel af samme build mod sig selv gav derfor 3 falske forskelle. Metoden er rettet (kontrol: samme build mod sig selv = 0 forskelle), og resultatet ovenfor er fra den rettede metode. |
 | 12 | Regression: fuld gennemspilning | PASS | Testen af alle 18 baner, gem-kode og ny enhed kører som før. |
 | 13 | Regression: dagens udfordring og boss rush | PASS | Boss rush: 16 af 16 bosser besejret, ingen fejl. |
 | 14 | Ingen JavaScript-fejl | PASS | 0 fejl i alle kørsler. |
