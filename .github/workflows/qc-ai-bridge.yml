@@ -60,3 +60,41 @@ jobs:
           hits = [label for label, pattern in rules if re.search(pattern, data)]
           print("QC-DIAG: " + (", ".join(hits) if hits else "unclassified model execution error"))
           PY
+
+      - name: Check Claude CLI directly with the same secret
+        if: failure()
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re, subprocess, tempfile
+          exe = pathlib.Path.home() / ".local/bin/claude"
+          if not exe.is_file():
+              print("QC-CLI: executable not found")
+              raise SystemExit(0)
+          if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+              print("QC-CLI: secret missing")
+              raise SystemExit(0)
+          try:
+              with tempfile.TemporaryDirectory() as work:
+                  result = subprocess.run([str(exe), "-p", "Svar kun med OK"], cwd=work, text=True, capture_output=True, timeout=60)
+          except subprocess.TimeoutExpired:
+              print("QC-CLI: timeout")
+              raise SystemExit(0)
+          if result.returncode == 0:
+              print("QC-CLI: success OK" if result.stdout.strip() == "OK" else "QC-CLI: success with other response")
+              raise SystemExit(0)
+          data = (result.stdout + "\n" + result.stderr).lower()
+          rules = [
+              ("authentication", r"invalid api key|authentication_error|invalid[_ -]token|token (?:has )?expired|not logged in|please run /login|unauthorized|authentication|oauth|unauthenticated"),
+              ("rate_or_usage_limit", r"rate_limit_error|rate limit|usage limit|hit your limit|too many requests|overloaded|reset"),
+              ("account_or_billing", r"credit balance|billing|payment required|subscription|account.{0,30}(?:disabled|suspended)"),
+              ("model_access", r"model.{0,80}(?:not found|not available|not supported|no access|does not exist)|model_not_found|not_found_error"),
+              ("permission", r"permission_error|forbidden|insufficient permissions|access denied"),
+              ("network", r"connection refused|unable to connect|network error|econnreset|etimedout|enotfound|certificate verify|api connection"),
+              ("invalid_request", r"invalid_request_error|invalid request|invalid model|bad request"),
+          ]
+          hits = [label for label, pattern in rules if re.search(pattern, data)]
+          print("QC-CLI: exit " + str(result.returncode) + "; " + (", ".join(hits) if hits else "unclassified error"))
+          PY
