@@ -20,14 +20,16 @@ window.F4={on:true,K:{},ark:{},k:null,mem:new WeakMap(),stat:{ny:0,gammel:0,pose
  cell(g,im,q,clip,k=this.k){const [w,h]=k.cell,[r,c]=k.frames[q[0]][q[1]],[px,py]=k.pivot,u=k.unit;g.save();if(clip){g.beginPath();clip.forEach(([x,y],i)=>g[i?'lineTo':'moveTo']((x-px)/u,(y-py)/u));g.clip()}g.drawImage(im,c*w,r*h,w,h,-px/u,-py/u,w/u,h/u);g.restore()},
  ben([s,i]){const B=this.k.upper,[X,Y]=B.cut[s][i],t=B.waist+B.offset[s][i][1],[w,h]=this.k.cell;return[[0,t],[X,t],[X,Y],[w,Y],[w,h],[0,h]]},
  // Kaldes i stedet for spillets ndt() på spillerens plads.
- tegn(ndt,g,c,x,y,s,f,o){const im=this.ark[o.qc?'qc':'ndt'];if(!im||!this.plain(c,o)){this.stat.gammel++;return ndt(x,y,s,f,o)}
-  this.stat.ny++;const q=this.pose(c,o),k=this.k,u=k.unit,B=k.upper;this.stat.pose=q.legs.join('')+(q.aim&&q.aim!==q.legs?'+'+q.aim.join(''):'');
+ tegn(ndt,g,c,x,y,s,f,o){let im=this.ark[o.qc?'qc':'ndt'];const ren=this.plain(c,o),ud=!ren&&this.kanUdstyr(c,o);if(!im||!ren&&!ud){this.stat.gammel++;return ndt(x,y,s,f,o)}
+  if(ud)im=this.farv(o.qc?'qc':'ndt',this.valg(c));this.stat.ny++;const q=this.pose(c,o),k=this.k,u=k.unit,B=k.upper;this.stat.pose=q.legs.join('')+(q.aim&&q.aim!==q.legs?'+'+q.aim.join(''):'');
   g.save();g.translate(x,y);g.scale(s,s);if(c.p.on){g.fillStyle='#3a163844';g.beginPath();g.ellipse(0,0,13,3,0,0,7);g.fill()}g.scale(f,1);g.imageSmoothingQuality='high';
   let dx=0,dy=0;
   if(q.aim&&q.aim!==q.legs){[dx,dy]=B.offset[q.legs[0]][q.legs[1]];this.cell(g,im,q.legs,this.ben(q.legs));g.save();g.translate(dx/u,dy/u);this.cell(g,im,q.aim,B.body);g.restore()}
   else this.cell(g,im,q.legs);
-  if(q.aim){const a=k.anchors,i=q.aim[1],[gx,gy]=a.grip.shoot[i];this.scanner(g,im,q.aim,gx,gy,dx,dy,a.grip_angle.shoot[i]*Math.PI/180,c.p.thr>0?['scanner_fire',i]:['scanner_aim',0])}
-  else{const h=(k.carry[q.legs[0]]||[])[q.legs[1]];if(h)this.scanner(g,im,q.legs,h[0],h[1],0,0,0,['scanner_idle',0])}
+  if(ud)this.dele(g,c,q.legs);
+  const bær=(q.aim?null:(k.carry[q.legs[0]]||[])[q.legs[1]]);if(ud&&o.wm!=='pistol'){const h=q.aim?k.anchors.grip.shoot[q.aim[1]]:bær;if(h)this.våben(g,c,im,q.aim||q.legs,h[0],h[1],dx,dy,o.wm)}
+  else if(q.aim){const a=k.anchors,i=q.aim[1],[gx,gy]=a.grip.shoot[i];this.scanner(g,im,q.aim,gx,gy,dx,dy,a.grip_angle.shoot[i]*Math.PI/180,c.p.thr>0?['scanner_fire',i]:['scanner_aim',0])}
+  else{const h=bær;if(h)this.scanner(g,im,q.legs,h[0],h[1],0,0,0,['scanner_idle',0])}
   if(c.SHOP.tag===2)this.skilt(g,q.aim||q.legs,q.aim?dx:0,q.aim?dy:0,f);
   g.restore()},
  // Scanneren ligger på hånden, og knytnæven tegnes igen ovenpå, så den holder om grebet.

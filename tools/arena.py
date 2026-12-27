@@ -9,7 +9,7 @@ import functools,http.server,json,re,sys,threading,webbrowser
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];JS=ROOT/'tools/arena/arena.js'
 # De eneste steder, hvor arenaen kobler den nye spillertegning på. Det sker i den side, der vises, aldrig i kladden.
-CTX='{S,p,T,calm,ME,SHOP,AL:aLook()'
+CTX='{S,p,T,calm,ME,SHOP,LOOK,AL:aLook()'
 BOSSER='{tang,bo,jul,jari,palle,piet,luther,lasse,morten,jorgen,jhh,kasper,tl,gl,amr,tr}'
 HOOKS=[('ndt(p.x,p.y-(S.auto?9:0),1.05,p.f,{run:','F4.tegn(ndt,g,'+CTX+'},p.x,p.y-(S.auto?9:0),1.05,p.f,{run:'),
  ('for(const s of S.shots)shotDraw(s)','for(const s of S.shots)F4.skud(shotDraw,g,'+CTX+',qc:QC(),wm:WMODE(),fear:FEAR(S.pos)},s);F4.slut(g,S,T)'),
@@ -21,7 +21,7 @@ def page():
         if s.count(a)!=1:sys.exit('STOP: spillets tegnekode er ændret, ret HOOKS i tools/arena.py: '+a)
         s=s.replace(a,b)
     tag='<script src="arena.js"></script>';a=s.index('<script>');b=s.rindex('</body>')
-    return s[:a]+'<script>window.ARK='+json.dumps(sorted(f.stem for f in (JS.parent/'sprites').glob('*.webp')))+'</script><script src="spiller.js"></script><script src="boss.js"></script>'+tag+s[a:b]+tag+s[b:]
+    return s[:a]+'<script>window.ARK='+json.dumps(sorted(f.stem for f in (JS.parent/'sprites').glob('*.webp')))+'</script><script src="spiller.js"></script><script src="boss.js"></script><script src="udstyr.js"></script>'+tag+s[a:b]+tag+s[b:]
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):
@@ -29,7 +29,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if path=='/':self.send_response(302);self.send_header('Location','/kladde/arena');self.end_headers();return
         if path=='/kladde/arena':return self.text(page(),'text/html')
         if path=='/kladde/arena.js':return self.text(JS.read_text(encoding='utf-8'),'text/javascript')
-        if path in('/kladde/spiller.js','/kladde/boss.js'):return self.text((JS.parent/path.rsplit('/',1)[1]).read_text(encoding='utf-8'),'text/javascript')
+        if path in('/kladde/spiller.js','/kladde/boss.js','/kladde/udstyr.js'):return self.text((JS.parent/path.rsplit('/',1)[1]).read_text(encoding='utf-8'),'text/javascript')
         if path=='/kladde/kontrakt.json':return self.text((ROOT/'docs/fase4/kontrakt.json').read_text(encoding='utf-8'),'application/json')
         if re.fullmatch(r'/kladde/arena-sprites/[a-z]+\.webp',path):
             f=JS.parent/'sprites'/path.rsplit('/',1)[1]

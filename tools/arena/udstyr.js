@@ -1,0 +1,29 @@
+// PROTOTYPE til fase 4: rustning, våben og valgt udseende på den nye spillerfigur. Er slået fra, til Jesper har godkendt løsningen.
+// 1) Felterne hjelm, vest, støvler, tøj, hud og hår findes automatisk i arket og farves om. 2) Løse dele sættes på ankerpunkter (kontraktens player.gear).
+// Delene er foreløbigt tegnet i kode. Egenskaber, skade og regler røres ikke.
+Object.assign(F4,{gear:false,farvet:new Map(),
+ // Kan figuren vises med det udstyr og udseende? Resten bruger spillets egen figur.
+ kanUdstyr(c,o){const s=c.SHOP,m=c.ME;return this.on&&this.gear&&this.k&&this.k.gear&&['pistol','melee','stav'].includes(o.wm)&&!o.diz&&!c.S.auto&&(o.fear||0)<5&&!s.out&&!s.fac&&!s.hat&&!s.gun&&!s.wng&&!s.aur&&(s.tag===0||s.tag===2)&&!m.g&&!m.h&&!m.x},
+ hsv(r,g,b){const M=Math.max(r,g,b),d=M-Math.min(r,g,b);return[d?(M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4)*60:0,M?d/M:0,M/255]},
+ // 1 hjelm, 2 vest, 3 støvler, 4 tøj, 5 hud, 6 hår. Findes én gang i QC-arket og passer også til NDT-arket, som har samme omrids.
+ felter(){if(this.felt)return this.felt;const im=this.ark.qc,W=im.width,H=im.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,W,H).data,F=new Uint8Array(W*H),[w,h]=this.k.cell;
+  for(const[n,fr]of Object.entries(this.k.frames))fr.forEach(([r,q],i)=>{const X=q*w,Y=r*h,ly=new Uint8Array(w*h),id=new Uint16Array(w*h),G=this.k.gear[n+i];
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const j=((Y+y)*W+X+x),e=j*4;if(d[e+3]<100)continue;const[A,S,V]=this.hsv(d[e],d[e+1],d[e+2]);let t=0;if(S<.2&&V>.42)ly[y*w+x]=1;else if(A>=57&&A<=90&&S>.35&&V>.25&&y>G.hjelm[1]+25)t=2;else if(A>=205&&A<=250&&S>.28&&V>.12)t=4;else if(A>=10&&A<=38){if(V>.72&&S>.22&&S<.68)t=5;else if(S>.4&&V>.16)t=y>G.sko.reduce((a,s)=>Math.min(a,s[1]),999)-22&&y>G.vest[1]?3:y<G.hjelm[1]+62?6:0}F[j]=t}
+   let best=0,hat=0,n2=0;for(let s=0;s<w*h;s++)if(ly[s]&&!id[s]){n2++;const st=[s];id[s]=n2;let a=0;while(st.length){const p=st.pop();a++;for(const v of[p-1,p+1,p-w,p+w,p-2,p+2,p-2*w,p+2*w,p-3,p+3,p-3*w,p+3*w])if(v>=0&&v<w*h&&ly[v]&&!id[v]){id[v]=n2;st.push(v)}}if(a>best){best=a;hat=n2}}
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(id[y*w+x]===hat)F[(Y+y)*W+X+x]=1});return this.felt=F},
+ // Farver arket om til den valgte rustning og det valgte udseende. Gemmes, så det kun sker, når noget ændres.
+ farv(n,farver){const nøgle=n+JSON.stringify(farver);if(this.farvet.has(nøgle))return this.farvet.get(nøgle);const F=this.felter(),im=this.ark[n],c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const D=g.getImageData(0,0,c.width,c.height),d=D.data,B=[0,.93,1,.62,.44,1,.42],M={};
+  for(const f in farver){const q=parseInt(farver[f].slice(1),16);M[f]=this.hsv(q>>16,q>>8&255,q&255)}
+  for(let j=0;j<F.length;j++){const m=M[F[j]];if(!m)continue;const e=j*4,V0=Math.max(d[e],d[e+1],d[e+2])/255/B[F[j]],V=Math.min(1,V0*m[2]),S=Math.min(1,m[1]*(V0>1?1/V0:1));for(let z=0;z<3;z++){const k=([5,3,1][z]+m[0]/60)%6;d[e+z]=255*(V-V*S*Math.max(0,Math.min(k,4-k,1)))}}
+  g.putImageData(D,0,0);const ud=document.createElement('canvas');ud.width=c.width;ud.height=c.height;ud.getContext('2d').drawImage(c,0,0);if(this.farvet.size>3)this.farvet.delete(this.farvet.keys().next().value);this.farvet.set(nøgle,ud);return ud},
+ valg(c){const A=c.AL,m=c.ME,L=c.LOOK,f={};if(m.s){f[5]=L.s.o[m.s][1]}if(m.c)f[6]=L.c.o[m.c][1];if(m.m)f[1]=L.m.o[m.m][1];if(m.v)f[2]=L.v.o[m.v][1];if(A.hjelm)f[1]=A.hjelm.c;if(A.bryst)f[2]=A.bryst.c;if(A.stov)f[3]=A.stov.c;return f},
+ // Løse dele oven på kroppen. q er den pose, delene følger.
+ dele(g,c,q){const A=c.AL,k=this.k,G=k.gear[q.join('')],u=k.unit,P=([x,y])=>[(x-k.pivot[0])/u,(y-k.pivot[1])/u],I='#141017',r=(x,y,w,h,q,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,q);g.fill()},e=(x,y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()},på=([x,y],a,f)=>{const[X,Y]=P([x,y]);g.save();g.translate(X,Y);g.rotate(a);f();g.restore()},mørk=s=>{const n=parseInt(s.slice(1),16),z=v=>Math.round(v*.7);return`rgb(${z(n>>16)},${z(n>>8&255)},${z(n&255)})`};
+  if(A.ben)for(const s of G.sko){const v=s[2]*Math.PI/180;let nx=Math.sin(v),ny=-Math.cos(v);if(nx*(G.vest[0]-s[0])+ny*(G.vest[1]-s[1])<0){nx=-nx;ny=-ny}på([s[0]+nx*21,s[1]+ny*21],Math.atan2(nx,-ny),()=>{r(-4,-3.4,8,6.4,2,I);r(-3.2,-2.6,6.4,4.8,1.5,A.ben.c);r(-3.2,.4,6.4,1.8,.9,mørk(A.ben.c))})}
+   if(A.skul)for(const s of G.skul)på(s,0,()=>{e(0,0,5.6,4.4,I);e(0,-.3,4.6,3.4,A.skul.c);r(-4.2,1,8.4,1.5,.7,mørk(A.skul.c))});
+   if(A.skjo)på(G.bag,0,()=>{const S=(z,f)=>{g.fillStyle=f;g.beginPath();g.moveTo(0,-9*z);g.quadraticCurveTo(7*z,-8*z,7*z,-6*z);g.quadraticCurveTo(7*z,4*z,0,9*z);g.quadraticCurveTo(-7*z,4*z,-7*z,-6*z);g.quadraticCurveTo(-7*z,-8*z,0,-9*z);g.fill()};S(1.1,I);S(.93,A.skjo.c);r(-.7,-7,1.4,13,.6,'#ffffff77')})},
+ // Våbnet ligger bag fingrene: hånden tegnes igen ovenpå.
+ våben(g,c,im,q,hx,hy,dx,dy,wm){const A=c.AL,k=this.k,u=k.unit,p=c.p,I='#141017',r=(x,y,w,h,q,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,q);g.fill()},e=(x,y,a,f)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,a,0,7);g.fill()};g.save();g.translate((hx+dx-k.pivot[0])/u,(hy+dy-k.pivot[1])/u);
+  if(wm==='stav'){const C=A.stav.c;g.rotate(q[0]==='shoot'?.35:.12);r(-2,-26,4,38,1.5,I);r(-1.2,-25,2.4,36,1,'#a8743f');e(0,-28,5,I);e(0,-28,3.8,C);e(-1.2,-29.2,1.2,'#ffffffaa');g.globalAlpha=.3;e(0,-28,7.5,C);g.globalAlpha=1}
+  else{const C=A.vaab.c,s=p.sw||0;g.rotate(s>0?-1.5+(1-s/.2)*2.5:.35);if(A.vaab.k==='pen'){r(-2,-19,4,24,1.4,I);r(-1.2,-18,2.4,22,1,'#e5484d')}else{r(-2.2,-3,4.4,8,1.6,I);r(-1.4,-2.2,2.8,6.4,1,'#2a2f35');r(-2,-20,4,18,1.4,I);r(-1.2,-19.2,2.4,16.6,1,C);e(0,-20.5,3.4,I);e(0,-20.5,2.3,C)}}
+  g.restore();g.save();g.translate(dx/u,dy/u);g.beginPath();g.arc((hx-k.pivot[0])/u,(hy-k.pivot[1])/u,k.hand/u,0,7);g.clip();this.cell(g,im,q);g.restore()}});

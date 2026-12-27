@@ -61,6 +61,18 @@ Kendt forskel: sveddråberne vises ikke på den nye figur.
 - **Når bossen rammes under et varsel**, bliver figuren lys, men varslets pose bliver stående. Ellers kunne hurtige skud skjule angrebet.
 - **Uden ark** bruges spillets egen figur.
 
+## Udstyr på den nye figur (prototype)
+Forslag, gennemgang og tegneopgaver står i `docs/fase4/UDSTYR.md`. Prototypen er slået fra og findes kun i arenaen. Jesper skal vælge løsning, før den gøres færdig.
+
+| Test (`python tools/udstyrstest.py`, 36 kontroller) | Status |
+|---|---|
+| Hjelm, vest, støvler og hud findes i alle 18 billeder | PASS |
+| Fem sæt udstyr og udseende i ni stillinger | PASS |
+| Kampen er ens med prototypen slået til og fra (1-hånds, stav, fuldt udstyr) | PASS |
+| Det, der ikke er understøttet, bruger den nuværende figur | PASS |
+| Tegnetid pr. billede på pc: 0,6 ms mod 0,4 ms i dag. Ny farve første gang: cirka 20 ms | PASS |
+| Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
+
 ## Test
 Miljø: Windows 11, Microsoft Edge, frisk kopi af grenen `dev/fase4-klar` (fra `main` `da791d7`).
 

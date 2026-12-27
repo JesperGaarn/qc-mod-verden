@@ -23,6 +23,27 @@
    "offset": {"run": [[0, 0], [0, 0], [0, -10], [0, 0], [0, 0], [0, 0]], "jump_up": [[0, 0]], "jump_fall": [[0, 0]]},
    "cut": {"run": [[138, 180], [141, 168], [141, 157], [138, 182], [134, 186], [130, 190]], "jump_up": [[141, 153]], "jump_fall": [[141, 167]]}
   },
+  "gear": {
+   "note": "PROTOTYPE. Ankerpunkter til udstyr i hvert billede: hjelm, vest, støvler [x, y, vinkel], bagerste hånd, skuldre. Målt på QC-arket.",
+   "idle0": {"hjelm": [100, 43], "vest": [114, 144], "sko": [[145, 221, 2], [91, 222, -3]], "bag": [81, 169], "skul": [[90, 124], [139, 124]]},
+   "idle1": {"hjelm": [98, 38], "vest": [115, 138], "sko": [[146, 221, 4], [94, 222, -3]], "bag": [82, 163], "skul": [[91, 118], [140, 118]]},
+   "idle2": {"hjelm": [101, 43], "vest": [114, 146], "sko": [[144, 221, 1], [91, 222, -2]], "bag": [82, 169], "skul": [[90, 126], [139, 126]]},
+   "idle3": {"hjelm": [102, 51], "vest": [114, 152], "sko": [[145, 221, 1], [93, 222, 0]], "bag": [81, 171], "skul": [[90, 132], [139, 132]]},
+   "land0": {"hjelm": [111, 80], "vest": [110, 163], "sko": [[147, 222, 1], [75, 223, 0]], "bag": [75, 181], "skul": [[86, 143], [135, 143]]},
+   "land1": {"hjelm": [109, 53], "vest": [113, 149], "sko": [[142, 222, 0], [76, 223, 1]], "bag": [76, 171], "skul": [[89, 129], [138, 129]]},
+   "shoot0": {"hjelm": [113, 59], "vest": [111, 156], "sko": [[152, 222, 1], [45, 223, -3]], "bag": [74, 169], "skul": [[89, 138], [133, 136]]},
+   "shoot1": {"hjelm": [76, 67], "vest": [127, 153], "sko": [[179, 222, 2], [87, 223, 1]], "bag": [85, 173], "skul": [[105, 135], [149, 133]]},
+   "run0": {"hjelm": [116, 54], "vest": [112, 148], "sko": [[138, 220, -5], [52, 202, -77]], "bag": [72, 155], "skul": [[90, 130], [134, 128]]},
+   "run1": {"hjelm": [116, 53], "vest": [114, 144], "sko": [[121, 192, 33], [72, 211, 52]], "bag": [65, 146], "skul": [[92, 126], [136, 124]]},
+   "run2": {"hjelm": [113, 43], "vest": [113, 138], "sko": [[118, 186, 66], [55, 192, -69]], "bag": [72, 141], "skul": [[91, 120], [135, 118]]},
+   "run3": {"hjelm": [118, 56], "vest": [111, 151], "sko": [[114, 222, 2], [52, 187, -54]], "bag": [70, 156], "skul": [[89, 133], [133, 131]]},
+   "run4": {"hjelm": [113, 57], "vest": [110, 152], "sko": [[96, 222, 2], [65, 198, -66]], "bag": [74, 163], "skul": [[88, 134], [132, 132]]},
+   "run5": {"hjelm": [105, 60], "vest": [112, 150], "sko": [[75, 222, 1]], "bag": [91, 172], "skul": [[90, 132], [134, 130]]},
+   "jump_up0": {"hjelm": [99, 64], "vest": [119, 152], "sko": [[148, 196, 32], [96, 213, -87]], "bag": [71, 155], "skul": [[97, 134], [141, 132]]},
+   "jump_fall0": {"hjelm": [116, 51], "vest": [113, 146], "sko": [[131, 210, 33], [95, 215, 31]], "bag": [69, 158], "skul": [[91, 128], [135, 126]]},
+   "hurt0": {"hjelm": [75, 58], "vest": [126, 152], "sko": [[180, 222, 1], [110, 222, 1]], "bag": [67, 158], "skul": [[104, 134], [148, 132]]},
+   "hurt1": {"hjelm": [119, 67], "vest": [103, 152], "sko": [[135, 222, 0], [66, 222, 1]], "bag": [84, 172], "skul": [[81, 134], [125, 132]]}
+  },
   "hand": 15,
   "sign": [-34, 9],
   "carry": {
@@ -492,6 +513,7 @@
  },
  "tl": {
   "navn": "Team Lead",
+  "look": {"fixed": true, "note": "lyst, strittende hår og skægstubbe. Grå, kortærmet polo med hvid krave, blå nøglesnor med tomt kort, mørke bukser, mørke sko. Åbent og travlt ansigtsudtryk."},
   "png": "kladde/img/sprites/boss/tl.png",
   "cell": [480, 512],
   "grid": [8, 3],
@@ -529,6 +551,7 @@
  },
  "gl": {
   "navn": "Group Lead",
+  "look": {"fixed": true, "note": "sort hår med volumen, firkantede sorte briller, sort skjorte med krave, sorte bukser og sko. Strengt udtryk."},
   "png": "kladde/img/sprites/boss/gl.png",
   "cell": [480, 512],
   "grid": [8, 3],
@@ -566,6 +589,7 @@
  },
  "amr": {
   "navn": "AMR",
+  "look": {"fixed": true, "note": "brunt hår, klare sikkerhedsbriller, grøn jakke med gule og grå refleksfelter, mørke bukser, sikkerhedssko. Venligt udtryk."},
   "png": "kladde/img/sprites/boss/amr.png",
   "cell": [480, 512],
   "grid": [8, 3],
@@ -602,6 +626,7 @@
  },
  "tr": {
   "navn": "TR",
+  "look": {"fixed": true, "note": "rødblondt hår og fuldskæg, rød skjorte med opsmøgede ærmer, lyse seler, mørke bukser, brune sko. Jovialt udtryk."},
   "png": "kladde/img/sprites/boss/tr.png",
   "cell": [480, 512],
   "grid": [8, 3],

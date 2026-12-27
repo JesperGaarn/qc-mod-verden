@@ -26,7 +26,7 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 | 2 | Palle, Luther, Jørgen | Få angreb, ingen køretøjer |
 | 3 | Stagis, Lasse, Kasper | Køretøjer og Glimt |
 | 4 | Jan, Piet | Finalebosser |
-| 5 | Team Lead, Group Lead, AMR, TR | **Vent:** i dag har de seks tilfældige udseender. Jesper skal først vælge, om de skal have ét fast udseende |
+| 5 | Team Lead, Group Lead, AMR, TR | **Frigivet til tegning efter pakke 4** (godkendt af Jesper, videregivet af ChatGPT i #11 den 27. december). Hver rolle får ét fast udseende |
 
 ## Bosserne
 
@@ -34,8 +34,8 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 
 ![Lasse Bo i spillet i dag](forlaeg/bo.png)
 
-- **Udseende:** kraftig, glad mand med kort lysebrunt hår, orange-rød polo med hvid krave, blå bukser, sorte sko. Ansigt og tøj efter portrættet `kladde/img/bosses/bo.png`.
-- **Særligt:** Bred og blød krop. Feltet er 68 x 102.
+- **Udseende:** glad mand med kort lysebrunt hår, **almindelig kraftig, ikke overdrevet** (rettelse fra Jesper via #11), orange-rød polo med hvid krave, blå bukser, sorte sko. Ansigt og tøj efter portrættet `kladde/img/bosses/bo.png`.
+- **Særligt:** Feltet er 68 x 102. Få bredden fra stilling, arme og løs polo, ikke fra en stor mave.
 - **Størrelse:** 133 enheder høj i idle. Tegn idle cirka **350 px høj** og brug samme målestok i alle ark.
 
 | Ark | Øverste række | Nederste række |
@@ -88,8 +88,8 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 
 ![Palle i spillet i dag](forlaeg/palle.png)
 
-- **Udseende:** lille, meget rund mand, kort gråt hår, sorte briller, grå skægstubbe, mørkeblå skjorte, olivengrønne bukser, sorte sko. Ansigt og tøj efter portrættet `kladde/img/bosses/palle.png`.
-- **Særligt:** MEGET LAV figur: 78 enheder, cirka halvt så høj som Tang. Ansigt og tøj som portrættet, men kort rund krop. Feltet er 48 x 66.
+- **Udseende:** **kort, almindelig kollega** med normal kropsbygning (rettelse fra Jesper via #11), kort gråt hår, sorte briller, grå skægstubbe, mørkeblå skjorte, olivengrønne bukser, sorte sko. Ansigt og tøj efter portrættet `kladde/img/bosses/palle.png`.
+- **Særligt:** MEGET LAV figur: 78 enheder, cirka halvt så høj som Tang. Ansigt og tøj som portrættet, men kort krop i almindelige proportioner, ikke en kugle. Feltet er 48 x 66.
 - **Størrelse:** 78 enheder høj i idle. Tegn idle cirka **300 px høj** og brug samme målestok i alle ark.
 
 | Ark | Øverste række | Nederste række |
@@ -104,7 +104,7 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 
 ![Luther i spillet i dag](forlaeg/luther.png)
 
-- **Udseende:** høj herre, skaldet isse med mørkt hår i siden, bordeaux smokingjakke med guldbånd i taljen, butterfly, sorte bukser og sko. Ansigt og tøj efter portrættet `kladde/img/bosses/luther.png`.
+- **Udseende:** høj herre, **meget tyndt mørkt hår og skægstubbe** (rettelse fra Jesper via #11), bordeaux smokingjakke med guldbånd i taljen, butterfly, sorte bukser og sko. Ansigt og tøj efter portrættet `kladde/img/bosses/luther.png`.
 - **Særligt:** Vinglasset i forreste hånd er tegnet med i idle, walk, hurt, crouch og leap. Feltet er 56 x 120.
 - **Størrelse:** 140 enheder høj i idle. Tegn idle cirka **380 px høj** og brug samme målestok i alle ark.
 
@@ -139,7 +139,7 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 
 ![Stagis i spillet i dag](forlaeg/morten.png)
 
-- **Udseende:** monstertræner med brunt hår og skæg, turkis kasket med gul prik, blå jakke med hvid stribe, orange rygsæk, mørke bukser, røde sko. Ansigt og tøj efter portrættet `kladde/img/bosses/morten.png`.
+- **Udseende:** monstertræner med **langt brunt hår samlet i en knold, som ses bag kasketten** (rettelse fra Jesper via #11), skæg, turkis kasket med gul prik, blå jakke med hvid stribe, orange rygsæk, mørke bukser, røde sko. Ansigt og tøj efter portrættet `kladde/img/bosses/morten.png`.
 - **Særligt:** Glimt er vores egen turkise, runde monsterven med to følehorn og lysende halekugle som på portrættet. Feltet er 52 x 112, i car er det 108 x 48.
 - **Størrelse:** 130 enheder høj i idle. Tegn idle cirka **330 px høj** og brug samme målestok i alle ark.
 
@@ -222,12 +222,22 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 - `car_tell` (1) : står ved en rød knallert, som er bag ham til venstre, i alt 114 bred.
 - `car` (2, gentages): kører på knallerten med håret i vinden, i alt 80 høj og 118 bred.
 
+### Pakke 5: fælles for de fire roller
+
+- Hver rolle har **ét fast udseende** og skal kunne kendes på omridset alene. De må ikke ligne hinanden i frisure, tøjfarve eller holdning.
+- Det gælder kun tegningen. Rollernes tre varianter med hver sit tredje angreb, replikker, timing, liv og rækkefølge er **uændrede**.
+- Billederne nedenfor viser et tilfældigt af de seks nuværende udseender. Følg portrættet og teksten, ikke personen på billedet.
+- `raise`: Team Leads papir lægger spillet i hånden, så den tegnes tom. De tre andres tavle, clipboard og bog tegnes med, fordi de er rollens faste kendetegn.
+- Bogstaverne på maven (TL, GL, AMR, TR) tegnes ikke med. Spillet kan lægge dem på.
+- Placeringen i det færdige ark står i `kontrakt.json` under rollens `frames`, og `pak.py` lægger selv billederne på plads.
+
 ### Team Lead (`tl`)
 
 ![Team Lead i spillet i dag](forlaeg/tl.png)
 
-- **Udseende:** lyst strithår og skægstubbe, grå cardigan over skjorte, blå nøglesnor med tomt kort. Ansigt og tøj efter portrættet `kladde/img/bosses/tl.png`.
-- **Særligt:** Feltet er 52 x 136.
+- **Fast udseende:** lyst, strittende hår og skægstubbe. Grå, kortærmet polo med hvid krave, blå nøglesnor med tomt kort, mørke bukser, mørke sko. Åbent og travlt ansigtsudtryk. Efter portrættet `kladde/img/bosses/tl.png`.
+- **Silhuet:** høj frisure med spids top, bare underarme og nøglesnor, der svinger. Slank og fremadlænet.
+- **Særligt:** Feltet er 52 x 136. Feltet er låst. Hovedet må gerne rage op over det som i dag, men kroppen skal fylde feltets bredde.
 - **Størrelse:** 165 enheder høj i idle. Tegn idle cirka **404 px høj** og brug samme målestok i alle ark.
 
 | Ark | Øverste række | Nederste række |
@@ -240,12 +250,29 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 - `rush_tell` (1) : peger fremad og læner sig ind i løbet.
 - `rush` (2, gentages): løber foroverbøjet med armen fremme.
 
+| Tilstand i spillet | Hvad sker der | Billeder |
+|---|---|---|
+| `idle` | står | `idle` gentages |
+| `walk` | går | `walk` gentages |
+| `taskT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `meetT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `coffeeT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `mailT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `rushT` | varsel og angreb | `rush_tell0` |
+| `rush` | løber frem | `rush` gentages |
+| `crouch` | samler kraft | `crouch0` → `crouch1` |
+| `leap` | hop op og ned | `leap_up0` → `leap_down0` → `crouch0` |
+| `enter` | kommer ind | `leap_up0` → `leap_down0` → `crouch0` |
+| `dead` | slået ud | `dead0` |
+| `hurt` | ramt | `hurt0` |
+
 ### Group Lead (`gl`)
 
 ![Group Lead i spillet i dag](forlaeg/gl.png)
 
-- **Udseende:** sort hår, sorte briller, helt sort tøj. Ansigt og tøj efter portrættet `kladde/img/bosses/gl.png`.
-- **Særligt:** Feltet er 52 x 136.
+- **Fast udseende:** sort hår med volumen, firkantede sorte briller, sort skjorte med krave, sorte bukser og sko. Strengt udtryk. Efter portrættet `kladde/img/bosses/gl.png`.
+- **Silhuet:** rank og kantet, brede skuldre og stor mørk frisure. Skal kunne skelnes på mørk baggrund: brug tydelige lyse kanter i det sorte tøj.
+- **Særligt:** Feltet er 52 x 136. Feltet er låst. Hovedet må gerne rage op over det som i dag, men kroppen skal fylde feltets bredde.
 - **Størrelse:** 172 enheder høj i idle. Tegn idle cirka **404 px høj** og brug samme målestok i alle ark.
 
 | Ark | Øverste række | Nederste række |
@@ -258,12 +285,29 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 - `rush_tell` (1) : peger fremad og læner sig ind i løbet.
 - `rush` (2, gentages): løber foroverbøjet med armen fremme.
 
+| Tilstand i spillet | Hvad sker der | Billeder |
+|---|---|---|
+| `idle` | står | `idle` gentages |
+| `walk` | går | `walk` gentages |
+| `kpiT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `budgetT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `shieldT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `waveT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `rushT` | varsel og angreb | `rush_tell0` |
+| `rush` | løber frem | `rush` gentages |
+| `crouch` | samler kraft | `crouch0` → `crouch1` |
+| `leap` | hop op og ned | `leap_up0` → `leap_down0` → `crouch0` |
+| `enter` | kommer ind | `leap_up0` → `leap_down0` → `crouch0` |
+| `dead` | slået ud | `dead0` |
+| `hurt` | ramt | `hurt0` |
+
 ### AMR (`amr`)
 
 ![AMR i spillet i dag](forlaeg/amr.png)
 
-- **Udseende:** brunt hår, sikkerhedsbriller, grøn jakke med refleksstriber, mørke bukser. Ansigt og tøj efter portrættet `kladde/img/bosses/amr.png`.
-- **Særligt:** Feltet er 52 x 140.
+- **Fast udseende:** brunt hår, klare sikkerhedsbriller, grøn jakke med gule og grå refleksfelter, mørke bukser, sikkerhedssko. Venligt udtryk. Efter portrættet `kladde/img/bosses/amr.png`. Mærket på jakken tegnes uden tekst.
+- **Silhuet:** bred, åben jakke med høj krave og kraftige sikkerhedssko. Eneste rolle med refleks.
+- **Særligt:** Feltet er 52 x 140. Feltet er låst. Hovedet må gerne rage op over det som i dag, men kroppen skal fylde feltets bredde.
 - **Størrelse:** 168 enheder høj i idle. Tegn idle cirka **404 px høj** og brug samme målestok i alle ark.
 
 | Ark | Øverste række | Nederste række |
@@ -274,12 +318,28 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 
 - `raise_tell` (2) + `raise_release` : løfter et clipboard med tjekliste over hovedet (tegnes med, uden tekst); release: armen svinget fremad.
 
+| Tilstand i spillet | Hvad sker der | Billeder |
+|---|---|---|
+| `idle` | står | `idle` gentages |
+| `walk` | går | `walk` gentages |
+| `stopT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `earT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `glassT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `checkT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `whistleT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `crouch` | samler kraft | `crouch0` → `crouch1` |
+| `leap` | hop op og ned | `leap_up0` → `leap_down0` → `crouch0` |
+| `enter` | kommer ind | `leap_up0` → `leap_down0` → `crouch0` |
+| `dead` | slået ud | `dead0` |
+| `hurt` | ramt | `hurt0` |
+
 ### TR (`tr`)
 
 ![TR i spillet i dag](forlaeg/tr.png)
 
-- **Udseende:** rødblondt hår og skæg, rød ternet skjorte med lyse seler, mørke bukser. Ansigt og tøj efter portrættet `kladde/img/bosses/tr.png`.
-- **Særligt:** Feltet er 52 x 136.
+- **Fast udseende:** rødblondt hår og fuldskæg, rød skjorte med opsmøgede ærmer, lyse seler, mørke bukser, brune sko. Jovialt udtryk. Efter portrættet `kladde/img/bosses/tr.png`.
+- **Silhuet:** kraftigst af de fire: skæg, brede underarme og seler. Afslappet og bagudlænet.
+- **Særligt:** Feltet er 52 x 136. Feltet er låst. Hovedet må gerne rage op over det som i dag, men kroppen skal fylde feltets bredde.
 - **Størrelse:** 162 enheder høj i idle. Tegn idle cirka **404 px høj** og brug samme målestok i alle ark.
 
 | Ark | Øverste række | Nederste række |
@@ -292,3 +352,20 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 - `rush_tell` (1) : peger fremad og læner sig ind i løbet.
 - `rush` (2, gentages): løber foroverbøjet med armen fremme.
 - `pause` (2, gentages): holder pause: står afslappet med et krus kaffe.
+
+| Tilstand i spillet | Hvad sker der | Billeder |
+|---|---|---|
+| `idle` | står | `idle` gentages |
+| `walk` | går | `walk` gentages |
+| `bookT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `voteT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `pauseT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `strikeT` | varsel og angreb | `raise_tell0` → `raise_tell1` → `raise_release0` |
+| `rushT` | varsel og angreb | `rush_tell0` |
+| `rush` | løber frem | `rush` gentages |
+| `pause` | holder pause | `pause` gentages |
+| `crouch` | samler kraft | `crouch0` → `crouch1` |
+| `leap` | hop op og ned | `leap_up0` → `leap_down0` → `crouch0` |
+| `enter` | kommer ind | `leap_up0` → `leap_down0` → `crouch0` |
+| `dead` | slået ud | `dead0` |
+| `hurt` | ramt | `hurt0` |
