@@ -1,6 +1,6 @@
 # Fase 4 – pilot: spiller og Tang
 
-Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian, Jari, Palle, Luther og Jørgen kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
+Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian, Jari, Palle, Luther, Jørgen, Stagis, Lasse og Kasper kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
 
 ## Build
 `old.html` og skrifttyperne manglede i repoet. De er genskabt uden gæt:
@@ -91,6 +91,20 @@ Kilder: `art/phase4-palle` (`b8f5443`), `art/phase4-luther` (`ac2c85f`) og `art/
 - Jørgen går altid i kamp, ligesom i dag. Hans stå-billeder ses kun, når kampen er slut. Testen forventede først det modsatte og er rettet.
 - Jørgens rollator er tegnet lidt forskelligt i de tre ark (hjul og kurv). Den skifter derfor udseende, når han går, kaster og bliver ramt.
 - Palle er 30 enheder bred, når han står, mens feltet, hvor han kan rammes, er 48. Feltet er ikke ændret.
+
+## Pakke 3: Stagis, Lasse og Kasper
+Kilder: `art/phase4-morten` (`3beb1b5`), `art/phase4-lasse` (`28c04a4`) og `art/phase4-kasper` (`5b2ed69`), 67 poser. Billeder: `docs/fase4/morten-i-arena.png`, `lasse-i-arena.png` og `kasper-i-arena.png`.
+
+| Test | Status |
+|---|---|
+| Pakning af de tre ark | PASS |
+| `python tools/bosstest.py morten lasse kasper`: alle poser og angreb i begge retninger | PASS |
+| Kampen er uændret for alle bosser, også med de nye tegninger (29 + 29) | PASS |
+| Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
+
+- Små forskelle i størrelse mellem arkene er udlignet for Stagis og Lasse (`arkSkala`). Stagis og Glimt er centreret over deres rigtige position (`nudge`).
+- Kasper på knallert var tegnet 123 enheder høj mod cirka 80 i dag. Spilleren skal hoppe over ham, så de to billeder er gjort mindre (`poseSkala`), nu 82-92.
+- Lasses løbehjul er længere i gang-arket end i de to andre ark, så det skifter længde, når han begynder at køre.
 
 ## Udstyr på den nye figur (prototype)
 Forslag, gennemgang og tegneopgaver står i `docs/fase4/UDSTYR.md`. Prototypen er slået fra og findes kun i arenaen. Jesper skal vælge løsning, før den gøres færdig.

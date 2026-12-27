@@ -346,7 +346,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "arkSkala": {"lasse-gang": 0.93},
+   "held": {},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "sigh_tell", "sigh_release", "ride_tell", "ride"]
  },
  "morten": {
@@ -380,7 +381,9 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "arkSkala": {"morten-angreb": 1.05},
+   "nudge": {"car_tell0": 32, "car0": 28, "car1": 5},
+   "held": {"cash_tell0": [166, 243], "cash_tell1": [313, 194]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "cash_tell", "cash_release", "car_tell", "car"]
  },
  "jorgen": {
@@ -511,7 +514,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "poseSkala": {"car0": 0.75, "car1": 0.75},
+   "held": {"beer_tell0": [328, 265], "beer_tell1": [317, 188]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "beer_tell", "beer_release", "yell_tell", "car_tell", "car"]
  },
  "tl": {
