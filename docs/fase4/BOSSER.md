@@ -53,7 +53,7 @@ Kontrol: `python tools/pak.py kilder <boss> <mappe> ud.png` stopper, hvis en pos
 
 ![Julian i spillet i dag](forlaeg/jul.png)
 
-- **Udseende:** slank ung mand, rød kasket (skyggen frem), brunt hår, runde briller, blå hættetrøje, mørke bukser, hvide sko. Ansigt og tøj efter portrættet `kladde/img/bosses/jul.png`.
+- **Udseende:** slank ung mand, **skaldet uden hårtotter, rød kasket med skyggen FREMAD** (rettelse fra Jesper via #11), runde briller, blå hættetrøje, mørke bukser, hvide sko. Ansigt og tøj efter portrættet `kladde/img/bosses/jul.png`, men IKKE hår og kasket: portrættet er forkert dér og skal også rettes.
 - **Særligt:** Smal krop, feltet er 52 x 112.
 - **Størrelse:** 133 enheder høj i idle. Tegn idle cirka **380 px høj** og brug samme målestok i alle ark.
 

@@ -71,6 +71,8 @@ Kilder: `art/phase4-bo` (`59c3ad6`), `art/phase4-jul` (`2ef585a`) og `art/phase4
 | Kampen er uændret for alle bosser, også med de nye tegninger (29 + 29) | PASS |
 | Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
 
+**Julian er midlertidig:** arket fra `2ef585a` har hår og kasketten bagud. Jesper har rettet det, og arket udskiftes, når ChatGPT leverer et nyt.
+
 Rettet ved pakningen (kildefilerne er ikke ændret): lys støj om Julian i `jul-basis` er fjernet (`rens` i kontrakten), og Lasse Bos prutte-varsel er spejlvendt (`spejl`), så bagdelen vender mod spilleren som i dag.
 
 Bemærk: Lasse Bo er 44 enheder bred, når han står, mens feltet, hvor han kan rammes, stadig er 68. Skud kan derfor ramme lidt uden for tegningen. Feltet er ikke ændret, fordi det er gameplay.
