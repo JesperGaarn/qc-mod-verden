@@ -567,7 +567,7 @@ function t3Draw(gy){const p=S.p,t=S.t3,W2=vw/2,hy=vh*.4,f=vh*.78,cz=t.z,prog=t.z
 
 // ---- skærme
 const btn=(t,fn,alt)=>{const b=document.createElement('button');b.className='go'+(alt?' alt':'');b.textContent=t;b.onclick=()=>{wake();fn()};return b};
-function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui',cls==='mapui');$('over').classList.toggle('loginui',cls==='login');$('over').classList.toggle('homeui',cls==='home');$('over').classList.toggle('hmenu',cls==='hmenu');$('hs').hidden=cls!=='home';$('back').hidden=true;if(cls!=='home'&&S.home)S.home=0;off();if(mode)S.mode=mode;$('ot').textContent=title;$('op').textContent=text||'';$('op').hidden=!text;$('ex').replaceChildren(...(extra?[extra]:[]));$('bt').replaceChildren(...btns);
+function show(title,text,btns,extra,mode,cls){$('over').classList.toggle('mapui',cls==='mapui');$('over').classList.toggle('loginui',cls==='login');$('over').classList.toggle('homeui',cls==='home');$('over').classList.toggle('hmenu',cls==='hmenu');$('hs').hidden=$('del').hidden=cls!=='home';$('back').hidden=true;if(cls!=='home'&&S.home)S.home=0;off();if(mode)S.mode=mode;$('ot').textContent=title;$('op').textContent=text||'';$('op').hidden=!text;$('ex').replaceChildren(...(extra?[extra]:[]));$('bt').replaceChildren(...btns);
  $('over').hidden=false;$('over').scrollTop=0;$('over').classList.remove('typing');document.body.classList.add('menu');document.body.classList.remove('dizzy');$('pause').hidden=true}
 function hide(){FADE=.38;$('hs').hidden=true;$('back').hidden=true;document.body.classList.remove('dizzy');$('over').hidden=true;document.body.classList.remove('menu');$('pause').hidden=false;if(document.activeElement)document.activeElement.blur()}
 const board=()=>{const b=store.get('ndtBoard',[]);return Array.isArray(b)?b:[]};
@@ -842,6 +842,16 @@ function loginScene(){if(LOGINBG===6)return loginPhoto();if(LOGINBG===5)return l
   for(let i=0;i<6;i++){const u=((calm?0:T*1.6)+i/6)%1;el(vw*.25+u*(bx-vw*.28),gy-vh*.2-Math.sin(u*Math.PI)*vh*.08,6,5,'#7fd3ff')}
   rr(vw*.3,vh*.06,vw*.4,14,7,INK);rr(vw*.3+3,vh*.06+3,(vw*.4-6)*.35,8,4,'#e5484d');txt('JAN',vw*.5,vh*.06-10,16,'#fff',INK)}
  g.fillStyle='#0b0a1488';g.fillRect(0,0,vw,vh*.08)}
+// ---- del spillet: kun spillets faste offentlige link, aldrig kladden, parametre eller spillerdata
+const SHARE_URL='https://jespergaarn.github.io/qc-mod-verden/';
+function shareGame(){wake();const d={title:'QC mod Verden',text:'Prøv QC mod Verden!',url:SHARE_URL};
+ // Delingsmenuen skal åbnes direkte i klikket. Lukker spilleren den, sker der ikke mere.
+ if(navigator.share)try{navigator.share(d).catch(e=>{if(!e||e.name!=='AbortError')shareCopy()});return}catch(e){}
+ shareCopy()}
+async function shareCopy(){try{await navigator.clipboard.writeText(SHARE_URL);toast('Linket er kopieret. Send det til en kollega!');return}catch(e){}
+ if(S.mode!=='menu')return;const a=mk('textarea'),st=mk('p','st','Hold fingeren på linket, eller tryk Ctrl+C, og vælg Kopiér.'),old=()=>{a.focus();a.select();a.setSelectionRange(0,SHARE_URL.length);try{return document.execCommand('copy')}catch(e){return false}};
+ a.id='dellink';a.readOnly=true;a.value=SHARE_URL;a.rows=1;a.setAttribute('aria-label','Link til spillet');a.onfocus=()=>a.select();
+ show('Del spillet','',[btn('Til menuen',menu,1)],panel(mk('strong','','Link til spillet'),a,st),'menu');if(old())st.textContent='Linket er kopieret. Send det til en kollega!'}
 function saveScreen(){const c=makeCode(),a=mk('textarea'),st=mk('p','st','Koden er din gemte fremgang lige nu.'),cp=btn('Kopiér koden',async()=>{let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){a.focus();a.select();a.setSelectionRange(0,c.length);try{ok=document.execCommand('copy')}catch(x){}}st.textContent=ok?'Kopieret! Send den til dig selv, fx i en besked eller en note.':'Koden er markeret. Hold fingeren på den, og vælg Kopiér.'});
  a.id='kode';a.readOnly=true;a.value=c;a.rows=2;a.setAttribute('aria-label','Din gem-kode');a.onfocus=()=>a.select();cp.classList.add('sm');
  const i=mk('textarea'),s2=mk('p','st','Har du en kode fra en anden telefon eller computer?');let d=null;const us=btn('Hent fremgang',()=>{if(d){useCode(d);d=null;menu();return}d=readCode(i.value);if(!d){s2.textContent=i.value.trim()?'Koden virker ikke. Tjek, at du fik det hele med.':'Sæt koden ind i feltet først.';return}s2.textContent='Fundet: '+int(d.b,0,99999)+' TE og niveau '+Math.min(5,int(d.n,0,5)+1)+'. Det erstatter din fremgang her.';us.textContent='Ja, erstat den'},1);
@@ -1980,7 +1990,7 @@ const noFs=()=>toast(/iPhone|iPod/.test(navigator.userAgent)?'iPhone tillader ik
 async function full(on){wake();if(!on){try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}return}if(!fsOk()){noFs();return}
  try{await(de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen())}catch(e){noFs();return}$('toast').hidden=true;try{await screen.orientation.lock('landscape')}catch(e){}}
 const fi=()=>{const on=!!fsEl();$('fs').setAttribute('aria-label',on?'Luk fuldskærm':'Fuldskærm');$('fs').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')+'"/></svg>'};fi();
-for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,fi);$('fs').onclick=e=>{e.currentTarget.blur();full(!fsEl())};$('turnfs').onclick=()=>full(true);$('turnfs').hidden=!fsOk();if(/; wv\)/.test(navigator.userAgent))$('fs').hidden=true;
+for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,fi);$('fs').onclick=e=>{e.currentTarget.blur();full(!fsEl())};$('turnfs').onclick=()=>full(true);$('del').setAttribute('aria-label','Del spillet');$('del').onclick=e=>{e.currentTarget.blur();snd(700,900,.06,'triangle',.05);shareGame()};$('turnfs').hidden=!fsOk();if(/; wv\)/.test(navigator.userAgent))$('fs').hidden=true;
 const APP=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches||navigator.standalone;if(APP){$('fs').hidden=true;$('turnfs').hidden=true}
 if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const mi=()=>$('mute').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/>'+(muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 9q2 3 0 6M20 6q4 6 0 12"/>')+'</svg>';mi();

@@ -16,7 +16,7 @@ js=open('game.js').read().replace('//@@DRAW@@',old[i:j].replace('function back('
 # ---- engelsk oversættelse: pak kendte tekster ind i tr('...')
 import re as _re,json as _jj,runpy as _rp
 EN={}
-for _f in ['i18n/en1.py','i18n/en2.py','i18n/en3.py','i18n/en4.py','i18n/en5.py','i18n/en6.py','i18n/en7.py','i18n/en8.py','i18n/en9.py','i18n/en10.py','i18n/notes_en.py']:EN.update(_rp.run_path(_f)['EN'])
+for _f in ['i18n/en1.py','i18n/en2.py','i18n/en3.py','i18n/en4.py','i18n/en5.py','i18n/en6.py','i18n/en7.py','i18n/en8.py','i18n/en9.py','i18n/en10.py','i18n/en11.py','i18n/notes_en.py']:EN.update(_rp.run_path(_f)['EN'])
 _lit=_re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"")
 def _w(m):
     v=m.group(1) if m.group(1) is not None else m.group(2)
@@ -42,7 +42,7 @@ html{-webkit-text-size-adjust:100%}body,button,canvas{-webkit-touch-callout:none
 .pnl ul{margin:0;padding-left:18px;font-size:15px;line-height:1.3}.pnl li{margin:3px 0}#over .pnl p{background:none;padding:0;margin:0;font-size:14px;line-height:1.25;max-width:none}.pnl textarea{width:100%;resize:none;font:700 16px/1.25 ui-monospace,Menlo,monospace;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:10px;padding:6px 8px;overflow-y:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}.pnl .go{margin-top:auto;margin-bottom:5px}.pnl .alt{background:#f0d9c4}
 #over .dis{text-align:center;padding:16px 20px;gap:10px}#over .dis p{font-size:17px;line-height:1.4}#over .dis .big{font:400 22px/1.2 "Lilita One",Nunito,sans-serif}
 #fs{position:absolute;left:10px;top:10px;z-index:3;width:44px;height:44px;border-radius:12px;background:#fff6eae0;display:none;place-items:center}body.menu #fs{display:grid}body.menu #fs[hidden]{display:none}#fs svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:12;width:max-content;max-width:min(560px,calc(100vw - 32px));background:var(--ink);color:var(--paper);border:3px solid var(--sun);border-radius:14px;padding:10px 16px;font-size:16px;line-height:1.35;text-align:center}#toast[hidden],#turnfs[hidden]{display:none}html:fullscreen{background:var(--ink)}
+#del{position:absolute;left:62px;top:10px;z-index:3;height:44px;min-width:44px;padding:0 13px 0 10px;border-radius:12px;background:#fff6eae0;color:var(--ink);font:400 18px/1 "Lilita One",Nunito,sans-serif;display:flex;align-items:center;gap:7px}#del[hidden]{display:none}#fs[hidden]~#del{left:10px}#del svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#dellink{width:100%;font-size:16px}#toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:12;width:max-content;max-width:min(560px,calc(100vw - 32px));background:var(--ink);color:var(--paper);border:3px solid var(--sun);border-radius:14px;padding:10px 16px;font-size:16px;line-height:1.35;text-align:center}#toast[hidden],#turnfs[hidden]{display:none}html:fullscreen{background:var(--ink)}
 #over.mapui{justify-content:space-between;padding-top:8px;padding-bottom:12px}#over.mapui h1{font-size:30px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}.cards.wide{display:flex;overflow-x:auto;touch-action:pan-x;padding-bottom:4px}.cards.wide .card{flex:0 0 132px}
 .card{background:var(--paper);border-radius:14px;padding:7px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}.card.sel{box-shadow:inset 0 0 0 4px var(--sun)}.card strong{font:400 17px/1.1 "Lilita One",Nunito,sans-serif}.card span{font-size:13px;line-height:1.2}
@@ -84,7 +84,7 @@ html=f'''<!DOCTYPE html>
 <div id="turn"><svg viewBox="0 0 100 80"><rect x="8" y="30" width="62" height="36" rx="6"/><path d="M62 48h.1M50 10q32-4 38 26M80 29l8 8 6-10"/></svg>Vend telefonen på siden<small>Sker der ikke noget, så slå telefonens rotationslås fra.</small><button class="go" id="turnfs" hidden>Fuldskærm</button></div>
 <div id="toast" role="status" hidden></div>
 <div id="stage"><canvas id="c" aria-label="Spillebane"></canvas>
-<button id="fs" aria-label="Fuldskærm"></button><div id="ach" role="status" hidden></div><button id="back" hidden aria-label="Tilbage til menuen">‹ Menu</button><div id="hs" hidden></div><div id="over"><h1 id="ot">QC mod Verden</h1><p id="op"></p><div id="ex"></div><div class="row" id="bt"></div></div>
+<button id="fs" aria-label="Fuldskærm"></button><div id="ach" role="status" hidden></div><button id="del" hidden aria-label="Del spillet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7 12 2.5 16.5 7M6 11H4.5v9.5h15V11H18"/></svg><span>Del</span></button><button id="back" hidden aria-label="Tilbage til menuen">‹ Menu</button><div id="hs" hidden></div><div id="over"><h1 id="ot">QC mod Verden</h1><p id="op"></p><div id="ex"></div><div class="row" id="bt"></div></div>
 '''+old[old.index('<div id="tools">'):old.index('<script>')].replace('aria-label="Kast TE-stjerne">TE<','aria-label="Skyd">Skyd<')+'<script>'+js+'</script></body></html>'
 import time
 BUILDV=_jj.load(open('../kladde/version.json'))['v'] if CHECK else time.strftime('%Y%m%d%H%M%S')
