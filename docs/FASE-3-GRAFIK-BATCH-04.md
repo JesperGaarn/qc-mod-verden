@@ -1,0 +1,3 @@
+# Fase 3 – grafikserie 04
+
+Originale nye baggrunde, ingen kode. Filnavne følger kind-ID: jhh, piet, tl, gl. Alle PNG 1672×941 RGB, ingen personer eller tekst. Visuelt anslåede gulvlinjer i billedpixels, i samme rækkefølge: 663, 610, 719, 710; mål og verificér FY lokalt, især Piet, som har højere gulvlinje end standard. Gentagelsesmotiver tilstræbt, ikke pixelverificerede; test crossfade, platformlæsbarhed og kontrast. Ingen ændring af kollisionsgeometri, gameplay, point/save, progressionslogik eller live. Runtime, performance og skærme NOT TESTED. Se #8, AI-GUIDE.md og FASE-3-TEST.md. Batch 05 omfatter de to afklarede baner; øvrige afventer afklaring. Ingen release.
