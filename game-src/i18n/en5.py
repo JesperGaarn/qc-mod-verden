@@ -1,0 +1,10 @@
+EN={'Glorie':'Halo','Legendedragt':'Legend suit','Nattedragt':'Night suit','Guldstøv':'Gold dust','Konfetti':'Confetti',
+'Fejlfri runde':'Flawless run','Få 5 stjerner på alle baner før Piet i én runde. Giver Glorie.':'Get 5 stars on every level before Piet in one run. Gives Halo.','Urørlig':'Untouchable','Slå Piet uden at blive ramt i hele runden.':'Beat Piet without getting hit in the whole run.',
+'Speedrunner':'Speedrunner','Slå Piet på under 15 minutters samlet banetid.':'Beat Piet in under 15 minutes of total level time.','Legenden':'The Legend','Slå Piet på niveau 5 uden at købe opgraderinger.':'Beat Piet on level 5 without buying upgrades.',
+'Pointmonster':'Point monster','Få 100.000 point i ét spil.':'Get 100,000 points in one game.','Buzz-mester':'Buzz master','Klar level 50 i ID Buzz.':'Clear level 50 in ID Buzz.','Diplomsamler':'Diploma collector','Få 50 diplomer.':'Get 50 diplomas.',
+'Fuldender':'Completionist','Få alle andre diplomer.':'Get all other diplomas.','Ny QC':'New QC','Bossdræber':'Boss slayer','Piet-godkendt':'Piet approved','Mellemleder-knuser':'Middle manager crusher','Fejlfri':'Flawless','Stjerneskud':'Shooting star',
+'Udødelig':'Immortal','Bandit-skræk':'Bandit’s dread','Buzz-kører':'Buzz driver','Pacifisten':'The Pacifist','Perfekt QC':'Perfect QC','Legende':'Legend','Veteran':'Veteran','Diplom: ':'Diploma: ',
+'Hvert diplom giver TE til butikken, første gang du klarer det. Mange giver også en titel eller en kosmetisk ting.':'Each diploma gives TE for the shop the first time you earn it. Many also give a title or a cosmetic item.',
+'Vælg titel':'Choose title','Titel: ':'Title: ','Feat of Strength: ':'Feat of Strength: ',
+'Feats of Strength, titler du kan vise frem, og nye kosmetiske belønninger for diplomer':'Feats of Strength, titles to show off, and new cosmetic rewards for diplomas',
+'Flere diplomer i nye kategorier: bosser, livstid, kister, ID Buzz, værksted og hemmelige':'More diplomas in new categories: bosses, lifetime, chests, ID Buzz, workshop and secret ones'}
