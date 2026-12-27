@@ -1,9 +1,17 @@
-import base64,re,glob,subprocess,os
-for n in('lilita-one','nunito'):
-    if not os.path.isdir(n): os.makedirs(n); subprocess.run(['tar','xzf',glob.glob(f'/tmp/fontsource-{n}-*.tgz')[0],'-C',n],check=True)
-f=lambda n,w:base64.b64encode(open(f'{n}/package/files/{n}-latin-{w}-normal.woff2','rb').read()).decode()
+"""Bygger spillet til én HTML-fil. Bruger kun filer i game-src/ og Pythons standardbibliotek.
+
+python game-src/build.py            skriver game-src/index.html og version.json
+python game-src/build.py kladde     skriver direkte til kladde/
+python game-src/build.py --tjek     bygger i hukommelsen og sammenligner med kladde/ (ændrer intet)
+"""
+import base64,os,sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+from functools import partial
+open=partial(open,encoding='utf-8')
+CHECK='--tjek' in sys.argv;OUT='../kladde/' if 'kladde' in sys.argv else ''
+f=lambda n,w:base64.b64encode(__import__('pathlib').Path(f'fonts/{n}-latin-{w}-normal.woff2').read_bytes()).decode()
 old=open('old.html').read()
-k0=old.index('function ndt(');k1=old.index('function turbine(');old=old[:k0]+old[k1:];i=old.index('const rr=');j=old.index('function world(')
+i=old.index('const rr=');j=old.index('function world(')
 js=open('game.js').read().replace('//@@DRAW@@',old[i:j].replace('function back(','function backPark('))
 # ---- engelsk oversættelse: pak kendte tekster ind i tr('...')
 import re as _re,json as _jj,runpy as _rp
@@ -79,9 +87,15 @@ html=f'''<!DOCTYPE html>
 <button id="fs" aria-label="Fuldskærm"></button><div id="ach" role="status" hidden></div><button id="back" hidden aria-label="Tilbage til menuen">‹ Menu</button><div id="hs" hidden></div><div id="over"><h1 id="ot">QC mod Verden</h1><p id="op"></p><div id="ex"></div><div class="row" id="bt"></div></div>
 '''+old[old.index('<div id="tools">'):old.index('<script>')].replace('aria-label="Kast TE-stjerne">TE<','aria-label="Skyd">Skyd<')+'<script>'+js+'</script></body></html>'
 import time
-BUILDV=time.strftime('%Y%m%d%H%M%S')
+BUILDV=_jj.load(open('../kladde/version.json'))['v'] if CHECK else time.strftime('%Y%m%d%H%M%S')
 html=html.replace('__BUILD__',BUILDV)
 import json as _j
-NOTES=_j.load(open('notes.json',encoding='utf-8'))
+NOTES=_j.load(open('notes.json'))
 html=html.replace('__NOTES__',_j.dumps(NOTES,ensure_ascii=False))
-open('index.html','w').write(html);open('version.json','w',encoding='utf-8').write(_j.dumps({'v':BUILDV,'n':NOTES},ensure_ascii=False));print(len(html),BUILDV)
+ver=_j.dumps({'v':BUILDV,'n':NOTES},ensure_ascii=False)
+if CHECK:
+    bad=[n for n,t in(('index.html',html),('version.json',ver)) if open('../kladde/'+n).read()!=t]
+    print('AFVIGER: '+', '.join(bad) if bad else 'ENS: kladden svarer præcis til kilden',BUILDV);sys.exit(bool(bad))
+for n,t in(('index.html',html),('version.json',ver)):
+    with open(OUT+n,'w',newline='\n') as o:o.write(t)
+print(len(html),BUILDV)

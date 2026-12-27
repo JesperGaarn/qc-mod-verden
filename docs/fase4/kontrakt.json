@@ -1,0 +1,123 @@
+{
+ "version": 4,
+ "note": "Autoritativ kontrakt for fase 4-billeder. Kontrolleres med tools/atlas.py. Spillet ejer timing og træf.",
+ "player": {
+  "png": "kladde/img/sprites/player/qc.png",
+  "cell": [256, 256],
+  "grid": [8, 3],
+  "pivot": [128, 236],
+  "unit": 4,
+  "maxKB": 600,
+  "margin": 8,
+  "height": [50, 57],
+  "anchors": {
+   "muzzle": [216, 144]
+  },
+  "needAnchors": ["grip", "grip_angle"],
+  "needFor": ["shoot"],
+  "frames": {
+   "idle": [[0, 0], [0, 1], [0, 2], [0, 3]],
+   "land": [[0, 4], [0, 5]],
+   "shoot": [[0, 6], [0, 7]],
+   "run": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]],
+   "jump_up": [[1, 6]],
+   "jump_fall": [[1, 7]],
+   "hurt": [[2, 0], [2, 1]]
+  },
+  "states": {
+   "idle": {
+    "fps": 6,
+    "loop": true
+   },
+   "run": {
+    "unitsPerCycle": 73.9,
+    "loop": true
+   },
+   "land": {
+    "dur": 0.18
+   },
+   "shoot": {
+    "dur": 0.15
+   },
+   "hurt": {
+    "dur": 0.22
+   }
+  },
+  "airborne": ["jump_up", "jump_fall", "hurt"]
+ },
+ "tang": {
+  "png": "kladde/img/sprites/boss/tang.png",
+  "cell": [320, 512],
+  "grid": [8, 4],
+  "pivot": [160, 488],
+  "unit": 2.5,
+  "maxKB": 1000,
+  "margin": 8,
+  "height": [150, 166],
+  "anchors": {
+   "shoulder_reach": [187.5, 228],
+   "throw": [220, 208]
+  },
+  "needAnchors": [],
+  "needFor": [],
+  "frames": {
+   "idle": [[0, 0], [0, 1], [0, 2], [0, 3]],
+   "hurt": [[0, 4]],
+   "dead": [[0, 5]],
+   "throw_release": [[0, 6]],
+   "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]],
+   "throw_tell": [[2, 0], [2, 1], [2, 2]],
+   "reach_tell": [[2, 3], [2, 4], [2, 5]],
+   "reach": [[3, 0], [3, 1], [3, 2]],
+   "crouch": [[3, 3], [3, 4]],
+   "leap_up": [[3, 5]],
+   "leap_down": [[3, 6]]
+  },
+  "states": {
+   "idle": {
+    "fps": 6,
+    "loop": true
+   },
+   "walk": {
+    "unitsPerCycle": 69.8,
+    "loop": true
+   },
+   "throw_tell": {
+    "dur": 0.6
+   },
+   "reach_tell": {
+    "dur": 0.7
+   },
+   "reach": {
+    "dur": 0.77,
+    "cuts": [0, 0.3, 0.42],
+    "hitUntil": 0.45
+   },
+   "crouch": {
+    "dur": 0.4
+   },
+   "hurt": {
+    "dur": 0.1
+   }
+  },
+  "airborne": ["leap_up", "leap_down", "dead", "hurt", "crouch", "throw_tell", "throw_release", "reach_tell", "reach"]
+ },
+ "scanner": {
+  "png": "kladde/img/sprites/vfx/scanner.png",
+  "cell": [128, 128],
+  "grid": [4, 2],
+  "unit": 4,
+  "maxKB": 150,
+  "margin": 4,
+  "maxWaveUnits": 16,
+  "needAnchors": ["grip", "tip"],
+  "needFor": ["scanner_aim", "scanner_fire"],
+  "frames": {
+   "scanner_idle": [[0, 0]],
+   "scanner_aim": [[0, 1]],
+   "scanner_fire": [[0, 2], [0, 3]],
+   "wave": [[1, 0], [1, 1], [1, 2]],
+   "wave_hit": [[1, 3]]
+  }
+ }
+}

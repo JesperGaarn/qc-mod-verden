@@ -1,0 +1,58 @@
+<!-- Genskabt fra spillets første udgave i dette repo (commit 97afa63, index.html): CSS, knapper og fælles tegnefunktioner.
+     build.py læser filen. Den er kildekode og må gerne rettes, men er ikke en side, der kan åbnes. -->
+<style>
+:root{color-scheme:light;--ink:#3a1638;--sun:#ffd83d;--coral:#f2545b;--paper:#fff6ea}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+button{font:400 20px/1 "Lilita One",Nunito,sans-serif;color:var(--ink);border:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#over{position:absolute;inset:0;padding:22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+#over{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}#over>*{flex:none}#over[hidden],#op[hidden]{display:none}
+h1{font:400 clamp(40px,11vw,68px)/1 "Lilita One",Nunito,sans-serif;margin:0;color:var(--paper);text-shadow:0 4px 0 var(--ink)}
+#over p{margin:0;max-width:34em;background:var(--paper);border-radius:14px;padding:10px 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.go{background:var(--sun);padding:16px 28px;border-radius:16px;box-shadow:0 5px 0 var(--ink);font-size:24px}
+.alt{background:var(--paper)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+#tools{position:absolute;right:10px;top:10px;display:flex;gap:8px}
+#tools button{width:44px;height:44px;border-radius:12px;background:#fff6eae0;display:grid;place-items:center}
+#tools [hidden]{display:none}
+#tools svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#pad{display:flex;justify-content:space-between;align-items:center;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);gap:10px}
+#pad div{display:flex;gap:10px}
+#pad button{width:74px;height:74px;border-radius:22px;background:#6b3565;color:var(--paper);display:grid;place-items:center;box-shadow:0 5px 0 #1f0a1e}
+#pad svg{width:34px;height:34px;fill:currentColor}
+#pad .on{transform:translateY(4px);box-shadow:0 1px 0 #1f0a1e;filter:brightness(1.15)}
+#pad #bJ{background:var(--coral)}#pad #bT{background:var(--sun);color:var(--ink)}
+@media(max-width:365px){#pad button{width:66px;height:66px}}
+@media(hover:hover) and (pointer:fine) and (min-width:560px){#pad{display:none}}
+@media(orientation:landscape) and (max-height:520px){#pad{position:absolute;inset:auto 0 0;background:none;pointer-events:none;padding-bottom:10px}#pad button{pointer-events:auto;opacity:.78;width:64px;height:64px}#over{gap:8px;padding:10px}h1{font-size:36px}#over p{font-size:14px;padding:6px 14px}.go{padding:12px 22px;font-size:20px}body.menu #pad{display:none}}
+@media(max-width:620px) and (min-height:521px){#over{padding-top:68px}}
+</style>
+<div id="tools"><button id="mute" aria-label="Lyd til eller fra"></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div></div>
+<div id="pad"><div><button id="bL" aria-label="Venstre"><svg viewBox="0 0 24 24"><path d="M17 3v18L4 12z"/></svg></button><button id="bR" aria-label="Højre"><svg viewBox="0 0 24 24"><path d="M7 3v18l13-9z"/></svg></button></div><div><button id="bT" aria-label="Skyd">Skyd</button><button id="bJ" aria-label="Hop">Hop</button></div></div>
+<script>
+const rr=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()},el=(x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,7);g.fill()},poly=(c,...a)=>{g.fillStyle=c;g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();g.fill()};
+const txt=(s,x,y,z,c,o,al='center')=>{g.font=z+'px '+F;g.textAlign=al;g.textBaseline='middle';if(o){g.lineJoin='round';g.lineWidth=z*.28;g.strokeStyle=o;g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)};
+const at=(x,y,s,fn,r=0)=>{g.save();g.translate(x,y);if(r)g.rotate(r);g.scale(s,s);fn();g.restore()};
+function star(x,y,r,rot=0){at(x,y,r/14,()=>{g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?8:15;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.closePath();g.lineJoin='round';g.lineWidth=5;g.strokeStyle=INK;g.stroke();g.fillStyle=SUN;g.fill();txt('TE',0,1.5,10,INK)},rot)}
+function gear(k,x,y,s=1,label=true){at(x,y,s,()=>{
+ if(k===0){rr(-12,-15,24,30,5,INK);rr(-10,-13,20,26,4,'#ffb52e');rr(-8,-10,16,12,2,'#12343b');g.strokeStyle='#6ff2c4';g.lineWidth=1.5;g.beginPath();[-7,-1,-4,-1,-3,-8,-1,-1,2,-1,3,-5,4,-1,7,-1].forEach((v,i,a)=>i%2||g.lineTo(v,a[i+1]));g.stroke();el(-4,8,2.2,2.2,'#f2545b');el(3,8,2.2,2.2,PAPER)}
+ if(k===1){g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(2,-9);g.bezierCurveTo(4,-20,16,-16,12,-4);g.stroke();rr(-11,-10,22,20,5,INK);rr(-9,-8,18,10,3,'#3f8fe0');rr(-9,-8,18,4,3,'#8cc4ff');rr(-9,3,18,5,2,PAPER)}
+ if(k===2){rr(-15,-12,30,25,5,INK);rr(-13,-10,26,21,4,'#f2545b');rr(-13,-10,26,6,4,'#ff8d86');el(-5,3,5.5,5.5,PAPER);g.strokeStyle=INK;g.lineWidth=1.8;g.beginPath();g.moveTo(-5,3);g.lineTo(-2,-.5);g.stroke();rr(4,-1,6,3,1,SUN);rr(4,4,6,3,1,PAPER);g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.arc(0,-12,6,Math.PI,0);g.stroke()}
+ if(label)txt(TYPES[k],0,23,11,PAPER,INK)})}
+function turbine(x,y,s,c,ph){g.save();g.translate(x,y);g.scale(s,s);poly(c,-4,0,4,0,2,-190,-2,-190);g.translate(0,-192);rr(-5,-5,13,9,4,c);for(let i=0;i<3;i++){g.save();g.rotate(ph+i*2.094);g.fillStyle=c;g.beginPath();g.moveTo(-2,0);g.quadraticCurveTo(-9,-25,-1,-104);g.quadraticCurveTo(5,-30,3,0);g.fill();g.restore()}el(0,0,5,5,c);g.restore()}
+function hills(par,base,amp,c,cam,seed){g.fillStyle=c;g.beginPath();g.moveTo(0,vh);for(let x=0;x<=vw+12;x+=12){const q=x+cam*par+seed;g.lineTo(x,base+Math.sin(q*.011)*amp+Math.sin(q*.027)*amp*.35)}g.lineTo(vw,vh);g.fill()}
+function backPark(cam,gy){
+ let q=g.createLinearGradient(0,0,0,gy);q.addColorStop(0,'#d4477a');q.addColorStop(.5,'#ff8360');q.addColorStop(1,'#ffc876');g.fillStyle=q;g.fillRect(0,0,vw,vh);
+ el(vw*.68,gy-115,44,44,'#fff0b8');el(vw*.68,gy-115,62,62,'#fff0b833');
+ for(let i=0;i<7;i++){const x=((i*173-cam*.06+T*2)%(vw+260)+vw+260)%(vw+260)-130,y=gy-300+((i*67)%130)+(i%2)*(-60);g.fillStyle=i%2?'#ffb08a':'#f7917f';g.beginPath();g.roundRect(x,y,110,12,6);g.roundRect(x+22,y-9,56,14,7);g.fill()}
+ const tur=(par,gap,y,s,c,n)=>{const o=cam*par;for(let i=Math.floor(o/gap)-1;i<(o+vw)/gap+1;i++)turbine(i*gap-o+(i%2)*26,y+Math.sin(i*9)*10,s,c,(calm?0:T*n)+i*1.7)};
+ tur(.12,150,gy-34,.55,'#ffdcb5',.7);hills(.12,gy-52,12,'#e8687a',cam,40);tur(.28,260,gy-14,1.02,'#fff1dd',.9);hills(.28,gy-28,14,'#b43f72',cam,300);hills(.5,gy-6,9,'#7d2c62',cam,900)}
+function blade(x,y,w){// platform som vingestykke
+ g.fillStyle='#3a163833';g.fillRect(x+6,y+14,w-12,5);g.fillStyle='#cdb9c9';g.beginPath();g.moveTo(x-6,y);g.lineTo(x+w+6,y);g.quadraticCurveTo(x+w,y+17,x+w*.4,y+16);g.quadraticCurveTo(x,y+15,x-6,y);g.fill();rr(x-8,y-1,w+16,8,4,PAPER);rr(x+w-14,y-1,9,8,1,'#f2545b');rr(x+w-32,y-1,9,8,1,'#f2545b')}
+function world(){}
+</script>
