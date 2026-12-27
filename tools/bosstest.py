@@ -30,6 +30,8 @@ KØR="""([k,f])=>{ARENA.after=null;ARENA.speed=0;F4.on=true;Object.assign(ARENA.
  for(const a of[...ARENA.bosser[k][2].split(' '),...(k==='jorgen'?[]:['crouch'])]){b.x=m;p.x=m+f*150;p.y=0;ARENA.attack(a);const start=b.st;let n=0;do{klar();NT.step(D);if(n%2)tegn(b.st,1);n++}while(b.st!=='idle'&&n<120*9);kør(.3)}
  for(const d of[260,90]){b.st='idle';b.t=-9;b.x=m;for(let i=0;i<200;i++){p.x=b.x+f*d;p.y=0;b.t=-1;b.f=f;klar();NT.step(D);if(i%2)tegn('walk',1)}}
  b.x=m;for(let i=0;i<200;i++){p.x=b.x+f*150;b.t=-1;klar();NT.step(D);if(i%2)tegn('stå',1)}
+ // Jørgen går altid i kamp og står kun stille, når kampen er slut
+ if(k==='jorgen'){b.st='idle';S.mode='dead';for(let i=0;i<200;i++){NT.step(D);if(i%2)tegn('slut',1)}S.mode='play'}
  b.hurt=.1;tegn('ramt',1);b.hurt=0;ARENA.attack(ARENA.bosser[k][2].split(' ')[0]);NT.step(D);tegn('v1');const v=F4.bstat.pose;b.hurt=.1;tegn('v2');const varsel=v===F4.bstat.pose;b.hurt=0;
  b.st='dead';b.t=.05;tegn('dead',1);const poser=new Set(Object.values(set).flatMap(x=>[...x]));
  F4.on=false;F4.bstat.ny=0;NT.draw();const fra=F4.bstat.ny===0;F4.on=true;const im=F4.ark[k];delete F4.ark[k];F4.bstat.ny=0;b.st='idle';NT.draw();const uden=F4.bstat.ny===0;F4.ark[k]=im;

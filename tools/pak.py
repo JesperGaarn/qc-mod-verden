@@ -44,11 +44,11 @@ KILDER="""async([arks,k])=>{const mk=(w,h)=>{const c=document.createElement('can
    for(let y=0;y<h;y++)for(let u=0;u<w;u++){const X=x0-2+u,Y=y0-2+y;if(X<0||Y<0||X>=W||Y>=H)continue;const i=Y*W+X,z=(y*w+u)*4;let nb=-1;if(set.has(id[i]))nb=i;else if(d[i*4+3]>=64&&!id[i])for(const j of[i-1,i+1,i-W,i+W])if(set.has(id[j])){nb=j;break}if(nb<0)continue;
      // kantpixels får farve fra konturen ved siden af, så lys eller farvet støj ikke kommer med
      for(let v=0;v<3;v++)T.data[z+v]=d[nb*4+v];T.data[z+3]=nb===i?(d[i*4+3]>=245?255:d[i*4+3]):d[i*4+3];if(nb===i){sx+=u;n++}}
-   tg.putImageData(T,0,0);got[name]={t,w,h,cx:sx/n,x0:x0-2-q*sw,y0:y0-2-r*sh,H:y1-y0+1,B:x1-x0+1}}
+   tg.putImageData(T,0,0);got[name]={ark:navn,t,w,h,cx:sx/n,x0:x0-2-q*sw,y0:y0-2-r*sh,H:y1-y0+1,B:x1-x0+1}}
   info.push(`${navn}: ${svag} svage pixels`)}
  const cells=Object.entries(k.frames).flatMap(([s,f])=>f.map(([r,c],i)=>({n:s+i,s,r,c})));for(const x of cells)if(!got[x.n])fejl.push(x.n+' er ikke i et kildeark');if(fejl.length)return{error:fejl.join(', ')};
  const idle=cells.filter(x=>x.s==='idle').map(x=>got[x.n].H),mid=idle.reduce((a,b)=>a+b,0)/idle.length,skala=k.height?(k.height[0]+k.height[1])/2*k.unit/mid:1,out=mk(k.cell[0]*k.grid[0],k.cell[1]*k.grid[1]),o=out.getContext('2d');o.imageSmoothingQuality='high';const maal=[];
- for(const x of cells){const p=got[x.n],F=k.fit,G=F&&F.grip[x.n],s=!F?skala:G?F.scanner:F.wave,ox=x.c*k.cell[0],oy=x.r*k.cell[1];let X,Y;if(G){X=ox+k.pivot[0]-(G[0]-p.x0)*s;Y=oy+k.pivot[1]-(G[1]-p.y0)*s}else if(F){X=ox+(k.cell[0]-p.w*s)/2;Y=oy+(k.cell[1]-p.h*s)/2}else{X=ox+k.pivot[0]-(p.cx+((k.nudge||{})[x.n]||0))*s;Y=oy+k.pivot[1]-(p.h-2)*s}
+ for(const x of cells){const p=got[x.n],F=k.fit,G=F&&F.grip[x.n],s=!F?skala*((k.arkSkala||{})[p.ark]||1):G?F.scanner:F.wave,ox=x.c*k.cell[0],oy=x.r*k.cell[1];let X,Y;if(G){X=ox+k.pivot[0]-(G[0]-p.x0)*s;Y=oy+k.pivot[1]-(G[1]-p.y0)*s}else if(F){X=ox+(k.cell[0]-p.w*s)/2;Y=oy+(k.cell[1]-p.h*s)/2}else{X=ox+k.pivot[0]-(p.cx+((k.nudge||{})[x.n]||0))*s;Y=oy+k.pivot[1]-(p.h-2)*s}
   o.save();o.beginPath();o.rect(ox,oy,...k.cell);o.clip();if((k.spejl||[]).includes(x.n)){o.translate(2*(ox+k.pivot[0]),0);o.scale(-1,1)}o.drawImage(p.t,X,Y,p.w*s,p.h*s);o.restore();maal.push(`${x.n}=${Math.round(p.H*s/k.unit)}/${Math.round(p.B*s/k.unit)}`)}
  const O=o.getImageData(0,0,out.width,out.height),e=O.data;for(let i=3;i<e.length;i+=4)if(e[i]<16)e[i]=0;o.putImageData(O,0,0);
  return{skala,mid,info,maal,webp:out.toDataURL('image/webp',.9).split(',')[1],png:out.toDataURL('image/png').split(',')[1]}}"""

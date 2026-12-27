@@ -1,6 +1,6 @@
 # Fase 4 – pilot: spiller og Tang
 
-Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian og Jari kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
+Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian, Jari, Palle, Luther og Jørgen kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
 
 ## Build
 `old.html` og skrifttyperne manglede i repoet. De er genskabt uden gæt:
@@ -76,6 +76,21 @@ Kilder: `art/phase4-bo` (`59c3ad6`), `art/phase4-jul` (`687d7b9`, rettet udgave)
 Rettet ved pakningen (kildefilerne er ikke ændret): Lasse Bos prutte-varsel er spejlvendt (`spejl`), så bagdelen vender mod spilleren som i dag.
 
 Bemærk: Lasse Bo er 44 enheder bred, når han står, mens feltet, hvor han kan rammes, stadig er 68. Skud kan derfor ramme lidt uden for tegningen. Feltet er ikke ændret, fordi det er gameplay.
+
+## Pakke 2: Palle, Luther og Jørgen
+Kilder: `art/phase4-palle` (`b8f5443`), `art/phase4-luther` (`ac2c85f`) og `art/phase4-jorgen` (`a0137b2`), 58 poser. Billeder: `docs/fase4/palle-i-arena.png`, `luther-i-arena.png` og `jorgen-i-arena.png`.
+
+| Test | Status |
+|---|---|
+| Pakning af de tre ark (242-357 KB) | PASS |
+| `python tools/bosstest.py palle luther jorgen`: alle poser og angreb i begge retninger | PASS |
+| Kampen er uændret for alle bosser, også med de nye tegninger (29 + 29) | PASS |
+| Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
+
+- Palles og Luthers ark var tegnet i lidt forskellig størrelse. Det er udlignet ved pakningen (`arkSkala` i kontrakten), så hovedet ikke hopper.
+- Jørgen går altid i kamp, ligesom i dag. Hans stå-billeder ses kun, når kampen er slut. Testen forventede først det modsatte og er rettet.
+- Jørgens rollator er tegnet lidt forskelligt i de tre ark (hjul og kurv). Den skifter derfor udseende, når han går, kaster og bliver ramt.
+- Palle er 30 enheder bred, når han står, mens feltet, hvor han kan rammes, er 48. Feltet er ikke ændret.
 
 ## Udstyr på den nye figur (prototype)
 Forslag, gennemgang og tegneopgaver står i `docs/fase4/UDSTYR.md`. Prototypen er slået fra og findes kun i arenaen. Jesper skal vælge løsning, før den gøres færdig.

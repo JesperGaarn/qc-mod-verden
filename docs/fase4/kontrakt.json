@@ -277,7 +277,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "arkSkala": {"palle-gang": 1.06, "palle-angreb": 0.93},
+   "held": {},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "joke_tell", "joke_release"]
  },
  "luther": {
@@ -310,7 +311,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "arkSkala": {"luther-gang": 1.04},
+   "held": {"wine_tell0": [340, 250], "wine_tell1": [305, 164], "champ_tell0": [288, 339], "champ_tell1": [300, 309]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "wine_tell", "wine_release", "champ_tell", "champ_release"]
  },
  "lasse": {
@@ -408,7 +410,7 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "held": {"junk_tell0": [316, 285], "junk_tell1": [165, 225]},
   "airborne": ["hurt", "dead", "crouch", "leap_down", "junk_tell", "junk_release"]
  },
  "jhh": {
