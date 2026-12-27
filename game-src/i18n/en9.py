@@ -1,0 +1,2 @@
+EN={'Luk':'Close','☰ Menu':'☰ Menu','Menu':'Menu'}
+EN.update({'Ny startside: alle knapperne ligger nu under Menu-knappen':'New home screen: all the buttons are now under the Menu button','Tryk på døren for at spille':'Tap the door to play','ID Buzz er blevet hvid og ligner nu en rigtig ID Buzz':'The ID Buzz is now white and looks like a real ID Buzz','Butikken har fået et nyt look':'The shop has a new look'})
