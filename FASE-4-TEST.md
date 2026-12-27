@@ -78,7 +78,7 @@ Rettet ved pakningen (kildefilerne er ikke ændret): Lasse Bos prutte-varsel er 
 Bemærk: Lasse Bo er 44 enheder bred, når han står, mens feltet, hvor han kan rammes, stadig er 68. Skud kan derfor ramme lidt uden for tegningen. Feltet er ikke ændret, fordi det er gameplay.
 
 ## Pakke 2: Palle, Luther og Jørgen
-Kilder: `art/phase4-palle` (`b8f5443`), `art/phase4-luther` (`ac2c85f`) og `art/phase4-jorgen` (`a0137b2`), 58 poser. Billeder: `docs/fase4/palle-i-arena.png`, `luther-i-arena.png` og `jorgen-i-arena.png`.
+Kilder: `art/phase4-palle` (`b8f5443`), `art/phase4-luther` (`ac2c85f`) og `art/phase4-jorgen` (`37f9e95`, rettet udgave), 58 poser. Billeder: `docs/fase4/palle-i-arena.png`, `luther-i-arena.png` og `jorgen-i-arena.png`.
 
 | Test | Status |
 |---|---|
@@ -89,7 +89,7 @@ Kilder: `art/phase4-palle` (`b8f5443`), `art/phase4-luther` (`ac2c85f`) og `art/
 
 - Palles og Luthers ark var tegnet i lidt forskellig størrelse. Det er udlignet ved pakningen (`arkSkala` i kontrakten), så hovedet ikke hopper.
 - Jørgen går altid i kamp, ligesom i dag. Hans stå-billeder ses kun, når kampen er slut. Testen forventede først det modsatte og er rettet.
-- Jørgens rollator er tegnet lidt forskelligt i de tre ark (hjul og kurv). Den skifter derfor udseende, når han går, kaster og bliver ramt.
+- Jørgens rollator var forskellig i de tre ark. ChatGPT har rettet det i `37f9e95`, og den er nu ens i alle billeder.
 - Palle er 30 enheder bred, når han står, mens feltet, hvor han kan rammes, er 48. Feltet er ikke ændret.
 
 ## Pakke 3: Stagis, Lasse og Kasper
