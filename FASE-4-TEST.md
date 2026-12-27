@@ -1,6 +1,6 @@
 # Fase 4 – pilot: spiller og Tang
 
-Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian, Jari, Palle, Luther, Jørgen, Stagis, Lasse og Kasper kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
+Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian, Jari, Palle, Luther, Jørgen, Stagis, Lasse, Kasper, Jan og Piet kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
 
 ## Build
 `old.html` og skrifttyperne manglede i repoet. De er genskabt uden gæt:
@@ -105,6 +105,19 @@ Kilder: `art/phase4-morten` (`3beb1b5`), `art/phase4-lasse` (`28c04a4`) og `art/
 - Små forskelle i størrelse mellem arkene er udlignet for Stagis og Lasse (`arkSkala`). Stagis og Glimt er centreret over deres rigtige position (`nudge`).
 - Kasper på knallert var tegnet 123 enheder høj mod cirka 80 i dag. Spilleren skal hoppe over ham, så de to billeder er gjort mindre (`poseSkala`), nu 82-92.
 - Lasses løbehjul er længere i gang-arket end i de to andre ark, så det skifter længde, når han begynder at køre.
+
+## Pakke 4: Jan og Piet
+Kilder: `art/phase4-jhh` (`fda7f82`) og `art/phase4-piet` (`d72abac`), 44 poser. Billeder: `docs/fase4/jhh-i-arena.png` og `piet-i-arena.png`.
+
+| Test | Status |
+|---|---|
+| Pakning af de to ark | PASS |
+| `python tools/bosstest.py jhh piet`: alle poser og angreb i begge retninger | PASS (34 af 34) |
+| Kampen er uændret for alle bosser, også med de nye tegninger (29 + 29) | PASS |
+| Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
+
+- Gang-arkene var tegnet lidt mindre end de andre og er udlignet (`arkSkala` 1,05 og 1,04).
+- Skiltet og papiret sidder i hånden i varslerne (`held`).
 
 ## Udstyr på den nye figur (prototype)
 Forslag, gennemgang og tegneopgaver står i `docs/fase4/UDSTYR.md`. Prototypen er slået fra og findes kun i arenaen. Jesper skal vælge løsning, før den gøres færdig.

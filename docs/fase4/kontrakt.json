@@ -446,7 +446,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "arkSkala": {"jhh-gang": 1.05},
+   "held": {"tag_tell0": [345, 295], "tag_tell1": [333, 205]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "yell_tell", "yell_release", "tag_tell", "tag_release"]
  },
  "piet": {
@@ -479,7 +480,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "arkSkala": {"piet-gang": 1.04},
+   "held": {"sheet_tell0": [203, 335], "sheet_tell1": [150, 321], "rain_tell0": [344, 146], "rain_tell1": [319, 116]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "sheet_tell", "sheet_release", "rain_tell", "rain_release"]
  },
  "kasper": {
