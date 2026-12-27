@@ -1,0 +1,3 @@
+Fase 3 – grafikserie 03
+
+Kun nye baggrunde, ingen kode. Filnavne følger kind-ID: lasse, morten, jorgen. Alle PNG 1672×941 RGB. Målte gulvlinjer omtrent 707, 677, 719 px (rækkefølge lasse, morten, jorgen, visuel aflæsning; verificér lokalt). Gentagelsesmotiver er tilstræbt, ikke pixelverificeret; test crossfade. Bevar eksisterende gameplay. NOT TESTED: runtime, performance, skærme, sømme. Se issue #8, AI-GUIDE.md og FASE-3-TEST.md. Ingen release.
