@@ -2,6 +2,8 @@
 
 python tools/pak.py player|tang ark.png ud.png        skriver også ud.webp til spillet
 
+python tools/pak.py kilder tang|scanner|… mappe ud.png   samler flere kildeark (kontraktens "sources", 4 x 2 felter i hvert)
+
 python tools/pak.py ndt qc.webp ndt.png                farver et pakket QC-ark om til NDT-dragten (forslag)
 
 Finder poserne automatisk (luft mellem dem er nok), fjerner glød, bruger én fælles skala, stiller fødderne på
@@ -29,6 +31,37 @@ PACK="""async([src,k,who])=>{const im=new Image();im.src=src;await im.decode();c
   info.push([x.s+x.i,Math.round((p.y1-p.y0+1)*scale/k.unit),Math.round(w*scale/k.unit)])}
  const O=o.getImageData(0,0,out.width,out.height),e=O.data;for(let i=3;i<e.length;i+=4)if(e[i]<16)e[i]=0;o.putImageData(O,0,0);
  return{scale,removed,idle,info,webp:out.toDataURL('image/webp',.9).split(',')[1],png:out.toDataURL('image/png').split(',')[1]}}"""
+# Flere kildeark: hvert ark har et fast gitter, og kontrakten siger, hvilken pose der ligger hvor. Figurer må gerne bestå af løse dele.
+KILDER="""async([arks,k])=>{const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},got={},info=[],fejl=[];
+ for(const[navn,src,map]of arks){const im=new Image();im.src=src;await im.decode();const W=im.width,H=im.height,c=mk(W,H),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,W,H).data,R=map.length,C=map[0].length,sw=W/C,sh=H/R,on=new Uint8Array(W*H),id=new Int32Array(W*H),st=[],comps=[];
+  let svag=0;for(let i=0;i<W*H;i++){if(d[i*4+3]>=160)on[i]=1;else if(d[i*4+3])svag++}
+  for(let s=0;s<W*H;s++)if(on[s]&&!id[s]){const q={n:comps.length+1,x0:W,y0:H,x1:0,y1:0,area:0};id[s]=q.n;st.push(s);while(st.length){const i=st.pop(),x=i%W,y=i/W|0;q.area++;q.x0=Math.min(q.x0,x);q.x1=Math.max(q.x1,x);q.y0=Math.min(q.y0,y);q.y1=Math.max(q.y1,y);for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=x+u,Y=y+v,j=Y*W+X;if(X>=0&&Y>=0&&X<W&&Y<H&&on[j]&&!id[j]){id[j]=q.n;st.push(j)}}}comps.push(q)}
+  for(let r=0;r<R;r++)for(let q=0;q<C;q++){const name=map[r][q],mine=comps.filter(o=>o.area>=(k.minDel||150)&&Math.floor((o.x0+o.x1)/2/sw)===q&&Math.floor((o.y0+o.y1)/2/sh)===r),stor=mine.filter(o=>o.area>1500);
+   if(!name){if(stor.length)fejl.push(`${navn} r${r}k${q} skal være tom`);continue}if(!stor.length){fejl.push(`${name} mangler i ${navn}`);continue}
+   const x0=Math.min(...mine.map(o=>o.x0)),x1=Math.max(...mine.map(o=>o.x1)),y0=Math.min(...mine.map(o=>o.y0)),y1=Math.max(...mine.map(o=>o.y1)),w=x1-x0+5,h=y1-y0+5,t=mk(w,h),tg=t.getContext('2d'),T=tg.createImageData(w,h),set=new Set(mine.map(o=>o.n));let sx=0,n=0;
+   for(let y=0;y<h;y++)for(let u=0;u<w;u++){const X=x0-2+u,Y=y0-2+y;if(X<0||Y<0||X>=W||Y>=H)continue;const i=Y*W+X,z=(y*w+u)*4;let nb=-1;if(set.has(id[i]))nb=i;else if(d[i*4+3]>=64&&!id[i])for(const j of[i-1,i+1,i-W,i+W])if(set.has(id[j])){nb=j;break}if(nb<0)continue;
+     // kantpixels får farve fra konturen ved siden af, så lys eller farvet støj ikke kommer med
+     for(let v=0;v<3;v++)T.data[z+v]=d[nb*4+v];T.data[z+3]=nb===i?(d[i*4+3]>=245?255:d[i*4+3]):d[i*4+3];if(nb===i){sx+=u;n++}}
+   tg.putImageData(T,0,0);got[name]={t,w,h,cx:sx/n,x0:x0-2-q*sw,y0:y0-2-r*sh,H:y1-y0+1,B:x1-x0+1}}
+  info.push(`${navn}: ${svag} svage pixels`)}
+ const cells=Object.entries(k.frames).flatMap(([s,f])=>f.map(([r,c],i)=>({n:s+i,s,r,c})));for(const x of cells)if(!got[x.n])fejl.push(x.n+' er ikke i et kildeark');if(fejl.length)return{error:fejl.join(', ')};
+ const idle=cells.filter(x=>x.s==='idle').map(x=>got[x.n].H),mid=idle.reduce((a,b)=>a+b,0)/idle.length,skala=k.height?(k.height[0]+k.height[1])/2*k.unit/mid:1,out=mk(k.cell[0]*k.grid[0],k.cell[1]*k.grid[1]),o=out.getContext('2d');o.imageSmoothingQuality='high';const maal=[];
+ for(const x of cells){const p=got[x.n],F=k.fit,G=F&&F.grip[x.n],s=!F?skala:G?F.scanner:F.wave,ox=x.c*k.cell[0],oy=x.r*k.cell[1];let X,Y;if(G){X=ox+k.pivot[0]-(G[0]-p.x0)*s;Y=oy+k.pivot[1]-(G[1]-p.y0)*s}else if(F){X=ox+(k.cell[0]-p.w*s)/2;Y=oy+(k.cell[1]-p.h*s)/2}else{X=ox+k.pivot[0]-(p.cx+((k.nudge||{})[x.n]||0))*s;Y=oy+k.pivot[1]-(p.h-2)*s}
+  o.save();o.beginPath();o.rect(ox,oy,...k.cell);o.clip();o.drawImage(p.t,X,Y,p.w*s,p.h*s);o.restore();maal.push(`${x.n}=${Math.round(p.H*s/k.unit)}/${Math.round(p.B*s/k.unit)}`)}
+ const O=o.getImageData(0,0,out.width,out.height),e=O.data;for(let i=3;i<e.length;i+=4)if(e[i]<16)e[i]=0;o.putImageData(O,0,0);
+ return{skala,mid,info,maal,webp:out.toDataURL('image/webp',.9).split(',')[1],png:out.toDataURL('image/png').split(',')[1]}}"""
+def kilder(who,folder,out):
+    k=atlas.K[who];arks=[]
+    for n,m in k['sources'].items():
+        f=Path(folder)/(n+'.png')
+        if not f.is_file():print('STOP: mangler',f.name);return 1
+        arks.append([n,'data:image/png;base64,'+base64.b64encode(f.read_bytes()).decode(),m])
+    with sync_playwright() as p:
+        b=kamptest.browser(p);g=b.new_page();r=g.evaluate(KILDER,[arks,k])
+        if r.get('error'):print('STOP:',r['error']);b.close();return 1
+        out=Path(out);out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(base64.b64decode(r['png']));web=base64.b64decode(r['webp']);out.with_suffix('.webp').write_bytes(web);kb=len(web)//1024;mx=k.get('webpKB',k['maxKB'])
+        print(f"{who}: skala {r['skala']:.2f}"+(' – ADVARSEL: tegningen forstørres og bliver uskarp' if r['skala']>1.05 else ''),'| '+'; '.join(r['info']),f'| WebP {kb} KB (højst {mx})');print('højde/bredde i enheder:',' '.join(r['maal']))
+        bad=atlas.check(who,out,g)+(['WebP er for stor'] if kb>mx else []);print('\n'.join('FAIL '+x for x in bad) or 'PASS');b.close();return bool(bad)
 # NDT-forslag: gul vest -> orange, hvid hjelm -> gul, mørkeblåt tøj -> blåt. Konturer, hud, refleks og lampe røres ikke.
 NDT="""async([src,k])=>{const im=new Image();im.src=src;await im.decode();const [w,h]=k.cell,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
  const hsv=(r,g,b)=>{const M=Math.max(r,g,b),d=M-Math.min(r,g,b);return[d?(M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4)*60:0,M?d/M:0,M/255]},rgb=(H,S,V)=>[5,3,1].map(n=>{const q=(n+H/60)%6;return 255*(V-V*S*Math.max(0,Math.min(q,4-q,1)))});
@@ -52,5 +85,6 @@ def main(who,src,out):
         print(f"skala {r['scale']:.2f}"+(' – ADVARSEL: tegningen forstørres og bliver uskarp' if r['scale']>1.05 else ''),f"| idle er {r['idle']:.0f} px i kilden | {r['removed']} glød-pixels fjernet | WebP: {kb} KB (højst {k['webpKB']})");print('højde/bredde i enheder:',' '.join(f'{n}={h}/{w}' for n,h,w in r['info']))
         bad=atlas.check(who,out,g)+(['WebP er for stor'] if kb>k['webpKB'] else []);print('\n'.join('FAIL '+x for x in bad) or 'PASS');b.close();return bool(bad)
 if __name__=='__main__':
+    if len(sys.argv)==5 and sys.argv[1]=='kilder' and 'sources' in atlas.K.get(sys.argv[2],{}):sys.exit(kilder(*sys.argv[2:]))
     if len(sys.argv)!=4 or sys.argv[1] not in('player','tang','ndt'):sys.exit(__doc__)
     sys.exit(ndt(*sys.argv[2:]) if sys.argv[1]=='ndt' else main(*sys.argv[1:]))

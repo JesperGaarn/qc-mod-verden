@@ -1,6 +1,6 @@
 # Fase 4 – pilot: spiller og Tang
 
-Status 27. december 2026: **spillerens animationer kører i den isolerede testarena, i både NDT- og QC-dragt.** De er ikke lagt ind i kladden. Tang og den endelige scanner mangler. Intet er udgivet.
+Status 27. december 2026: **spilleren, Tang og scanneren kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
 
 ## Build
 `old.html` og skrifttyperne manglede i repoet. De er genskabt uden gæt:
@@ -18,10 +18,13 @@ Den oprindelige `build.py` giver med de genskabte filer præcis den nuværende k
 | Kommando | Formål |
 |---|---|
 | `python game-src/build.py --tjek` | Er kladden bygget af kilden? |
-| `python tools/arena.py` | Testarena med kun QC og Tang: hurtig genstart, valgt angreb, langsom gengivelse, træffelter og udstyr |
-| `python tools/kamptest.py` | Er kampen uændret trin for trin? Seks opstillinger |
+| `python tools/arena.py` | Testarena med QC og én valgt boss (alle 16): hurtig genstart, valgt angreb, langsom gengivelse, træffelter og udstyr |
+| `python tools/kamptest.py` | Er kampen uændret trin for trin? 29 opstillinger: Tang i seks, alle andre bosser med alle deres angreb |
 | `python tools/kamptest.py --ny` | Er kampen ens med ny og nuværende spillertegning? |
 | `python tools/spillertest.py` | Tester spillerens animationer og gemmer `docs/fase4/spiller-i-arena.png` |
+| `python tools/bosstest.py` | Tester bossernes tegninger i arenaen og gemmer `docs/fase4/<boss>-i-arena.png` |
+| `python tools/forlaeg.py bo` | Tegner bossen, som den ser ud i dag, med træffelt og mål |
+| `python tools/pak.py kilder tang mappe ud.png` | Samler flere kildeark til ét spriteark efter kontrakten |
 | `python tools/pak.py ndt qc.webp ndt.png` | Farver QC-arket om til NDT-dragten |
 | `python tools/atlas.py tang` | Følger et spriteark kontrakten? |
 | `python tools/pak.py tang ark.png ud.png` | Skær et tegnet ark ud, rens det og pak det i de rigtige celler |
@@ -33,7 +36,7 @@ Den oprindelige `build.py` giver med de genskabte filer præcis den nuværende k
 - Spilleren har NDT-dragt på bane 1-10 og QC-dragt fra bane 11.
 - Skiltet »QC« er valgt fra start og giver 10 % flere point. Det må ikke slå de nye animationer fra.
 - Tang er 163 enheder høj og 188 med løftet bog. Den tidligere celle havde plads til 144. Den er nu 480 × 512, så brede angrebsposer også kan være der.
-- Tang har ingen briller i spillet i dag, kun i konceptet.
+- Tang har ingen briller i spillet i dag, kun i portrættet og på de nye tegninger.
 
 ## Spillerens animationer i arenaen
 `docs/fase4/spiller-i-arena.png` viser alle tilstande i begge dragter ved siden af den nuværende figur. Koden ligger i `tools/arena/spiller.js`. `tools/arena.py` kobler den på den side, der vises i arenaen, og kladdens filer ændres ikke.
@@ -43,9 +46,20 @@ Den oprindelige `build.py` giver med de genskabte filer præcis den nuværende k
 - **Skud:** scanner og bølger er kun udseende på det samme skud (`pistol`: 6 skud, 1 sekunds genladning, skade 0,7). Bølgen vises først foran scannerens spids, fordi hånden i tegningen når ud til skudpunktet.
 - **Skud i løb og hop:** overkroppen fra `shoot0` sættes oven på benene fra løb eller hop. Skærelinjerne står i kontrakten under `upper`.
 - **NDT-dragten** er QC-arket farvet om med `tools/pak.py ndt`. Den er et forslag, til grafikken er godkendt.
-- **Scanneren** er tegnet midlertidigt i kode, til `scanner.png` er leveret.
+- **Scanneren** er ChatGPTs tegning. Den holdes i hånden hele tiden, og knytnæven tegnes ovenpå grebet. Den er 40 px foran grebet (højst 48).
+- **Bølgen** starter ved scannerens spids, som er 9 enheder over skuddets rigtige bane, og er nede på banen efter 0,14 sekund. Et træf på bossen vises med `wave_hit`. Skuddet selv er uændret.
+- **Skiltet »QC«** tegnes af spillet oven på hjelmen og spejlvendes ikke.
 
-Kendte forskelle: skiltet »QC« på hjelmen, sveddråberne og scanneren i hånden mellem skud vises ikke på den nye figur.
+Kendt forskel: sveddråberne vises ikke på den nye figur.
+
+## Tang og bosserne i arenaen
+`docs/fase4/tang-i-arena.png` viser alle 26 poser i begge retninger. Koden ligger i `tools/arena/boss.js`, og alt om poser og tider står i kontrakten under `play`. En ny boss kræver derfor kun ark og målte hænder, ikke ny kode.
+
+- **Kildeark:** `a8772dc`. Støjen i `tang-reach-crouch-leap` lå under grænsen og er fjernet uden at skade figuren. Skala 0,98.
+- **Den lange arm** tegnes stadig i kode med spillets længde og højde. Den har nu mørkegråt ærme og kontur og starter i skulderen på hvert billede.
+- **Bogen** og andre genstande i hånden tegnes af spillet, så tekst kan oversættes og ikke spejlvendes.
+- **Når bossen rammes under et varsel**, bliver figuren lys, men varslets pose bliver stående. Ellers kunne hurtige skud skjule angrebet.
+- **Uden ark** bruges spillets egen figur.
 
 ## Test
 Miljø: Windows 11, Microsoft Edge, frisk kopi af grenen `dev/fase4-klar` (fra `main` `da791d7`).
@@ -58,19 +72,22 @@ Miljø: Windows 11, Microsoft Edge, frisk kopi af grenen `dev/fase4-klar` (fra `
 | Baseline `qa.py`: 33 skærme på telefon, lille telefon og pc, 0 fejl | PASS |
 | Baseline for kampen: seks opstillinger, samme resultat ved hver kørsel | PASS |
 | Kampmålingen opdager en ændring på 0,01 sekund i Tangs arm-angreb | PASS |
+| Alle 16 bosser: kampen svarer til facit, og alle angreb er med, 29 opstillinger | PASS |
+| Kampen er ens trin for trin med nye og nuværende tegninger, 29 opstillinger | PASS |
+| Tangs animationer i arenaen og kontrakten for alle 16 bosser: 25 kontroller | PASS |
+| De pakkede ark for Tang (363 KB) og scanner (12 KB) følger kontrakten | PASS |
 | Testarena: 21 kontroller af angreb, genstart, udstyr, pause, midlertidige data og spærret trafik | PASS |
 | Atlas-kontrol: godkender Tang-skabelonen og afviser fire slags fejl | PASS |
 | QC Studios egen build på grenen giver samme kladde | PASS |
 | Spillerens animationer i arenaen: 42 kontroller af poser, begge dragter, tilbagefald og skade under blink | PASS |
-| Kampen er ens trin for trin med ny og nuværende tegning, seks opstillinger | PASS |
 | De pakkede QC- og NDT-ark følger kontrakten (192 og 203 KB) | PASS |
 | Kladde, udgivet spil og `sw.js` uændret | PASS |
 | Tegnetid på denne pc: ca. 0,5 ms pr. billede for både ny og nuværende figur | Målt |
-| Tangs animationer, mørkegrå skjorte og endelig scanner | IKKE BEGYNDT, venter på grafik |
+| De øvrige 15 bossers tegninger | Venter på grafik, opskrift klar |
 | Hele spillet med nye animationer: udstyr, bonusbaner, boss rush, gemte spil | NOT TESTED (ikke lagt ind i kladden) |
 | Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
 
-## ChatGPTs kladder (`art/phase4-animation-drafts`, `bae1bc4`)
+## ChatGPTs første kladder (`art/phase4-animation-drafts`, `bae1bc4`) – afløst for Tang
 `docs/fase4/sammenligning-kladder.png` viser dem i spillets målestok. Rød ramme: feltet, hvor Tang kan rammes. Blåt: armens start. Lilla: kastets start.
 
 | Kontrol efter pakning med `tools/pak.py` | QC | Tang |

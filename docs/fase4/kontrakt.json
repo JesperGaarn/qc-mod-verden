@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "note": "Autoritativ kontrakt for fase 4-billeder. PNG er original, spillet bruger en WebP-udgave (webpKB). Kontrolleres med tools/atlas.py. Spillet ejer timing og træf.",
  "player": {
   "png": "kladde/img/sprites/player/qc.png",
@@ -22,6 +22,18 @@
    "waist": 170,
    "offset": {"run": [[0, 0], [0, 0], [0, -10], [0, 0], [0, 0], [0, 0]], "jump_up": [[0, 0]], "jump_fall": [[0, 0]]},
    "cut": {"run": [[138, 180], [141, 168], [141, 157], [138, 182], [134, 186], [130, 190]], "jump_up": [[141, 153]], "jump_fall": [[141, 167]]}
+  },
+  "hand": 15,
+  "sign": [-34, 9],
+  "carry": {
+   "note": "Forreste hånd i hvert billede: her holdes scanneren mellem skud. Målt på QC-arket.",
+   "idle": [[160, 169], [156, 165], [157, 169], [163, 169]], "land": [[157, 175], [165, 169]],
+   "run": [[171, 156], [167, 145], [163, 135], [163, 157], [153, 161], [139, 168]], "jump_up": [[187, 103]], "jump_fall": [[173, 144]]
+  },
+  "lamp": {
+   "note": "Hjelmlampens midte: skiltet QC tegnes ud fra den.",
+   "idle": [[143, 41], [143, 35], [144, 43], [144, 53]], "land": [[156, 83], [153, 53]], "shoot": [[159, 60], [116, 52]],
+   "run": [[160, 60], [159, 57], [157, 43], [163, 63], [160, 63], [152, 65]], "jump_up": [[139, 59]], "jump_fall": [[161, 53]], "hurt": [[123, 49], [165, 79]]
   },
   "needAnchors": ["grip", "grip_angle"],
   "needFor": ["shoot"],
@@ -58,6 +70,12 @@
  },
  "tang": {
   "png": "kladde/img/sprites/boss/tang.png",
+  "sources": {
+   "tang-idle-hurt-throw": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "throw_release0", null]],
+   "tang-walk": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", null, null]],
+   "tang-attack-warnings": [["throw_tell0", "throw_tell1", "throw_tell2", null], ["reach_tell0", "reach_tell1", "reach_tell2", null]],
+   "tang-reach-crouch-leap": [["reach0", "reach1", "reach2", null], ["crouch0", "crouch1", "leap_up0", "leap_down0"]]
+  },
   "cell": [480, 512],
   "grid": [8, 4],
   "pivot": [240, 488],
@@ -85,34 +103,540 @@
    "leap_up": [[3, 5]],
    "leap_down": [[3, 6]]
   },
-  "states": {
-   "idle": {
-    "fps": 6,
-    "loop": true
-   },
-   "walk": {
-    "unitsPerCycle": 69.8,
-    "loop": true
-   },
-   "throw_tell": {
-    "dur": 0.6
-   },
-   "reach_tell": {
-    "dur": 0.7
-   },
-   "reach": {
-    "dur": 0.77,
-    "cuts": [0, 0.3, 0.42],
-    "hitUntil": 0.45
-   },
-   "crouch": {
-    "dur": 0.4
-   },
-   "hurt": {
-    "dur": 0.1
-   }
+  "play": {
+   "note": "Spillets tilstand (b.st) -> billeder. seq: [fra sekund, billede]. after: vises kort efter tilstanden, mens spillet allerede er videre. Læses kun af tegningen.",
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "throwT": {"seq": [[0, "throw_tell0"], [0.14, "throw_tell1"], [0.3, "throw_tell2"]], "after": ["throw_release0", 0.2], "prop": "book"},
+   "reachT": {"seq": [[0, "reach_tell0"], [0.18, "reach_tell1"], [0.38, "reach_tell2"]]},
+   "reach": {"seq": [[0, "reach0"], [0.08, "reach1"], [0.18, "reach2"], [0.45, "reach1"], [0.62, "reach0"]]},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {"throw_tell0": [184, 200], "throw_tell1": [170, 164], "throw_tell2": [160, 84]},
+  "arm": {
+   "note": "Den lange arm tegnes i kode: skulderpunkt pr. billede i cellen, bredde i enheder, farver fra arket.",
+   "shoulder": {"reach0": [284, 252], "reach1": [286, 260], "reach2": [288, 298]},
+   "width": 8, "sleeve": "#3d3c46", "skin": "#f5b98a"
   },
   "airborne": ["leap_up", "leap_down", "dead", "hurt", "crouch", "throw_tell", "throw_release", "reach_tell", "reach"]
+ },
+ "bo": {
+  "navn": "Lasse Bo",
+  "png": "kladde/img/sprites/boss/bo.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [126, 137],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "bo-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "bo-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "bo-angreb": [["fart_tell0", "fart_tell1", "ball_tell0", "ball_tell1"], ["ball_release0", "mosle_tell0", "mosle0", "mosle1"]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "fart_tell": [[2, 0], [2, 1]], "ball_tell": [[2, 2], [2, 3]], "ball_release": [[2, 4]], "mosle_tell": [[2, 5]], "mosle": [[2, 6], [2, 7]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "fartT": {"seq": [[0.0, "fart_tell0"], [0.32, "fart_tell1"]], "after": ["fart_tell1", 0.25]},
+   "ballT": {"seq": [[0.0, "ball_tell0"], [0.22, "ball_tell1"]], "after": ["ball_release0", 0.2], "prop": "ball"},
+   "mosleT": {"seq": [[0.0, "mosle_tell0"]]},
+   "mosle": {"pose": "mosle", "fps": 10},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "fart_tell", "ball_tell", "ball_release", "mosle_tell", "mosle"]
+ },
+ "jul": {
+  "navn": "Julian",
+  "png": "kladde/img/sprites/boss/jul.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [126, 137],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "jul-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "jul-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "jul-angreb": [["flat_tell0", "flat_tell1", "flat_release0", "lob_tell0"], ["lob_tell1", "lob_release0", null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "flat_tell": [[2, 0], [2, 1]], "flat_release": [[2, 2]], "lob_tell": [[2, 3], [2, 4]], "lob_release": [[2, 5]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "flatT": {"seq": [[0.0, "flat_tell0"], [0.22, "flat_tell1"]], "after": ["flat_release0", 0.2], "prop": "ftool4"},
+   "lobT": {"seq": [[0.0, "lob_tell0"], [0.22, "lob_tell1"]], "after": ["lob_release0", 0.2], "prop": "ftool5"},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "flat_tell", "flat_release", "lob_tell", "lob_release"]
+ },
+ "jari": {
+  "navn": "Jari",
+  "png": "kladde/img/sprites/boss/jari.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [123, 133],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "jari-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "jari-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "jari-angreb": [["spin_tell0", "spin_tell1", "tag_tell0", "tag_tell1"], ["tag_release0", "spin0", "spin1", null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "spin_tell": [[2, 0], [2, 1]], "tag_tell": [[2, 2], [2, 3]], "tag_release": [[2, 4]], "spin": [[2, 5], [2, 6]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "spinT": {"seq": [[0.0, "spin_tell0"], [0.3, "spin_tell1"]]},
+   "tagT": {"seq": [[0.0, "tag_tell0"], [0.22, "tag_tell1"]], "after": ["tag_release0", 0.2], "prop": "tag"},
+   "spin": {"pose": "spin", "fps": 12},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "spin_tell", "tag_tell", "tag_release", "spin"]
+ },
+ "palle": {
+  "navn": "Palle",
+  "png": "kladde/img/sprites/boss/palle.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 4,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [74, 80],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "palle-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "palle-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "palle-angreb": [["joke_tell0", "joke_tell1", "joke_release0", null], [null, null, null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "joke_tell": [[2, 0], [2, 1]], "joke_release": [[2, 2]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "jokeT": {"seq": [[0.0, "joke_tell0"], [0.24, "joke_tell1"]], "after": ["joke_release0", 0.2]},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "joke_tell", "joke_release"]
+ },
+ "luther": {
+  "navn": "Luther",
+  "png": "kladde/img/sprites/boss/luther.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [133, 144],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "luther-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "luther-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "luther-angreb": [["wine_tell0", "wine_tell1", "wine_release0", "champ_tell0"], ["champ_tell1", "champ_release0", null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "wine_tell": [[2, 0], [2, 1]], "wine_release": [[2, 2]], "champ_tell": [[2, 3], [2, 4]], "champ_release": [[2, 5]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "wineT": {"seq": [[0.0, "wine_tell0"], [0.24, "wine_tell1"]], "after": ["wine_release0", 0.2], "prop": "wine"},
+   "champT": {"seq": [[0.0, "champ_tell0"], [0.24, "champ_tell1"]], "after": ["champ_release0", 0.2], "prop": "champ"},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "wine_tell", "wine_release", "champ_tell", "champ_release"]
+ },
+ "lasse": {
+  "navn": "Lasse",
+  "png": "kladde/img/sprites/boss/lasse.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [104, 113],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "lasse-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "lasse-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "lasse-angreb": [["sigh_tell0", "sigh_tell1", "sigh_release0", "ride_tell0"], ["ride0", "ride1", null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "sigh_tell": [[2, 0], [2, 1]], "sigh_release": [[2, 2]], "ride_tell": [[2, 3]], "ride": [[2, 4], [2, 5]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "sighT": {"seq": [[0.0, "sigh_tell0"], [0.28, "sigh_tell1"]], "after": ["sigh_release0", 0.2]},
+   "rideT": {"seq": [[0.0, "ride_tell0"]]},
+   "ride": {"pose": "ride", "fps": 14},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "sigh_tell", "sigh_release", "ride_tell", "ride"]
+ },
+ "morten": {
+  "navn": "Stagis",
+  "png": "kladde/img/sprites/boss/morten.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [124, 134],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "morten-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "morten-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "morten-angreb": [["cash_tell0", "cash_tell1", "cash_release0", "car_tell0"], ["car0", "car1", null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "cash_tell": [[2, 0], [2, 1]], "cash_release": [[2, 2]], "car_tell": [[2, 3]], "car": [[2, 4], [2, 5]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "cashT": {"seq": [[0.0, "cash_tell0"], [0.24, "cash_tell1"]], "after": ["cash_release0", 0.2], "prop": "capsule"},
+   "carT": {"seq": [[0.0, "car_tell0"]]},
+   "car": {"pose": "car", "fps": 12},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "cash_tell", "cash_release", "car_tell", "car"]
+ },
+ "jorgen": {
+  "navn": "Jørgen",
+  "png": "kladde/img/sprites/boss/jorgen.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [110, 119],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "jorgen-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", null]],
+   "jorgen-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", null, "leap_down0"]],
+   "jorgen-angreb": [["junk_tell0", "junk_tell1", "junk_release0", null], [null, null, null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_down": [[1, 7]], "junk_tell": [[2, 0], [2, 1]], "junk_release": [[2, 2]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "altid": 1},
+   "junkT": {"seq": [[0.0, "junk_tell0"], [0.24, "junk_tell1"]], "after": ["junk_release0", 0.2], "prop": "junk"},
+   "enter": {"up": "leap_down0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_down", "junk_tell", "junk_release"]
+ },
+ "jhh": {
+  "navn": "Jan",
+  "png": "kladde/img/sprites/boss/jhh.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [125, 136],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "jhh-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "jhh-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "jhh-angreb": [["yell_tell0", "yell_tell1", "yell_release0", "tag_tell0"], ["tag_tell1", "tag_release0", null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "yell_tell": [[2, 0], [2, 1]], "yell_release": [[2, 2]], "tag_tell": [[2, 3], [2, 4]], "tag_release": [[2, 5]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "yellT": {"seq": [[0.0, "yell_tell0"], [0.26, "yell_tell1"]], "after": ["yell_release0", 0.2]},
+   "tagT": {"seq": [[0.0, "tag_tell0"], [0.26, "tag_tell1"]], "after": ["tag_release0", 0.2], "prop": "tag"},
+   "crouch": {"seq": [[0, "crouch0"], [0.18, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "yell_tell", "yell_release", "tag_tell", "tag_release"]
+ },
+ "piet": {
+  "navn": "Piet",
+  "png": "kladde/img/sprites/boss/piet.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [162, 175],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "piet-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "piet-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "piet-angreb": [["sheet_tell0", "sheet_tell1", "sheet_release0", "rain_tell0"], ["rain_tell1", "rain_release0", null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "sheet_tell": [[2, 0], [2, 1]], "sheet_release": [[2, 2]], "rain_tell": [[2, 3], [2, 4]], "rain_release": [[2, 5]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "sheetT": {"seq": [[0.0, "sheet_tell0"], [0.24, "sheet_tell1"]], "after": ["sheet_release0", 0.2], "prop": "paper"},
+   "rainT": {"seq": [[0.0, "rain_tell0"], [0.24, "rain_tell1"]], "after": ["rain_release0", 0.2], "prop": "paper"},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "sheet_tell", "sheet_release", "rain_tell", "rain_release"]
+ },
+ "kasper": {
+  "navn": "Kasper",
+  "png": "kladde/img/sprites/boss/kasper.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [126, 137],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "kasper-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "kasper-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "kasper-angreb": [["beer_tell0", "beer_tell1", "beer_release0", "yell_tell0"], ["car_tell0", "car0", "car1", null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "beer_tell": [[2, 0], [2, 1]], "beer_release": [[2, 2]], "yell_tell": [[2, 3]], "car_tell": [[2, 4]], "car": [[2, 5], [2, 6]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "beerT": {"seq": [[0.0, "beer_tell0"], [0.24, "beer_tell1"]], "after": ["beer_release0", 0.2], "prop": "beer"},
+   "yellT": {"seq": [[0.0, "yell_tell0"]]},
+   "carT": {"seq": [[0.0, "car_tell0"]]},
+   "car": {"pose": "car", "fps": 12},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "beer_tell", "beer_release", "yell_tell", "car_tell", "car"]
+ },
+ "tl": {
+  "navn": "Team Lead",
+  "png": "kladde/img/sprites/boss/tl.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [157, 170],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "tl-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "tl-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "tl-angreb": [["raise_tell0", "raise_tell1", "raise_release0", "rush_tell0"], ["rush0", "rush1", null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "raise_tell": [[2, 0], [2, 1]], "raise_release": [[2, 2]], "rush_tell": [[2, 3]], "rush": [[2, 4], [2, 5]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "taskT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2], "prop": "paper"},
+   "meetT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2], "prop": "paper"},
+   "coffeeT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2], "prop": "paper"},
+   "mailT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2], "prop": "paper"},
+   "rushT": {"seq": [[0.0, "rush_tell0"]]},
+   "rush": {"pose": "rush", "fps": 10},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "raise_tell", "raise_release", "rush_tell", "rush"]
+ },
+ "gl": {
+  "navn": "Group Lead",
+  "png": "kladde/img/sprites/boss/gl.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [163, 177],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "gl-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "gl-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "gl-angreb": [["raise_tell0", "raise_tell1", "raise_release0", "rush_tell0"], ["rush0", "rush1", null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "raise_tell": [[2, 0], [2, 1]], "raise_release": [[2, 2]], "rush_tell": [[2, 3]], "rush": [[2, 4], [2, 5]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "kpiT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "budgetT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "shieldT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "waveT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "rushT": {"seq": [[0.0, "rush_tell0"]]},
+   "rush": {"pose": "rush", "fps": 10},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "raise_tell", "raise_release", "rush_tell", "rush"]
+ },
+ "amr": {
+  "navn": "AMR",
+  "png": "kladde/img/sprites/boss/amr.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [160, 173],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "amr-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "amr-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "amr-angreb": [["raise_tell0", "raise_tell1", "raise_release0", null], [null, null, null, null]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "raise_tell": [[2, 0], [2, 1]], "raise_release": [[2, 2]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "stopT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "earT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "glassT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "checkT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "whistleT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "raise_tell", "raise_release"]
+ },
+ "tr": {
+  "navn": "TR",
+  "png": "kladde/img/sprites/boss/tr.png",
+  "cell": [480, 512],
+  "grid": [8, 3],
+  "pivot": [240, 488],
+  "unit": 2.5,
+  "maxKB": 6000,
+  "webpKB": 700,
+  "margin": 8,
+  "height": [154, 167],
+  "needAnchors": [],
+  "needFor": [],
+  "sources": {
+   "tr-basis": [["idle0", "idle1", "idle2", "idle3"], ["hurt0", "dead0", "crouch0", "crouch1"]],
+   "tr-gang": [["walk0", "walk1", "walk2", "walk3"], ["walk4", "walk5", "leap_up0", "leap_down0"]],
+   "tr-angreb": [["raise_tell0", "raise_tell1", "raise_release0", "rush_tell0"], ["rush0", "rush1", "pause0", "pause1"]]
+  },
+  "frames": {"idle": [[0, 0], [0, 1], [0, 2], [0, 3]], "hurt": [[0, 4]], "dead": [[0, 5]], "crouch": [[0, 6], [0, 7]], "walk": [[1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5]], "leap_up": [[1, 6]], "leap_down": [[1, 7]], "raise_tell": [[2, 0], [2, 1]], "raise_release": [[2, 2]], "rush_tell": [[2, 3]], "rush": [[2, 4], [2, 5]], "pause": [[2, 6], [2, 7]]},
+  "play": {
+   "idle": {"pose": "idle", "fps": 4},
+   "walk": {"pose": "walk", "unitsPerCycle": 69.8, "near": 120, "far": 190},
+   "bookT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "voteT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "pauseT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "strikeT": {"seq": [[0.0, "raise_tell0"], [0.3, "raise_tell1"]], "after": ["raise_release0", 0.2]},
+   "rushT": {"seq": [[0.0, "rush_tell0"]]},
+   "rush": {"pose": "rush", "fps": 10},
+   "pause": {"pose": "pause", "fps": 2},
+   "crouch": {"seq": [[0, "crouch0"], [0.12, "crouch1"]]},
+   "leap": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "enter": {"up": "leap_up0", "down": "leap_down0", "after": ["crouch0", 0.12]},
+   "dead": {"seq": [[0, "dead0"]]},
+   "hurt": "hurt0"
+  },
+  "held": {},
+  "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "raise_tell", "raise_release", "rush_tell", "rush", "pause"]
  },
  "scanner": {
   "png": "kladde/img/sprites/vfx/scanner.png",
@@ -122,8 +646,17 @@
   "maxKB": 150,
   "margin": 4,
   "maxWaveUnits": 16,
-  "needAnchors": ["grip", "tip"],
-  "needFor": ["scanner_aim", "scanner_fire"],
+  "pivot": [48, 84],
+  "tip": [88, 58],
+  "sources": {"scanner-source": [["scanner_idle0", "scanner_aim0", "scanner_fire0", "scanner_fire1"], ["wave0", "wave1", "wave2", "wave_hit0"]]},
+  "fit": {
+   "note": "grip er grebets punkt i kildecellen og lægges på pivot. Bølger centreres i cellen.",
+   "scanner": 0.17,
+   "wave": 0.235,
+   "grip": {"scanner_idle0": [147, 319], "scanner_aim0": [149, 329], "scanner_fire0": [153, 330], "scanner_fire1": [156, 330]}
+  },
+  "needAnchors": [],
+  "needFor": [],
   "frames": {
    "scanner_idle": [[0, 0]],
    "scanner_aim": [[0, 1]],

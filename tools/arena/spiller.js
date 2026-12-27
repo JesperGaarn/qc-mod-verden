@@ -1,7 +1,7 @@
 // Fase 4: tegner standardspilleren med spriteark. Bruges kun i testarenaen (se HOOKS i tools/arena.py).
 // Reglen er: læs spillets tilstand, ændr den aldrig. Timing, skud og træf ejes af spillet.
-window.F4={on:true,ark:{},k:null,mem:new WeakMap(),stat:{ny:0,gammel:0,pose:''},
- load(k){this.k=k;return Promise.all(['qc','ndt'].map(async n=>{const im=new Image();im.src='arena-sprites/'+n+'.webp';try{await im.decode();this.ark[n]=im}catch(e){console.warn('Mangler ark',n)}}))},
+window.F4={on:true,K:{},ark:{},k:null,mem:new WeakMap(),stat:{ny:0,gammel:0,pose:''},
+ load(k,K){this.k=k;for(const n in K)if(K[n].play)this.K[n]=K[n];this.sk=K.scanner;return Promise.all(['qc','ndt','scanner',...Object.keys(this.K)].filter(n=>ARK.includes(n)).map(async n=>{const im=new Image();im.src='arena-sprites/'+n+'.webp';try{await im.decode();this.ark[n]=im}catch(e){console.warn('Mangler ark',n)}}))},
  // Kun den nøgne standardfigur. Alt udstyr og alt valgt udseende bruger spillets egen figur.
  plain(c,o){const s=c.SHOP,m=c.ME;return this.on&&this.k&&o.wm==='pistol'&&!o.diz&&!c.S.auto&&(o.fear||0)<5&&!Object.keys(c.AL).length&&!s.out&&!s.fac&&!s.hat&&!s.gun&&!s.wng&&!s.aur&&(s.tag===0||s.tag===2)&&!Object.values(m).some(v=>v)},
  // Hvilken pose hører til tilstanden? Hukommelsen her er kun til visning: hvornår blev der skudt og ramt.
@@ -17,7 +17,7 @@ window.F4={on:true,ark:{},k:null,mem:new WeakMap(),stat:{ny:0,gammel:0,pose:''},
   // Skudposen holdes lidt efter skuddet, så armen ikke blinker mellem to skud.
   if(since>=0&&since<st.shoot.hold&&!(p.rl>0&&since>st.shoot.dur)){const aim=['shoot',since<st.shoot.dur/2?0:1];return legs[0]==='idle'||legs[0]==='land'?{legs:aim,aim}:{legs,aim:['shoot',0]}}
   return{legs}},
- cell(g,im,q,clip){const k=this.k,[w,h]=k.cell,[r,c]=k.frames[q[0]][q[1]],[px,py]=k.pivot,u=k.unit;g.save();if(clip){g.beginPath();clip.forEach(([x,y],i)=>g[i?'lineTo':'moveTo']((x-px)/u,(y-py)/u));g.clip()}g.drawImage(im,c*w,r*h,w,h,-px/u,-py/u,w/u,h/u);g.restore()},
+ cell(g,im,q,clip,k=this.k){const [w,h]=k.cell,[r,c]=k.frames[q[0]][q[1]],[px,py]=k.pivot,u=k.unit;g.save();if(clip){g.beginPath();clip.forEach(([x,y],i)=>g[i?'lineTo':'moveTo']((x-px)/u,(y-py)/u));g.clip()}g.drawImage(im,c*w,r*h,w,h,-px/u,-py/u,w/u,h/u);g.restore()},
  ben([s,i]){const B=this.k.upper,[X,Y]=B.cut[s][i],t=B.waist+B.offset[s][i][1],[w,h]=this.k.cell;return[[0,t],[X,t],[X,Y],[w,Y],[w,h],[0,h]]},
  // Kaldes i stedet for spillets ndt() på spillerens plads.
  tegn(ndt,g,c,x,y,s,f,o){const im=this.ark[o.qc?'qc':'ndt'];if(!im||!this.plain(c,o)){this.stat.gammel++;return ndt(x,y,s,f,o)}
@@ -26,11 +26,19 @@ window.F4={on:true,ark:{},k:null,mem:new WeakMap(),stat:{ny:0,gammel:0,pose:''},
   let dx=0,dy=0;
   if(q.aim&&q.aim!==q.legs){[dx,dy]=B.offset[q.legs[0]][q.legs[1]];this.cell(g,im,q.legs,this.ben(q.legs));g.save();g.translate(dx/u,dy/u);this.cell(g,im,q.aim,B.body);g.restore()}
   else this.cell(g,im,q.legs);
-  if(q.aim){const a=k.anchors,i=q.aim[1],[gx,gy]=a.grip.shoot[i];this.scanner(g,(gx+dx-k.pivot[0])/u,(gy+dy-k.pivot[1])/u,a.grip_angle.shoot[i]*Math.PI/180)}
+  if(q.aim){const a=k.anchors,i=q.aim[1],[gx,gy]=a.grip.shoot[i];this.scanner(g,im,q.aim,gx,gy,dx,dy,a.grip_angle.shoot[i]*Math.PI/180,c.p.thr>0?['scanner_fire',i]:['scanner_aim',0])}
+  else{const h=(k.carry[q.legs[0]]||[])[q.legs[1]];if(h)this.scanner(g,im,q.legs,h[0],h[1],0,0,0,['scanner_idle',0])}
+  if(c.SHOP.tag===2)this.skilt(g,q.aim||q.legs,q.aim?dx:0,q.aim?dy:0,f);
   g.restore()},
- // MIDLERTIDIG scanner, tegnet i kode, til scanner.png fra ChatGPT er klar.
- scanner(g,x,y,a){g.save();g.translate(x,y);g.rotate(a);const r=(X,Y,w,h,q,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(X,Y,w,h,q);g.fill()};
-  r(-4.5,-3.4,13,6.8,2.4,'#3a1638');r(-3.4,-2.4,9,4.8,1.6,'#e9eef8');r(5,-2.8,2.6,5.6,1,'#3f8fe0');r(-1.6,-1.3,3.6,2.6,.8,'#1f7fc4');g.restore()},
- // Bølgen er kun udseendet på det samme skud. Den vises først foran scannerens spids.
- skud(old,g,c,s){if(!this.on||s.mel||s.el!=null||!this.ark[c.qc?'qc':'ndt']||!this.plain(c,{wm:c.wm,fear:c.fear,diz:c.S.ci>0}))return old(s);if(s.t<.03)return;
-  const m=this.k.maxWave,z=Math.min(1,.45+s.t*3);g.save();g.translate(s.x,s.y);g.rotate(Math.atan2(s.u,s.v));g.lineCap='round';for(let i=0;i<3;i++){const R=m*z*(1-i*.27),X=-i*3.4;for(const[w,C]of[[4.4,'#1f4f8f'],[2.3,['#e8f9ff','#8fdcff','#5fc8ff'][i]]]){g.strokeStyle=C;g.lineWidth=w;g.beginPath();g.arc(X-R*.55,0,R*.62,-.95,.95);g.stroke()}}g.restore()}};
+ // Scanneren ligger på hånden, og knytnæven tegnes igen ovenpå, så den holder om grebet.
+ scanner(g,im,q,x,y,dx,dy,a,s){const k=this.k,u=k.unit,sk=this.sk,ark=this.ark.scanner;if(!ark)return;g.save();g.translate((x+dx-k.pivot[0])/u,(y+dy-k.pivot[1])/u);g.rotate(a);this.cell(g,ark,s,null,sk);g.restore();
+  const R=k.hand;g.save();g.translate(dx/u,dy/u);g.beginPath();g.arc((x-k.pivot[0])/u,(y-k.pivot[1])/u,R/u,0,7);g.clip();this.cell(g,im,q);g.restore()},
+ // Spillets skilt "QC" på hjelmen. Teksten vendes tilbage, når figuren er spejlet.
+ skilt(g,[n,i],dx,dy,f){const k=this.k,L=(k.lamp[n]||[])[i];if(!L)return;const u=k.unit,[ox,oy]=k.sign;g.save();g.translate((L[0]+dx+ox-k.pivot[0])/u,(L[1]+dy+oy-k.pivot[1])/u);g.rotate(-.2);g.scale(f,1);g.fillStyle='#3a1638';g.beginPath();g.roundRect(-6,-4,12,8,2.4);g.fill();g.fillStyle='#f4f7ff';g.beginPath();g.roundRect(-5.1,-3.1,10.2,6.2,1.7);g.fill();g.fillStyle='#3a1638';g.font="6px 'Lilita One',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText('QC',0,.3);g.restore()},
+ // Bølgen er kun udseendet på det samme skud. Den starter ved scannerens spids og er nede på skuddets rigtige bane efter 0,14 sekund.
+ skud(old,g,c,s){if(!this.on||s.mel||s.el!=null||!this.ark[c.qc?'qc':'ndt']||!this.ark.scanner||!this.plain(c,{wm:c.wm,fear:c.fear,diz:c.S.ci>0}))return old(s);this.set.set(s,[s.x,s.y,c.T]);if(s.t<.03)return;
+  g.save();g.translate(s.x,s.y-9*Math.max(0,1-s.t/.14));g.rotate(Math.atan2(s.u,s.v));this.midt(g,['wave',s.t<.08?0:s.t<.15?1:2]);g.restore()},
+ midt(g,q){const k=this.sk,[w,h]=k.cell;this.cell(g,this.ark.scanner,q,null,{...k,pivot:[w/2,h/2]})},
+ // Et skud, der forsvandt ved bossen, vises kort som et træf.
+ set:new Map(),hits:[],slut(g,S,T){const b=S.boss;for(const[s,q]of this.set)if(!S.shots.includes(s)){this.set.delete(s);if(b&&Math.abs(q[0]-b.x)<b.w+20&&T-q[2]<.2)this.hits.push([...q.slice(0,2),T])}
+  this.hits=this.hits.filter(q=>T-q[2]<.12&&T>=q[2]);if(this.on)for(const q of this.hits){g.save();g.translate(q[0],q[1]);this.midt(g,['wave_hit',0]);g.restore()}}};
