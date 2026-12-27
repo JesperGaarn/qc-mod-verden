@@ -12,7 +12,8 @@ if(!window.ARENA){
 }else{
  const A=window.ARENA,Q=new URLSearchParams(location.search),STEP=1/120,$$=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
  const GEAR={intet:{},'1-hånds':{vaab:'w1'},stav:{stav:'t1'},fuldt:{hjelm:'h2',skul:'s2',bryst:'b2',ben:'l2',stov:'f2',vaab:'w3',skjo:'d2'}};
- const o=A.opt={scene:Q.get('scene')||'arena',angreb:Q.get('angreb')||'auto',udstyr:Q.get('udstyr')||'intet',dragt:Q.get('dragt')||'nd',vred:Q.get('vred')==='1',usaarlig:Q.get('usaarlig')==='1',felter:Q.get('felter')==='1'};
+ const o=A.opt={scene:Q.get('scene')||'arena',angreb:Q.get('angreb')||'auto',udstyr:Q.get('udstyr')||'intet',dragt:Q.get('dragt')||'nd',vred:Q.get('vred')==='1',usaarlig:Q.get('usaarlig')==='1',felter:Q.get('felter')==='1',figur:Q.get('figur')||'ny'};
+ F4.on=o.figur==='ny';A.ready=fetch('kontrakt.json').then(r=>r.json()).then(k=>F4.load({...k.player,maxWave:k.scanner.maxWaveUnits})).then(()=>{A.klar=true});
  let base=null,turn=0,loopRun=0;
  const start=A.start=()=>{
   for(const k in NT.keys)NT.keys[k]=false;
@@ -40,7 +41,8 @@ if(!window.ARENA){
  const cv=document.getElementById('c'),ov=$$('canvas',{id:'arena-felter'}),info=$$('pre'),g=ov.getContext('2d');
  function view(){const S=NT.S,p=S.p,b=S.boss;
   const ps=!p.on?(p.vy<0?'hop op':'fald'):p.sq>0?'landing':Math.abs(p.vx)>15?'løb':'stå';
-  info.textContent=`Spiller: ${ps}${p.thr>0?' + skud':''}${p.kb>0?' + skade':''}  liv ${S.life}/${S.max}${p.rl>0?'  lader':''}\n`+(b?`Tang: ${b.st} ${b.t.toFixed(2)} s  liv ${Math.max(0,b.hp).toFixed(1)}/${b.max}`:'Tang: ikke med');
+  info.textContent=`Spiller: ${ps}${p.thr>0?' + skud':''}${p.kb>0?' + skade':''}  liv ${S.life}/${S.max}${p.rl>0?'  lader':''}\nTegnet som: ${F4.on&&F4.stat.pose&&F4.stat.gammel===(A.g0??0)?'ny · '+F4.stat.pose:'nuværende figur'}\n`+(b?`Tang: ${b.st} ${b.t.toFixed(2)} s  liv ${Math.max(0,b.hp).toFixed(1)}/${b.max}`:'Tang: ikke med');
+  A.g0=F4.stat.gammel;
   const r=cv.getBoundingClientRect();ov.hidden=!o.felter;if(!o.felter)return;if(ov.width!==Math.round(r.width)||ov.height!==Math.round(r.height)){ov.width=r.width;ov.height=r.height}
   const k=r.width/NT.vw,gy=NT.vh-NT.GM,box=(x,y,w,h,c)=>{g.strokeStyle=c;g.lineWidth=2;g.strokeRect((x-S.cam)*k,(gy+y)*k,w*k,h*k)};g.clearRect(0,0,ov.width,ov.height);
   box(p.x-8,p.y-44,16,44,'#00e5ff');if(b){box(b.x-b.w,b.y-b.h-8,b.w*2,b.h+14,'#ff3b30');if(b.st==='reach'){const a=b.x+b.f*20,e=a+b.f*b.tl;box(Math.min(a,e)-6,-20,Math.abs(e-a)+12,20,b.t<.45?'#ff3b30':'#999999')}}
@@ -54,7 +56,7 @@ if(!window.ARENA){
   row(pick('scene',[['arena','Kamp: QC mod Tang'],['tang','Kun Tangs animationer'],['spiller','Kun spilleren']]),bt('↻ Genstart (R)',start)),
   row(...[['auto','Auto'],['kast','Kast'],['arm','Arm'],['hop','Hop'],['alle','Alle']].map(([v,t])=>bt(t,()=>{o.angreb=v;turn=0;if(v!=='auto'&&v!=='alle')attack(v)},()=>o.angreb===v)),bt('Vred',()=>{o.vred=!o.vred;start()},()=>o.vred)),
   row(bt('Løb frem og tilbage',()=>{loopRun=loopRun?0:1;NT.keys.l=NT.keys.r=false},()=>loopRun),bt('Hop',()=>NT.jump()),bt('Skyd',()=>{NT.keys.t=true;setTimeout(()=>NT.keys.t=false,120)}),bt('Skade',()=>{NT.S.p.inv=0;NT.hurt()})),
-  row(pick('udstyr',Object.keys(GEAR).map(k=>[k,'Udstyr: '+k])),pick('dragt',[['nd','NDT-dragt (bane 1-10)'],['qc','QC-dragt (fra bane 11)']])),
+  row(pick('udstyr',Object.keys(GEAR).map(k=>[k,'Udstyr: '+k])),pick('dragt',[['nd','NDT-dragt (bane 1-10)'],['qc','QC-dragt (fra bane 11)']]),bt('Ny figur',()=>{o.figur=F4.on?'gammel':'ny';F4.on=!F4.on},()=>F4.on)),
   row(...[[1,'1×'],[.25,'¼×'],[0,'Pause']].map(([v,t])=>bt(t,()=>{A.speed=v},()=>A.speed===v)),bt('Ét trin',()=>{A.speed=0;A.stepOnce=1}),bt('Træffelter',()=>{o.felter=!o.felter},()=>o.felter),bt('Usårlig',()=>{o.usaarlig=!o.usaarlig},()=>o.usaarlig)),info);
  document.head.append(css);document.body.append(ov,box);draws.forEach(x=>x());
  addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R')start()});start();

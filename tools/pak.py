@@ -2,6 +2,8 @@
 
 python tools/pak.py player|tang ark.png ud.png        skriver også ud.webp til spillet
 
+python tools/pak.py ndt qc.webp ndt.png                farver et pakket QC-ark om til NDT-dragten (forslag)
+
 Finder poserne automatisk (luft mellem dem er nok), fjerner glød, bruger én fælles skala, stiller fødderne på
 samme linje og centrerer efter kroppen. Stopper, hvis antallet af poser er forkert. Ændrer aldrig kildefilen.
 """
@@ -27,6 +29,20 @@ PACK="""async([src,k,who])=>{const im=new Image();im.src=src;await im.decode();c
   info.push([x.s+x.i,Math.round((p.y1-p.y0+1)*scale/k.unit),Math.round(w*scale/k.unit)])}
  const O=o.getImageData(0,0,out.width,out.height),e=O.data;for(let i=3;i<e.length;i+=4)if(e[i]<16)e[i]=0;o.putImageData(O,0,0);
  return{scale,removed,idle,info,webp:out.toDataURL('image/webp',.9).split(',')[1],png:out.toDataURL('image/png').split(',')[1]}}"""
+# NDT-forslag: gul vest -> orange, hvid hjelm -> gul, mørkeblåt tøj -> blåt. Konturer, hud, refleks og lampe røres ikke.
+NDT="""async([src,k])=>{const im=new Image();im.src=src;await im.decode();const [w,h]=k.cell,c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+ const hsv=(r,g,b)=>{const M=Math.max(r,g,b),d=M-Math.min(r,g,b);return[d?(M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4)*60:0,M?d/M:0,M/255]},rgb=(H,S,V)=>[5,3,1].map(n=>{const q=(n+H/60)%6;return 255*(V-V*S*Math.max(0,Math.min(q,4-q,1)))});
+ for(const f of Object.values(k.frames).flat()){const X=f[1]*w,Y=f[0]*h,D=g.getImageData(X,Y,w,h),d=D.data,N=w*h,lys=new Uint8Array(N),id=new Int32Array(N);
+  for(let i=0;i<N;i++){const[,s,v]=hsv(d[i*4],d[i*4+1],d[i*4+2]);lys[i]=d[i*4+3]>100&&s<.2&&v>.42?1:0}
+  let hat=0,best=0,n=0;for(let s=0;s<N;s++)if(lys[s]&&!id[s]){n++;const st=[s];id[s]=n;let a=0;while(st.length){const i=st.pop();a++;for(const j of[i-1,i+1,i-w,i+w,i-2,i+2,i-2*w,i+2*w,i-3,i+3,i-3*w,i+3*w])if(j>=0&&j<N&&lys[j]&&!id[j]){id[j]=n;st.push(j)}}if(a>best){best=a;hat=n}}
+  for(let i=0;i<N;i++){const q=i*4;if(!d[q+3])continue;const[H,S,V]=hsv(d[q],d[q+1],d[q+2]);let o=null;if(id[i]===hat)o=rgb(47,.76*(1-S),V);else if(H>=57&&H<=90&&S>.35&&V>.25)o=rgb(H>62?22:26,Math.min(1,S*.9),Math.min(1,V*1.05));else if(H>=205&&H<=250&&S>.28&&V>.12)o=rgb(212,Math.min(1,S*1.25),Math.min(1,V*1.55));if(o)for(let z=0;z<3;z++)d[q+z]=o[z]}
+  g.putImageData(D,X,Y)}
+ return{webp:c.toDataURL('image/webp',.9).split(',')[1],png:c.toDataURL('image/png').split(',')[1]}}"""
+def ndt(src,out):
+    k=atlas.K['player']
+    with sync_playwright() as p:
+        b=kamptest.browser(p);g=b.new_page();r=g.evaluate(NDT,['data:image/'+Path(src).suffix[1:]+';base64,'+base64.b64encode(Path(src).read_bytes()).decode(),k])
+        Path(out).write_bytes(base64.b64decode(r['png']));web=base64.b64decode(r['webp']);Path(out).with_suffix('.webp').write_bytes(web);bad=atlas.check('player',out,g);print(f'WebP: {len(web)//1024} KB');print('\n'.join('FAIL '+x for x in bad) or 'PASS');b.close();return bool(bad)
 def main(who,src,out):
     k=atlas.K[who]
     with sync_playwright() as p:
@@ -36,5 +52,5 @@ def main(who,src,out):
         print(f"skala {r['scale']:.2f}"+(' – ADVARSEL: tegningen forstørres og bliver uskarp' if r['scale']>1.05 else ''),f"| idle er {r['idle']:.0f} px i kilden | {r['removed']} glød-pixels fjernet | WebP: {kb} KB (højst {k['webpKB']})");print('højde/bredde i enheder:',' '.join(f'{n}={h}/{w}' for n,h,w in r['info']))
         bad=atlas.check(who,out,g)+(['WebP er for stor'] if kb>k['webpKB'] else []);print('\n'.join('FAIL '+x for x in bad) or 'PASS');b.close();return bool(bad)
 if __name__=='__main__':
-    if len(sys.argv)!=4 or sys.argv[1] not in('player','tang'):sys.exit(__doc__)
-    sys.exit(main(*sys.argv[1:]))
+    if len(sys.argv)!=4 or sys.argv[1] not in('player','tang','ndt'):sys.exit(__doc__)
+    sys.exit(ndt(*sys.argv[2:]) if sys.argv[1]=='ndt' else main(*sys.argv[1:]))

@@ -35,7 +35,7 @@ def check(name,file,page):
         if s in('wave','wave_hit') and max(b[2]-b[0],b[3]-b[1])+1>k['maxWaveUnits']*k['unit']:bad.append(f"{who} er større end {k['maxWaveUnits']} enheder")
     meta=Path(file).with_suffix('.json')
     if k['needAnchors']:
-        a=json.loads(meta.read_text(encoding='utf-8')).get('anchors',{}) if meta.is_file() else {}
+        a={**k.get('anchors',{}),**(json.loads(meta.read_text(encoding='utf-8')).get('anchors',{}) if meta.is_file() else {})}
         for s in k['needFor']:
             for x in k['needAnchors']:
                 if len(a.get(x,{}).get(s,[]) if isinstance(a.get(x),dict) else [])!=len(k['frames'][s]):bad.append(f'{meta.name}: anchors.{x}.{s} skal have {len(k["frames"][s])} værdier')

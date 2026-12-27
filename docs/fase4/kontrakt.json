@@ -12,7 +12,16 @@
   "margin": 8,
   "height": [50, 57],
   "anchors": {
-   "muzzle": [216, 144]
+   "muzzle": [216, 144],
+   "grip": {"shoot": [[209, 133], [191, 119]]},
+   "grip_angle": {"shoot": [0, -10]}
+  },
+  "upper": {
+   "note": "Skud i løb og hop: overkroppen fra shoot0 (body) oven på benene fra løb/hop. offset flytter overkroppen. cut [x, y]: til højre for x tegnes benene først fra y, så den gamle knytnæve ikke ses. Alt i cellens pixels.",
+   "body": [[0, 0], [256, 0], [256, 160], [150, 160], [141, 178], [93, 179], [90, 183], [83, 187], [73, 189], [63, 187], [55, 180], [50, 165], [0, 165]],
+   "waist": 170,
+   "offset": {"run": [[0, 0], [0, 0], [0, -10], [0, 0], [0, 0], [0, 0]], "jump_up": [[0, 0]], "jump_fall": [[0, 0]]},
+   "cut": {"run": [[138, 180], [141, 168], [141, 157], [138, 182], [134, 186], [130, 190]], "jump_up": [[141, 153]], "jump_fall": [[141, 167]]}
   },
   "needAnchors": ["grip", "grip_angle"],
   "needFor": ["shoot"],
@@ -27,7 +36,7 @@
   },
   "states": {
    "idle": {
-    "fps": 6,
+    "fps": 4,
     "loop": true
    },
    "run": {
@@ -38,7 +47,8 @@
     "dur": 0.18
    },
    "shoot": {
-    "dur": 0.15
+    "dur": 0.15,
+    "hold": 0.5
    },
    "hurt": {
     "dur": 0.22
