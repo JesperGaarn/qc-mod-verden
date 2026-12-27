@@ -211,7 +211,6 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "rens": ["jul-basis"],
    "held": {"flat_tell0": [179, 372], "flat_tell1": [183, 372], "lob_tell0": [318, 245], "lob_tell1": [240, 170]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "flat_tell", "flat_release", "lob_tell", "lob_release"]
  },
