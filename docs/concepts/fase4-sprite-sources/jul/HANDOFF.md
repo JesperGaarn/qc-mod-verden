@@ -1,5 +1,3 @@
-# Fase 4 – jul – original art sources
+# Julian – corrected per Jesper
 
-Generated from user's existing original portrait and BOSSER.md; 3 source sheets, not production atlases. 22 occupied poses. Basis sheet has substantial low-alpha background noise (alpha>20 60%, alpha>220 22%); inspect threshold-based cleanup at packing, stop if edges degrade. Angreb PNG is 1773×887 (one pixel short): transparent pad to 1774 before packing. Idle height ~410px; common factor. Walk 0/3 and 2/5 similar, verify in motion. Reference portrait has backward cap, preserved.
-
-Run tools/pak.py kilder jul <source dir> out.png; verify alpha, anchors, pivot, consistent scale, all frames, hitbox, isolated bosstest and full regression. Gameplay unchanged. NOT TESTED in engine.
+Julian is bald, red baseball cap brim facing forward, round glasses, blue hoodie. All three source sheets and VS portrait updated; previous art invalid. 22 occupied poses (8 basis + 8 gang + 6 angreb); source sheet alpha much cleaner than v1. Basis/gang 1774×887, angreb 1773×887 (pad one transparent pixel). VS source 1254×1254, resize to 1024×1024 preserving aspect ratio. Use one scale, measure anchors and check walk leg alternation and hitboxes. Integrate VS graphic into kladde/img/bosses/jul.png through normal workflow; not main. NOT TESTED in engine. No gameplay changes.
