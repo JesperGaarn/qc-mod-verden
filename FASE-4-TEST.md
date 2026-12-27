@@ -1,6 +1,6 @@
 # Fase 4 – pilot: spiller og Tang
 
-Status 27. december 2026: **spilleren, Tang og scanneren kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
+Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian og Jari kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
 
 ## Build
 `old.html` og skrifttyperne manglede i repoet. De er genskabt uden gæt:
@@ -60,6 +60,20 @@ Kendt forskel: sveddråberne vises ikke på den nye figur.
 - **Bogen** og andre genstande i hånden tegnes af spillet, så tekst kan oversættes og ikke spejlvendes.
 - **Når bossen rammes under et varsel**, bliver figuren lys, men varslets pose bliver stående. Ellers kunne hurtige skud skjule angrebet.
 - **Uden ark** bruges spillets egen figur.
+
+## Pakke 1: Lasse Bo, Julian og Jari
+Kilder: `art/phase4-bo` (`59c3ad6`), `art/phase4-jul` (`2ef585a`) og `art/phase4-jari` (`fdbef51`), 69 poser. Billeder: `docs/fase4/bo-i-arena.png`, `jul-i-arena.png` og `jari-i-arena.png`.
+
+| Test | Status |
+|---|---|
+| Pakning af de tre ark: poser, størrelse og filstørrelse (333-386 KB) | PASS |
+| `python tools/bosstest.py bo jul jari`: alle poser og angreb i begge retninger | PASS |
+| Kampen er uændret for alle bosser, også med de nye tegninger (29 + 29) | PASS |
+| Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
+
+Rettet ved pakningen (kildefilerne er ikke ændret): lys støj om Julian i `jul-basis` er fjernet (`rens` i kontrakten), og Lasse Bos prutte-varsel er spejlvendt (`spejl`), så bagdelen vender mod spilleren som i dag.
+
+Bemærk: Lasse Bo er 44 enheder bred, når han står, mens feltet, hvor han kan rammes, stadig er 68. Skud kan derfor ramme lidt uden for tegningen. Feltet er ikke ændret, fordi det er gameplay.
 
 ## Udstyr på den nye figur (prototype)
 Forslag, gennemgang og tegneopgaver står i `docs/fase4/UDSTYR.md`. Prototypen er slået fra og findes kun i arenaen. Jesper skal vælge løsning, før den gøres færdig.

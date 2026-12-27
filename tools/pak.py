@@ -35,6 +35,8 @@ PACK="""async([src,k,who])=>{const im=new Image();im.src=src;await im.decode();c
 KILDER="""async([arks,k])=>{const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},got={},info=[],fejl=[];
  for(const[navn,src,map]of arks){const im=new Image();im.src=src;await im.decode();const W=im.width,H=im.height,c=mk(W,H),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,W,H).data,R=map.length,C=map[0].length,sw=W/C,sh=H/R,on=new Uint8Array(W*H),id=new Int32Array(W*H),st=[],comps=[];
   let svag=0;for(let i=0;i<W*H;i++){if(d[i*4+3]>=160)on[i]=1;else if(d[i*4+3])svag++}
+  // kontraktens "rens": lys, halvgennemsigtig støj uden på den sorte kontur skrælles af
+  if((k.rens||[]).includes(navn))for(let n=0;n<6;n++){const væk=[];for(let i=W;i<W*H-W;i++)if(on[i]&&d[i*4+3]<250&&Math.max(d[i*4],d[i*4+1],d[i*4+2])>70&&(!on[i-1]||!on[i+1]||!on[i-W]||!on[i+W]))væk.push(i);if(!væk.length)break;for(const i of væk){on[i]=0;d[i*4+3]=0}}
   for(let s=0;s<W*H;s++)if(on[s]&&!id[s]){const q={n:comps.length+1,x0:W,y0:H,x1:0,y1:0,area:0};id[s]=q.n;st.push(s);while(st.length){const i=st.pop(),x=i%W,y=i/W|0;q.area++;q.x0=Math.min(q.x0,x);q.x1=Math.max(q.x1,x);q.y0=Math.min(q.y0,y);q.y1=Math.max(q.y1,y);for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=x+u,Y=y+v,j=Y*W+X;if(X>=0&&Y>=0&&X<W&&Y<H&&on[j]&&!id[j]){id[j]=q.n;st.push(j)}}}comps.push(q)}
   for(let r=0;r<R;r++)for(let q=0;q<C;q++){const name=map[r][q],mine=comps.filter(o=>o.area>=(k.minDel||150)&&Math.floor((o.x0+o.x1)/2/sw)===q&&Math.floor((o.y0+o.y1)/2/sh)===r),stor=mine.filter(o=>o.area>1500);
    if(!name){if(stor.length)fejl.push(`${navn} r${r}k${q} skal være tom`);continue}if(!stor.length){fejl.push(`${name} mangler i ${navn}`);continue}
@@ -47,7 +49,7 @@ KILDER="""async([arks,k])=>{const mk=(w,h)=>{const c=document.createElement('can
  const cells=Object.entries(k.frames).flatMap(([s,f])=>f.map(([r,c],i)=>({n:s+i,s,r,c})));for(const x of cells)if(!got[x.n])fejl.push(x.n+' er ikke i et kildeark');if(fejl.length)return{error:fejl.join(', ')};
  const idle=cells.filter(x=>x.s==='idle').map(x=>got[x.n].H),mid=idle.reduce((a,b)=>a+b,0)/idle.length,skala=k.height?(k.height[0]+k.height[1])/2*k.unit/mid:1,out=mk(k.cell[0]*k.grid[0],k.cell[1]*k.grid[1]),o=out.getContext('2d');o.imageSmoothingQuality='high';const maal=[];
  for(const x of cells){const p=got[x.n],F=k.fit,G=F&&F.grip[x.n],s=!F?skala:G?F.scanner:F.wave,ox=x.c*k.cell[0],oy=x.r*k.cell[1];let X,Y;if(G){X=ox+k.pivot[0]-(G[0]-p.x0)*s;Y=oy+k.pivot[1]-(G[1]-p.y0)*s}else if(F){X=ox+(k.cell[0]-p.w*s)/2;Y=oy+(k.cell[1]-p.h*s)/2}else{X=ox+k.pivot[0]-(p.cx+((k.nudge||{})[x.n]||0))*s;Y=oy+k.pivot[1]-(p.h-2)*s}
-  o.save();o.beginPath();o.rect(ox,oy,...k.cell);o.clip();o.drawImage(p.t,X,Y,p.w*s,p.h*s);o.restore();maal.push(`${x.n}=${Math.round(p.H*s/k.unit)}/${Math.round(p.B*s/k.unit)}`)}
+  o.save();o.beginPath();o.rect(ox,oy,...k.cell);o.clip();if((k.spejl||[]).includes(x.n)){o.translate(2*(ox+k.pivot[0]),0);o.scale(-1,1)}o.drawImage(p.t,X,Y,p.w*s,p.h*s);o.restore();maal.push(`${x.n}=${Math.round(p.H*s/k.unit)}/${Math.round(p.B*s/k.unit)}`)}
  const O=o.getImageData(0,0,out.width,out.height),e=O.data;for(let i=3;i<e.length;i+=4)if(e[i]<16)e[i]=0;o.putImageData(O,0,0);
  return{skala,mid,info,maal,webp:out.toDataURL('image/webp',.9).split(',')[1],png:out.toDataURL('image/png').split(',')[1]}}"""
 def kilder(who,folder,out):

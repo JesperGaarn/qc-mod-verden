@@ -177,7 +177,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "spejl": ["fart_tell0", "fart_tell1"],
+   "held": {"ball_tell0": [317, 300], "ball_tell1": [250, 150]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "fart_tell", "ball_tell", "ball_release", "mosle_tell", "mosle"]
  },
  "jul": {
@@ -210,7 +211,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "rens": ["jul-basis"],
+   "held": {"flat_tell0": [179, 372], "flat_tell1": [183, 372], "lob_tell0": [318, 245], "lob_tell1": [240, 170]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "flat_tell", "flat_release", "lob_tell", "lob_release"]
  },
  "jari": {
@@ -244,7 +246,7 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "held": {"tag_tell0": [326, 287], "tag_tell1": [174, 201]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "spin_tell", "tag_tell", "tag_release", "spin"]
  },
  "palle": {
