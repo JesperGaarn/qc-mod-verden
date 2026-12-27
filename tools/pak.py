@@ -1,0 +1,40 @@
+"""Pakker et tegnet ark om til de præcise celler i docs/fase4/kontrakt.json.
+
+python tools/pak.py player|tang ark.png ud.png        skriver også ud.webp til spillet
+
+Finder poserne automatisk (luft mellem dem er nok), fjerner glød, bruger én fælles skala, stiller fødderne på
+samme linje og centrerer efter kroppen. Stopper, hvis antallet af poser er forkert. Ændrer aldrig kildefilen.
+"""
+import base64,sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+sys.path.insert(0,str(Path(__file__).resolve().parent));import atlas,kamptest
+PACK="""async([src,k,who])=>{const im=new Image();im.src=src;await im.decode();const W=im.width,H=im.height,mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(W,H),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);
+ const D=g.getImageData(0,0,W,H),d=D.data,on=new Uint8Array(W*H);let removed=0;
+ for(let i=0;i<W*H;i++){const a=d[i*4+3];if(a>=128)on[i]=1;else if(a<48){if(a)removed++;d[i*4+3]=0}}
+ const id=new Int32Array(W*H),comps=[],st=[];
+ for(let s=0;s<W*H;s++)if(on[s]&&!id[s]){const n=comps.length+1,q={n,x0:W,y0:H,x1:0,y1:0,area:0};id[s]=n;st.push(s);while(st.length){const i=st.pop(),x=i%W,y=i/W|0;q.area++;q.x0=Math.min(q.x0,x);q.x1=Math.max(q.x1,x);q.y0=Math.min(q.y0,y);q.y1=Math.max(q.y1,y);
+   for(let v=-2;v<3;v++)for(let u=-2;u<3;u++){const X=x+u,Y=y+v,j=Y*W+X;if(X>=0&&Y>=0&&X<W&&Y<H&&on[j]&&!id[j]){id[j]=n;st.push(j)}}}comps.push(q)}
+ const poses=comps.filter(q=>q.area>1500),want=Object.values(k.frames).flat().length;if(poses.length!==want)return{error:`fandt ${poses.length} poser, skal være ${want}`};
+ // rækkefølge: rækker efter fodlinje, derefter venstre mod højre
+ const cells=Object.entries(k.frames).flatMap(([s,f])=>f.map(([r,c],i)=>({s,i,r,c}))).sort((a,b)=>a.r-b.r||a.c-b.c);poses.sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1));let at=0;const rows=[];for(let r=0;r<k.grid[1];r++){const n=cells.filter(x=>x.r===r).length,p=poses.slice(at,at+n).sort((a,b)=>a.x0-b.x0);at+=n;rows.push(p);cells.filter(x=>x.r===r).forEach((x,i)=>x.p=p[i])}
+ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,idle=mean(cells.filter(x=>x.s==='idle').map(x=>x.p.y1-x.p.y0+1)),goal=(k.height[0]+k.height[1])/2*k.unit,scale=goal/idle;
+ const body=who==='player'?(r,g,b)=>g>170&&r>150&&b<110:(r,g,b)=>Math.max(r,g,b)-Math.min(r,g,b)<16&&r>38&&r<100,out=mk(k.cell[0]*k.grid[0],k.cell[1]*k.grid[1]),o=out.getContext('2d');o.imageSmoothingQuality='high';const info=[];
+ for(const x of cells){const p=x.p,w=p.x1-p.x0+5,h=p.y1-p.y0+5,t=mk(w,h),tg=t.getContext('2d'),T=tg.createImageData(w,h);let sx=0,n=0;
+  for(let y=0;y<h;y++)for(let u=0;u<w;u++){const X=p.x0-2+u,Y=p.y0-2+y;if(X<0||Y<0||X>=W||Y>=H)continue;const i=Y*W+X;let near=id[i]===p.n;if(!near&&!id[i]&&d[i*4+3])for(const j of[i-1,i+1,i-W,i+W,i-2,i+2,i-2*W,i+2*W])if(id[j]===p.n){near=true;break}if(!near)continue;const q=(y*w+u)*4;for(let z=0;z<4;z++)T.data[q+z]=d[i*4+z];if(body(d[i*4],d[i*4+1],d[i*4+2])&&d[i*4+3]>200){sx+=u;n++}}
+  tg.putImageData(T,0,0);const cx=n?sx/n:w/2,row=rows[x.r],line=[...row.map(q=>q.y1)].sort((a,b)=>a-b)[row.length>>1],lift=/^(run|walk)$/.test(x.s)?Math.max(0,Math.min(6*k.unit,(line-p.y1)*scale)):0;
+  const px=x.c*k.cell[0]+k.pivot[0],py=x.r*k.cell[1]+k.pivot[1]-lift;o.save();o.beginPath();o.rect(x.c*k.cell[0],x.r*k.cell[1],...k.cell);o.clip();o.drawImage(t,px-cx*scale,py-(h-2)*scale,w*scale,h*scale);o.restore();
+  info.push([x.s+x.i,Math.round((p.y1-p.y0+1)*scale/k.unit),Math.round(w*scale/k.unit)])}
+ const O=o.getImageData(0,0,out.width,out.height),e=O.data;for(let i=3;i<e.length;i+=4)if(e[i]<16)e[i]=0;o.putImageData(O,0,0);
+ return{scale,removed,idle,info,webp:out.toDataURL('image/webp',.9).split(',')[1],png:out.toDataURL('image/png').split(',')[1]}}"""
+def main(who,src,out):
+    k=atlas.K[who]
+    with sync_playwright() as p:
+        b=kamptest.browser(p);g=b.new_page();r=g.evaluate(PACK,['data:image/png;base64,'+base64.b64encode(Path(src).read_bytes()).decode(),k,who])
+        if r.get('error'):print('STOP:',r['error']);b.close();return 1
+        Path(out).parent.mkdir(parents=True,exist_ok=True);Path(out).write_bytes(base64.b64decode(r['png']));web=base64.b64decode(r['webp']);Path(out).with_suffix('.webp').write_bytes(web);kb=len(web)//1024
+        print(f"skala {r['scale']:.2f}"+(' – ADVARSEL: tegningen forstørres og bliver uskarp' if r['scale']>1.05 else ''),f"| idle er {r['idle']:.0f} px i kilden | {r['removed']} glød-pixels fjernet | WebP: {kb} KB (højst {k['webpKB']})");print('højde/bredde i enheder:',' '.join(f'{n}={h}/{w}' for n,h,w in r['info']))
+        bad=atlas.check(who,out,g)+(['WebP er for stor'] if kb>k['webpKB'] else []);print('\n'.join('FAIL '+x for x in bad) or 'PASS');b.close();return bool(bad)
+if __name__=='__main__':
+    if len(sys.argv)!=4 or sys.argv[1] not in('player','tang'):sys.exit(__doc__)
+    sys.exit(main(*sys.argv[1:]))

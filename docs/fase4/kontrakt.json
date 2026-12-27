@@ -1,13 +1,14 @@
 {
  "version": 4,
- "note": "Autoritativ kontrakt for fase 4-billeder. Kontrolleres med tools/atlas.py. Spillet ejer timing og træf.",
+ "note": "Autoritativ kontrakt for fase 4-billeder. PNG er original, spillet bruger en WebP-udgave (webpKB). Kontrolleres med tools/atlas.py. Spillet ejer timing og træf.",
  "player": {
   "png": "kladde/img/sprites/player/qc.png",
   "cell": [256, 256],
   "grid": [8, 3],
   "pivot": [128, 236],
   "unit": 4,
-  "maxKB": 600,
+  "maxKB": 2000,
+  "webpKB": 300,
   "margin": 8,
   "height": [50, 57],
   "anchors": {
@@ -47,16 +48,17 @@
  },
  "tang": {
   "png": "kladde/img/sprites/boss/tang.png",
-  "cell": [320, 512],
+  "cell": [480, 512],
   "grid": [8, 4],
-  "pivot": [160, 488],
+  "pivot": [240, 488],
   "unit": 2.5,
-  "maxKB": 1000,
+  "maxKB": 5000,
+  "webpKB": 700,
   "margin": 8,
   "height": [150, 166],
   "anchors": {
-   "shoulder_reach": [187.5, 228],
-   "throw": [220, 208]
+   "shoulder_reach": [267.5, 228],
+   "throw": [300, 208]
   },
   "needAnchors": [],
   "needFor": [],
