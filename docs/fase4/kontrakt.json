@@ -555,7 +555,7 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "held": {"raise_tell0": [311, 205], "raise_tell1": [180, 116]},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "raise_tell", "raise_release", "rush_tell", "rush"]
  },
  "gl": {
@@ -593,7 +593,8 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "held": {},
+  "arkSkala": {"gl-gang": 1.04, "gl-angreb": 1.1},
+   "held": {},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "raise_tell", "raise_release", "rush_tell", "rush"]
  },
  "amr": {

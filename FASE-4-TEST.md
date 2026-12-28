@@ -1,6 +1,6 @@
 # Fase 4 – pilot: spiller og Tang
 
-Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian, Jari, Palle, Luther, Jørgen, Stagis, Lasse, Kasper, Jan og Piet kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
+Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian, Jari, Palle, Luther, Jørgen, Stagis, Lasse, Kasper, Jan, Piet, Team Lead, Group Lead, AMR og TR (alle 16) kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
 
 ## Build
 `old.html` og skrifttyperne manglede i repoet. De er genskabt uden gæt:
@@ -118,6 +118,20 @@ Kilder: `art/phase4-jhh` (`fda7f82`) og `art/phase4-piet` (`d72abac`), 44 poser.
 
 - Gang-arkene var tegnet lidt mindre end de andre og er udlignet (`arkSkala` 1,05 og 1,04).
 - Skiltet og papiret sidder i hånden i varslerne (`held`).
+
+## Pakke 5: Team Lead, Group Lead, AMR og TR
+Kilder: `art/phase4-tl` (`e25f1d7`), `art/phase4-gl` (`2ac0f36`), `art/phase4-amr` (`7f4c7c2`) og `art/phase4-tr` (`b7f8666`), 87 poser. Billeder: `docs/fase4/tl-i-arena.png`, `gl-i-arena.png`, `amr-i-arena.png` og `tr-i-arena.png`.
+
+| Test | Status |
+|---|---|
+| Pakning af de fire ark | PASS |
+| `python tools/bosstest.py tl gl amr tr`: alle poser og angreb i begge retninger | PASS (52 af 52) |
+| Kampen er uændret for alle bosser og rollernes varianter, også med de nye tegninger (29 + 29) | PASS |
+| Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
+
+- Group Lead var tegnet mindre i gang og angreb og er udlignet (`arkSkala` 1,04 og 1,1).
+- Hver rolle har nu ét fast udseende i stedet for seks tilfældige. Varianternes angreb og replikker er uændrede.
+- Group Leads tavle er delvist dækket af talebobler, når den er løftet helt op.
 
 ## Udstyr på den nye figur (prototype)
 Forslag, gennemgang og tegneopgaver står i `docs/fase4/UDSTYR.md`. Prototypen er slået fra og findes kun i arenaen. Jesper skal vælge løsning, før den gøres færdig.
