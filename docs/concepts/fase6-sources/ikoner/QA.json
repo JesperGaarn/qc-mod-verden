@@ -1,0 +1,242 @@
+{
+  "magnetkerne": {
+    "sha256": "9a7c247cb77b07274ea4a4698b638d6a7774706c1ebf970048ed4edf342dda27",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      45,
+      42,
+      467,
+      469
+    ],
+    "margin": [
+      45,
+      42,
+      45,
+      43
+    ],
+    "visible": [
+      422,
+      427
+    ],
+    "transparent_percent": 51.63,
+    "alpha_range": [
+      0,
+      254
+    ],
+    "18px_bbox": [
+      0,
+      1,
+      18,
+      18
+    ],
+    "18px_bbox_alpha_gt32": [
+      1,
+      1,
+      17,
+      17
+    ]
+  },
+  "trykventil": {
+    "sha256": "287eb3846f530ec798290a70892aefd26401884f4b3dc2bf0891fef29afdd7d5",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      40,
+      38,
+      472,
+      474
+    ],
+    "margin": [
+      40,
+      38,
+      40,
+      38
+    ],
+    "visible": [
+      432,
+      436
+    ],
+    "transparent_percent": 55.07,
+    "alpha_range": [
+      0,
+      254
+    ],
+    "18px_bbox": [
+      0,
+      0,
+      18,
+      18
+    ],
+    "18px_bbox_alpha_gt32": [
+      1,
+      1,
+      17,
+      17
+    ]
+  },
+  "stormfjer": {
+    "sha256": "adcde5f467f23e80df93a2f518b2ec4abd027c89e06dd22e88e6b186682e2847",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      52,
+      41,
+      460,
+      470
+    ],
+    "margin": [
+      52,
+      41,
+      52,
+      42
+    ],
+    "visible": [
+      408,
+      429
+    ],
+    "transparent_percent": 67.0,
+    "alpha_range": [
+      0,
+      254
+    ],
+    "18px_bbox": [
+      0,
+      0,
+      18,
+      18
+    ],
+    "18px_bbox_alpha_gt32": [
+      2,
+      1,
+      17,
+      17
+    ]
+  },
+  "genbrug": {
+    "sha256": "24da2d6f7da424cd3b56f79b764dfa66fd907a3dc2d2b8a6567ec663976a778d",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      28,
+      32,
+      483,
+      479
+    ],
+    "margin": [
+      28,
+      32,
+      29,
+      33
+    ],
+    "visible": [
+      455,
+      447
+    ],
+    "transparent_percent": 53.63,
+    "alpha_range": [
+      0,
+      254
+    ],
+    "18px_bbox": [
+      0,
+      0,
+      18,
+      18
+    ],
+    "18px_bbox_alpha_gt32": [
+      1,
+      1,
+      17,
+      17
+    ]
+  },
+  "dybet": {
+    "sha256": "b80647a950a1744b0e3fbe305ab59061b6d37bc5cd32f1fb6dc2afea1bb5bfe6",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      32,
+      38,
+      480,
+      473
+    ],
+    "margin": [
+      32,
+      38,
+      32,
+      39
+    ],
+    "visible": [
+      448,
+      435
+    ],
+    "transparent_percent": 32.82,
+    "alpha_range": [
+      0,
+      254
+    ],
+    "18px_bbox": [
+      0,
+      1,
+      18,
+      17
+    ],
+    "18px_bbox_alpha_gt32": [
+      1,
+      1,
+      17,
+      17
+    ]
+  },
+  "trofae-jagt": {
+    "sha256": "3706243a9456c268e1f35dfbd5f5f32e4b5f82770ab5b899629a2b7dc9252816",
+    "size": [
+      512,
+      512
+    ],
+    "bbox": [
+      28,
+      36,
+      483,
+      475
+    ],
+    "margin": [
+      28,
+      36,
+      29,
+      37
+    ],
+    "visible": [
+      455,
+      439
+    ],
+    "transparent_percent": 51.64,
+    "alpha_range": [
+      0,
+      254
+    ],
+    "18px_bbox": [
+      0,
+      0,
+      18,
+      17
+    ],
+    "18px_bbox_alpha_gt32": [
+      1,
+      1,
+      17,
+      17
+    ]
+  }
+}
