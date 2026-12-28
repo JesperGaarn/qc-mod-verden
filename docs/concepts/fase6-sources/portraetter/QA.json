@@ -1,0 +1,86 @@
+{
+  "magnet": {
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "f462cfe3bad817ae629c2971c9e36ee0303cafb25e4db4673d598df70aa7bb7c",
+    "bbox": [
+      46,
+      40,
+      978,
+      984
+    ],
+    "margin": [
+      46,
+      40,
+      46,
+      40
+    ],
+    "visible": [
+      932,
+      944
+    ],
+    "transparent_percent": 45.19,
+    "alpha_range": [
+      0,
+      255
+    ]
+  },
+  "tryk": {
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "56bdef08391850d0dfb7d88c31aab6536798dffe81cb007d7cc273b141d466d2",
+    "bbox": [
+      109,
+      40,
+      915,
+      984
+    ],
+    "margin": [
+      109,
+      40,
+      109,
+      40
+    ],
+    "visible": [
+      806,
+      944
+    ],
+    "transparent_percent": 53.34,
+    "alpha_range": [
+      0,
+      255
+    ]
+  },
+  "vind": {
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "b10a3724a28bc93455eea68577cbf6b32de53711df8df8ff27d38dde168b2da4",
+    "bbox": [
+      146,
+      40,
+      878,
+      984
+    ],
+    "margin": [
+      146,
+      40,
+      146,
+      40
+    ],
+    "visible": [
+      732,
+      944
+    ],
+    "transparent_percent": 59.35,
+    "alpha_range": [
+      0,
+      255
+    ]
+  }
+}
