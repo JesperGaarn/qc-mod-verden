@@ -31,7 +31,17 @@ De 12 talentikoner og bosskufferten er fra ChatGPT (`art/phase5-talents`, `76943
 - Data ligger i nøglen `qcF5` og følger med i gem-koden. Gamle koder virker stadig og sletter intet.
 - `kamptest.py` måler kampen uden sætbonus og talenter, så den stadig kan sammenlignes med det udgivne spil. Bonusserne har deres egne kontroller i `fase5test.py`.
 
-@@TEST@@
+## Test af `7244c71` (Windows 11, Microsoft Edge)
+Hele `tools/alletest.py`: PASS, 0 FAIL.
+| Test | Kontroller | Resultat |
+|---|---|---|
+| Fase 5 alene, også ny balance, bossdele, omregning af gammel erfaring og ikoner (`fase5test.py`) | 256 | PASS |
+| Kampen er uændret, gammel og ny tegning | 29 + 29 | PASS |
+| 16 bosser og Banditten | 176 + 15 | PASS |
+| Spiller, pynt, rustning og våben | 35 + 120 + 62 | PASS |
+| Alkymist, hjem og kort, fund fra gennemgangen | 152 + 222 + 49 | PASS |
+| Del-knap og hele spillet samlet | 58 + 36 | PASS |
+| Alle skærme (`qa.py`) | | 0 fejl |
 
 ## NOT TESTED
 - Rigtig telefon.
