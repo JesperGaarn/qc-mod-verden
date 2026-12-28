@@ -1,0 +1,2 @@
+# Thomas – rettelse 28/12/2026
+Jesper: Thomas skal være helt skaldet (også siderne). Denne 1254x1254 RGBA-kilde erstatter KUN PETS id 5, Thomas, i shop-pets.png (nederste midtercelle). Bevar original grå overskæg, øjenbryn, blå polo og beige bukser. Fem øvrige motiver uændrede. Alpha>=128 bounds x195–1057 y171–1101, transparente hjørner. Normalisér til gammelt pet-anker, samme visuelle skala, klip lav-alpha støj. Test butik, begge retninger, movement, fallback. Procedurel fallback skal også være helt skaldet. Ingen gameplayændring, release eller main.
