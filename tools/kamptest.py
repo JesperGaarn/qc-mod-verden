@@ -33,9 +33,9 @@ def del_(a):
     with sync_playwright() as p:
         b=browser(p)
         for c in cases:
-            g=b.new_page(viewport={'width':844,'height':390});g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S',polling=100);out[c['navn']]=g.evaluate(RUN,{**c,'tegn':tegn})
-            if tegn=='ny' and bool(g.evaluate('ARENA.nyt'))!=(c['udstyr']=='intet'):sys.exit('FAIL: forkert figur blev tegnet i '+c['navn'])
-            if tegn=='ny' and bool(g.evaluate('ARENA.nyb'))!=(arena.JS.parent/f"sprites/{c.get('boss','tang')}.webp").is_file():sys.exit('FAIL: forkert boss blev tegnet i '+c['navn'])
+            g=b.new_page(viewport={'width':844,'height':390});g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1');arena.klar(g);out[c['navn']]=g.evaluate(RUN,{**c,'tegn':tegn})
+            if tegn=='ny' and bool(g.evaluate('ARENA.nyt'))!=True:sys.exit('FAIL: forkert figur blev tegnet i '+c['navn'])
+            if tegn=='ny' and bool(g.evaluate('ARENA.nyb'))!=(arena.SPRITES/f"{c.get('boss','tang')}.webp").is_file():sys.exit('FAIL: forkert boss blev tegnet i '+c['navn'])
             g.close()
         b.close()
     s.shutdown();return out

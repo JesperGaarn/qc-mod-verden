@@ -1,4 +1,4 @@
-// Fase 4: tegner Banditten (jagten og minibossen) med spriteark. Bruges kun i testarenaen (se BANDIT i tools/arena.py).
+// Fase 4: tegner Banditten (jagten og minibossen) med spriteark.
 // Spillets tilstand læses, men ændres aldrig. Uden ark tegnes spillets egen figur.
 Object.assign(F4,{banm:new WeakMap(),banstat:{ny:0,gammel:0,pose:''},
  // Hvilket billede hører til tilstanden? "run" er spillets egen benfase i radianer.

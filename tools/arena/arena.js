@@ -16,7 +16,7 @@ if(!window.ARENA){
  const B=A.bosser={tang:[0,'Tang','throwT reachT'],bo:[1,'Lasse Bo','fartT ballT mosleT'],jul:[2,'Julian','flatT lobT'],jari:[3,'Jari','spinT tagT'],palle:[4,'Palle','jokeT'],luther:[5,'Luther','wineT champT'],lasse:[6,'Lasse','sighT rideT'],morten:[7,'Stagis','cashT carT'],jorgen:[8,'Jørgen','junkT'],jhh:[9,'Jan','yellT tagT'],piet:[10,'Piet','sheetT rainT'],kasper:[11,'Kasper','carT beerT yellT'],tl:[13,'Team Lead','taskT meetT coffeeT rushT mailT'],gl:[14,'Group Lead','kpiT budgetT shieldT rushT waveT'],amr:[15,'AMR','stopT earT glassT checkT whistleT'],tr:[16,'TR','bookT voteT pauseT rushT strikeT']};
  const ANG={throwT:'Kast',reachT:'Arm'},alle=()=>[...B[o.boss][2].split(' '),'crouch'];
  const o=A.opt={boss:B[Q.get('boss')]?Q.get('boss'):'tang',scene:Q.get('scene')||'arena',angreb:Q.get('angreb')||'auto',udstyr:Q.get('udstyr')||'intet',dragt:Q.get('dragt')||'nd',vred:Q.get('vred')==='1',usaarlig:Q.get('usaarlig')==='1',felter:Q.get('felter')==='1',figur:Q.get('figur')||'ny'};
- F4.on=o.figur==='ny';F4.gear=Q.get('nytudstyr')==='1';A.ready=fetch('kontrakt.json').then(r=>r.json()).then(k=>F4.load(k.player,k)).then(()=>{A.klar=true});
+ F4.on=o.figur==='ny';A.ready=fetch('kontrakt.json').then(r=>r.json()).then(k=>F4.load(k.player,k)).then(()=>{A.klar=true});
  let base=null,turn=0,loopRun=0;
  // Minibossen sættes ind med de samme tal som i spillet. Alt andet klarer spillets egen miniStep.
  const nyMini=S=>{S.mini={x:base.a+330,y:-330,vy:0,vx:0,st:'enter',t:0,f:-1,hp:13,max:13,hurt:0,run:0}};
@@ -65,7 +65,7 @@ if(!window.ARENA){
   row(pick('scene',[['arena','Kamp: QC mod boss'],['tang','Kun bossens animationer'],['spiller','Kun spilleren'],['mini','Banditten som miniboss'],['jagt','Bandittens jagt']]),bt('↻ Genstart (R)',start)),
   row(vælg),knapper,row(bt('Vred',()=>{o.vred=!o.vred;start()},()=>o.vred)),
   row(bt('Løb frem og tilbage',()=>{loopRun=loopRun?0:1;NT.keys.l=NT.keys.r=false},()=>loopRun),bt('Hop',()=>NT.jump()),bt('Skyd',()=>{NT.keys.t=true;setTimeout(()=>NT.keys.t=false,120)}),bt('Skade',()=>{NT.S.p.inv=0;NT.hurt()})),
-  row(pick('udstyr',Object.keys(GEAR).map(k=>[k,'Udstyr: '+k])),pick('dragt',[['nd','NDT-dragt (bane 1-10)'],['qc','QC-dragt (fra bane 11)']]),bt('Nyt udstyr (prototype)',()=>{F4.gear=!F4.gear},()=>F4.gear),bt('Ny figur',()=>{o.figur=F4.on?'gammel':'ny';F4.on=!F4.on},()=>F4.on)),
+  row(pick('udstyr',Object.keys(GEAR).map(k=>[k,'Udstyr: '+k])),pick('dragt',[['nd','NDT-dragt (bane 1-10)'],['qc','QC-dragt (fra bane 11)']]),bt('Ny figur',()=>{o.figur=F4.on?'gammel':'ny';F4.on=!F4.on},()=>F4.on)),
   row(...[[1,'1×'],[.25,'¼×'],[0,'Pause']].map(([v,t])=>bt(t,()=>{A.speed=v},()=>A.speed===v)),bt('Ét trin',()=>{A.speed=0;A.stepOnce=1}),bt('Træffelter',()=>{o.felter=!o.felter},()=>o.felter),bt('Usårlig',()=>{o.usaarlig=!o.usaarlig},()=>o.usaarlig)),info);
  const fast=draws.length;fyld();document.head.append(css);document.body.append(ov,box);draws.forEach(x=>x());
  addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R')start()});start();

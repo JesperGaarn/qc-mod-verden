@@ -1,6 +1,6 @@
 """Tester bossernes nye tegninger i arenaen og gemmer billeder af alle poser.
 
-python tools/bosstest.py            alle bosser, der har et ark i tools/arena/sprites
+python tools/bosstest.py            alle bosser, der har et ark i kladde/img/sprites
 python tools/bosstest.py tang bo    kun disse
 Kontrollerer også, at kontrakten passer til alle bossers angreb, også dem uden tegninger endnu.
 Gemmer docs/fase4/<boss>-i-arena.png. Kræver Playwright og Microsoft Edge eller Chromium.
@@ -39,11 +39,11 @@ KØR="""([k,f])=>{ARENA.after=null;ARENA.speed=0;F4.on=true;Object.assign(ARENA.
  return{poser:[...poser],ny,gl,varsel,fra,uden,bil,tid:[t(true),t(false)]}}"""
 def test(k):
     res=[];ok=lambda n,v,x='':res.append(('PASS' if v else 'FAIL',f'{k}: {n}',str(x) if x else ''))
-    f=arena.JS.parent/f'sprites/{k}.webp';ok('ark er højst '+str(K[k]['webpKB'])+' KB',f.stat().st_size<=K[k]['webpKB']*1024,f'{f.stat().st_size//1024} KB')
+    f=arena.SPRITES/f'{k}.webp';ok('ark er højst '+str(K[k]['webpKB'])+' KB',f.stat().st_size<=K[k]['webpKB']*1024,f'{f.stat().st_size//1024} KB')
     s=arena.serve()
     with sync_playwright() as p:
         b=kamptest.browser(p);g=b.new_page(viewport={'width':844,'height':390},device_scale_factor=2);fejl=[];g.on('pageerror',lambda e:fejl.append(str(e)))
-        g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1&boss={k}');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S',polling=100);r={}
+        g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1&boss={k}');arena.klar(g);r={}
         for n in(1,-1): # banen toner ind i rigtig tid efter hver start, så billederne først tages bagefter
             g.evaluate('()=>{ARENA.after=null;ARENA.speed=0;ARENA.start();NT.S.clock=9;NT.draw()}');g.wait_for_timeout(900);g.evaluate('()=>{for(let i=0;i<90;i++)NT.draw()}');r[n]=g.evaluate(KØR,[k,n])
         alle={f'{p}{i}' for p,c in K[k]['frames'].items() for i in range(len(c))}
@@ -56,7 +56,7 @@ def test(k):
     s.shutdown();return res
 def main(navne):
     res=[('FAIL' if kontrakt(k) else 'PASS',f'{k}: kontrakten dækker alle angreb','; '.join(kontrakt(k))) for k in ANGREB]
-    navne=navne or [k for k in ANGREB if (arena.JS.parent/f'sprites/{k}.webp').is_file()]
+    navne=navne or [k for k in ANGREB if (arena.SPRITES/f'{k}.webp').is_file()]
     with ProcessPoolExecutor(3) as e:
         for r in e.map(test,navne):res+=r
     for r in res:print(*r)

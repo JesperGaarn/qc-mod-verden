@@ -18,13 +18,13 @@ KØR="""([scene,ny,side])=>{ARENA.after=null;let q=7;Math.random=()=>{q=q*16807%
  return{poser:[...set],bil,trin:log.length,log:log.join('|'),ny:F4.banstat.ny,gl:F4.banstat.gammel}}"""
 def main():
     res=[];ok=lambda n,v,x='':res.append(('PASS' if v else 'FAIL',n,str(x) if x else ''));s=arena.serve();alt={};bil={}
-    f=arena.JS.parent/'sprites/bandit.webp';ok('ark er højst 700 KB',f.stat().st_size<=700*1024,f'{f.stat().st_size//1024} KB')
+    f=arena.SPRITES/'bandit.webp';ok('ark er højst 700 KB',f.stat().st_size<=700*1024,f'{f.stat().st_size//1024} KB')
     with sync_playwright() as p:
         b=kamptest.browser(p);fejl=[]
         for scene,side in(('mini',-1),('mini',1),('jagt',1)):
             r={}
             for ny in(True,False):
-                g=b.new_page(viewport={'width':844,'height':390},device_scale_factor=2);g.on('pageerror',lambda e:fejl.append(str(e)));g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S',polling=100);g.evaluate("k=>{ARENA.after=null;ARENA.speed=0;let q=7;Math.random=()=>{q=q*16807%2147483647;return q/2147483647};ARENA.opt.scene=k;ARENA.start();NT.S.clock=9;NT.draw()}",scene);g.wait_for_timeout(900);g.evaluate('()=>{for(let i=0;i<90;i++)NT.draw()}');r[ny]=g.evaluate(KØR,[scene,ny,side])
+                g=b.new_page(viewport={'width':844,'height':390},device_scale_factor=2);g.on('pageerror',lambda e:fejl.append(str(e)));g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1');arena.klar(g);g.evaluate("k=>{ARENA.after=null;ARENA.speed=0;let q=7;Math.random=()=>{q=q*16807%2147483647;return q/2147483647};ARENA.opt.scene=k;ARENA.start();NT.S.clock=9;NT.draw()}",scene);g.wait_for_timeout(900);g.evaluate('()=>{for(let i=0;i<90;i++)NT.draw()}');r[ny]=g.evaluate(KØR,[scene,ny,side])
                 if ny:g.evaluate("()=>{delete F4.ark.bandit;F4.on=true;F4.banstat.ny=F4.banstat.gammel=0;NT.draw()}");uden=g.evaluate('F4.banstat')
                 g.close()
             navn={'mini':'miniboss, spiller til '+('højre' if side>0 else 'venstre'),'jagt':'jagt'}[scene];n,o=r[True],r[False]
