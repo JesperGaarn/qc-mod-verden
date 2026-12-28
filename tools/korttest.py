@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,kamptest
 from alkymitest import server
 from playwright.sync_api import sync_playwright
-STR=[(568,320),(640,360),(667,375),(720,360),(736,414),(740,360),(780,360),(800,360),(812,375),(844,390),(851,393),(873,393),(892,412),(896,414),(915,412),(926,428),(932,430),(960,432),(1024,600),(1024,768),(1080,810),(1112,834),(1180,820),(1194,834),(1280,720),(1280,800),(1366,768),(1366,1024),(1440,900),(1536,864),(1600,900),(1920,1080),(2560,1080)]
+STR=[(1024,576),(960,540),(1100,500),(1138,640),(1366,640),(1200,560),(568,320),(640,360),(667,375),(720,360),(736,414),(740,360),(780,360),(800,360),(812,375),(844,390),(851,393),(873,393),(892,412),(896,414),(915,412),(926,428),(932,430),(960,432),(1024,600),(1024,768),(1080,810),(1112,834),(1180,820),(1194,834),(1280,720),(1280,800),(1366,768),(1366,1024),(1440,900),(1536,864),(1600,900),(1920,1080),(2560,1080)]
 # Skjuler intet for spillet. Skriver kun ned, hvilke tekster og figurer der tegnes.
 SPION="""()=>{window.TXT=new Set();window.FIGS=new Set();const P=CanvasRenderingContext2D.prototype,f=P.fillText,d=P.drawImage;P.fillText=function(t,...a){TXT.add(String(t));return f.call(this,t,...a)};P.drawImage=function(im,...a){if(im.src&&/kort-figurer/.test(im.src)&&a.length===8)FIGS.add(a[0]/160+a[1]/171*9);return d.call(this,im,...a)};
  window.KN='tang bo jul jari palle luther lasse morten jorgen jhh piet kasper tl gl amr tr bandit'.split(' ');window.ALLE=[0,1,2,3,4,5,6,7,8,11,13,14,15,16,17,18,9,10];
@@ -18,7 +18,7 @@ HJEM="""()=>{const r=[],W=innerWidth,H=innerHeight,min=[];for(const e of documen
   // hvor stor en del af zonen kan faktisk rammes?
   let n=0;for(let i=0;i<25;i++){const q=document.elementFromPoint(b.left+b.width*(.1+.2*(i%5)),b.top+b.height*(.1+.2*Math.floor(i/5)));if(q===e)n++}if(n<13)r.push(e.id+': kun '+n*4+' % kan rammes')}return[r,min.length,Math.round(Math.min(...min))]}"""
 KORTPLADS="""()=>{const r=[],W=innerWidth,st=document.getElementById('stage').getBoundingClientRect(),H=st.height,bt=[...document.querySelectorAll('#bt button')].map(b=>b.getBoundingClientRect()),ot=document.getElementById('ot').getBoundingClientRect(),P=NT.S.pkt,rør=(a,b)=>a[0]<b.right&&b.left<a[2]&&a[1]<b.bottom&&b.top<a[3];let mx=99;
- for(const[x,y,F,t,i]of P){const a=[x-25*F,y-10*F,x+25*F,y+(t==='l'?39:24)*F];if(a[0]<0||a[2]>W||a[1]<0||a[3]>H)r.push(t+i+' uden for skærmen');for(const b of bt)if(rør(a,b))r.push(t+i+' under knap '+b.width.toFixed());for(const[X,Y,,T,I]of P)if((T!==t||I!==i)&&Math.abs(Y-y)<30*F&&Math.abs(X-x)<48*F)r.push(t+i+' for tæt på '+T+I);mx=Math.min(mx,50*F)}return[r.slice(0,4),P.length,Math.round(mx)]}"""
+ for(const[x,y,F,t,i]of P){const a=[x-25*F,y-10*F,x+25*F,y+(t==='l'?42:24)*F];if(a[0]<0||a[2]>W||a[1]<0||a[3]>H)r.push(t+i+' uden for skærmen');for(const b of bt)if(rør(a,b))r.push(t+i+' under knap '+b.width.toFixed());for(const[X,Y,,T,I]of P)if((T!==t||I!==i)&&Math.abs(Y-y)<30*F&&Math.abs(X-x)<48*F)r.push(t+i+' for tæt på '+T+I);mx=Math.min(mx,50*F)}return[r.slice(0,4),P.length,Math.round(mx)]}"""
 def ny(b,s,fejl,w=844,h=390,dato=None,ro=False,skala=1,touch=True):
     c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=skala,reduced_motion='reduce' if ro else 'no-preference',has_touch=touch,is_mobile=touch);g=c.new_page();g.on('pageerror',lambda e:fejl.append(str(e)))
     if dato:g.clock.install(time=dato)
