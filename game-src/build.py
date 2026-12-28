@@ -13,6 +13,19 @@ f=lambda n,w:base64.b64encode(__import__('pathlib').Path(f'fonts/{n}-latin-{w}-n
 old=open('old.html').read()
 i=old.index('const rr=');j=old.index('function world(')
 js=open('game.js').read().replace('//@@DRAW@@',old[i:j].replace('function back(','function backPark('))
+# ---- fase 4: kobl den nye spriteanimation på spillerens, skuddenes og bossernes tegning.
+# Samme fire steder som testarenaen (tools/arena.py), plus doven indlæsning af bossens ark ved banestart.
+# F4 har indbygget fallback: mangler et ark eller kontrakten, tegnes spillets egen figur som før.
+_F4CTX='{S,p,T,calm,ME,SHOP,LOOK,AL:aLook()'
+_F4B='{tang,bo,jul,jari,palle,piet,luther,lasse,morten,jorgen,jhh,kasper,tl,gl,amr,tr}'
+_F4HOOKS=[('ndt(p.x,p.y-(S.auto?9:0),1.05,p.f,{run:','F4.tegn(ndt,g,'+_F4CTX+'},p.x,p.y-(S.auto?9:0),1.05,p.f,{run:'),
+ ('for(const s of S.shots)shotDraw(s)','for(const s of S.shots)F4.skud(shotDraw,g,'+_F4CTX+',qc:QC(),wm:WMODE(),fear:FEAR(S.pos)},s);F4.slut(g,S,T)'),
+ ('('+_F4B+')[b.k](b.f,{lk:b.lk,st,sayT','F4.boss(('+_F4B+')[b.k],g,{S,T,calm,at,P:{book,ball,ftool,tag,paper,bottle,beer,capsule,junk}},b,b.f,{lk:b.lk,st,sayT'),
+ ("if(b.k==='tang'&&b.tl>0){","if(b.k==='tang'&&b.tl>0&&!F4.arm(g,b,h)){"),
+ ("portLoad('qc'),lvLoad(lv))","portLoad('qc'),lvLoad(lv),F4.need(d.kind))")]
+for _a,_b in _F4HOOKS:
+    if js.count(_a)!=1:sys.exit('STOP fase4: tegnekoden er ændret, ret hooks i build.py: '+_a)
+    js=js.replace(_a,_b)
 # ---- engelsk oversættelse: pak kendte tekster ind i tr('...')
 import re as _re,json as _jj,runpy as _rp
 EN={}
@@ -28,6 +41,16 @@ def _w(m):
     return m.group(0)
 js=_lit.sub(_w,js)
 js="const LANG=(()=>{try{return JSON.parse(localStorage.getItem('qcLang'))||'da'}catch(e){return 'da'}})(),EN="+_jj.dumps(EN,ensure_ascii=False)+",_T=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;\n"+js
+# ---- fase 4: F4-koden (spriteanimation) + kontrakt lægges FØR spillet, så F4 findes ved kørsel.
+# Spiller-arkene (qc/ndt/scanner) hentes med det samme; bossernes ark hentes dovent per bane via F4.need.
+_f4c=open('../docs/fase4/kontrakt.json').read().strip()
+_f4=''.join(open('f4/'+n+'.js').read() for n in('spiller','boss','udstyr'))
+_f4init=("F4.base='img/sprites/';F4.gear=false;"
+ "F4.has=new Set(['tang','bo','jul','jari','palle','luther','lasse','morten','jorgen','jhh','piet','kasper']);"
+ "F4.need=function(n){if(!this.on||!n||this.ark[n]||!this.has.has(n)||!this.K[n])return;"
+ "const im=new Image();im.src=this.base+n+'.webp';im.decode().then(()=>{this.ark[n]=im}).catch(()=>{})};"
+ "try{F4.load(F4C.player,F4C)}catch(e){F4.on=false}")
+js="window.F4C="+_f4c+";window.ARK=['qc','ndt','scanner'];\n"+_f4+"\n"+_f4init+"\n"+js
 css=old[old.index('<style>')+7:old.index('</style>')]
 ff=''.join(f"@font-face{{font-family:'{n}';font-weight:{w};src:url(data:font/woff2;base64,{f(p,w)}) format('woff2')}}\n" for n,p,w in(('Lilita One','lilita-one',400),('Nunito','nunito',700)))
 css=css.replace('#over[hidden]{display:none}','#over{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}#over>*{flex:none}#over[hidden],#op[hidden]{display:none}')
