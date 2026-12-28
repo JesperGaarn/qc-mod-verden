@@ -16,7 +16,7 @@ js=open('game.js').read().replace('//@@ALKYMI@@',open('alkymi.js').read()).repla
 # ---- engelsk oversættelse: pak kendte tekster ind i tr('...')
 import re as _re,json as _jj,runpy as _rp
 EN={}
-for _f in ['i18n/en1.py','i18n/en2.py','i18n/en3.py','i18n/en4.py','i18n/en5.py','i18n/en6.py','i18n/en7.py','i18n/en8.py','i18n/en9.py','i18n/en10.py','i18n/en11.py','i18n/notes_en.py']:EN.update(_rp.run_path(_f)['EN'])
+for _f in ['i18n/en1.py','i18n/en2.py','i18n/en3.py','i18n/en4.py','i18n/en5.py','i18n/en6.py','i18n/en7.py','i18n/en8.py','i18n/en9.py','i18n/en10.py','i18n/en11.py','i18n/en12.py','i18n/notes_en.py']:EN.update(_rp.run_path(_f)['EN'])
 _lit=_re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"")
 def _w(m):
     v=m.group(1) if m.group(1) is not None else m.group(2)
@@ -24,9 +24,10 @@ def _w(m):
     if raw in EN:
         pre=js[max(0,m.start()-4):m.start()]
         if pre.endswith('_T(') :return m.group(0)
-        return '_T('+m.group(0)+')'
+        return (' ' if _re.match(r'[\w$]',pre[-1:]) else '')+'_T('+m.group(0)+')' # return'x' må ikke blive til return_T('x')
     return m.group(0)
 js=_lit.sub(_w,js)
+assert not _re.search(r'[A-Za-z0-9$]_T\(',js),'oversættelsen er smeltet sammen med et andet ord'
 js="const LANG=(()=>{try{return JSON.parse(localStorage.getItem('qcLang'))||'da'}catch(e){return 'da'}})(),EN="+_jj.dumps(EN,ensure_ascii=False)+",_T=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;\n"+js
 # ---- fase 4: F4-koden (spriteanimation), kontrakt og oversigten over løse dele lægges FØR spillet, så F4 findes ved kørsel.
 # Spillerens ark og de løse dele hentes med det samme. Bossernes ark hentes først ved banestart (F4.need).

@@ -1,6 +1,8 @@
 # Fase 4 – pilot: spiller og Tang
 
-Status 27. december 2026: **spilleren, scanneren, Tang, Lasse Bo, Julian, Jari, Palle, Luther, Jørgen, Stagis, Lasse, Kasper, Jan, Piet, Team Lead, Group Lead, AMR og TR (alle 16) kører med de nye tegninger i den isolerede testarena.** De er ikke lagt ind i kladden. Opskriften til de øvrige bosser ligger i `docs/fase4/BOSSER.md`. Intet er udgivet.
+**Status 28. december 2026: fase 4 er samlet i kladden. Se `docs/fase4/TESTRAPPORT.md`.** Intet er udgivet.
+
+Resten af filen er loggen fra pilotarbejdet i testarenaen. Hvor den siger, at noget ikke er lagt ind i kladden, er den afløst af testrapporten.
 
 ## Build
 `old.html` og skrifttyperne manglede i repoet. De er genskabt uden gæt:

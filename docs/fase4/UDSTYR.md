@@ -1,8 +1,8 @@
 # Fase 4 – rustning, våben og genstande på den nye figur
 
-**Status: forslag og prototype. Venter på Jespers valg.** Prototypen findes kun i testarenaen og er slået fra. Egenskaber, skade, priser, regler og gemte data er ikke rørt.
+**Status 28. december 2026: Jesper har valgt løsning A (omfarvning, løse dele og nye stillinger). Alt udstyr og al pynt er lagt ind i kladden.** Resultater: `TESTRAPPORT.md`. Koden ligger i `game-src/f4/udstyr.js`, delene i `dele.json`, og `tools/dele.py` pakker dem. Thomas er den helt skaldede udgave (`902a9a3`).
 
-![Prototypen](udstyr-prototype.png)
+Resten er forslaget, som det så ud før valget.
 
 ## Problemet
 Spillet tegner i dag figuren i kode og lægger udstyr oven på i samme kode. Den nye figur er færdige billeder. Derfor viser arenaen den **gamle** figur, så snart spilleren har rustning, våben, hat eller et ændret udseende på. Uden en løsning ser spillere med udstyr aldrig den nye figur.
