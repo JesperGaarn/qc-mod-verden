@@ -9,13 +9,20 @@ Alkymist, fem eliksirer, udrustning i fire sjældenheder, byggeri af værktøj, 
 ## De fem systemer
 | System | Sådan virker det |
 |---|---|
-| Bossens kuffert | Hver besejret boss giver værktøj (2 stykker på niveau 1, ét mere pr. niveau) og et trofæ. 18 % chance for en del udrustning. Går fire kufferter i træk uden, er den femte sikker. En bane, der spilles igen, giver mindre |
+| Bossens kuffert | Hver besejret boss giver værktøj (2 stykker på niveau 1, ét mere pr. niveau), en bossdel og et trofæ. 9 % chance for en del udrustning. Senest den 12. nye sejr giver en del, man ikke har. Ejer man alt, bliver det til 3 bossdele, og tælleren beholdes. En bane, der spilles igen, giver mindre og rører ikke tælleren |
+| Bossdele | Den sikre, langsomme vej: sjælden, episk og unik udrustning koster nu også bossdele, så uheld aldrig spærrer |
 | Crafting | Alkymisten har fået fanen Byt: 3 stykker værktøj af én slags bliver til 1 af en anden |
 | Sætbonusser | Fire sæt: Montør, Tekniker, Vinge og Sikkerhed først. Bonus ved 3 og 5 dele (Sikkerhed først ved 2 og 3) |
 | Karakter og talenter | Baner, bosser og missioner giver erfaring. 20 niveauer giver 19 point til 12 talenter i tre grene med 27 trin. Talenter kan nulstilles gratis |
 | Missioner | Tre om dagen og to om ugen. De er ens for alle. En klaret mission, der ikke er hentet, udbetales selv, når dagen skifter |
 
 Spilleren finder det hele under »★ Karakter« på forsiden. Missionerne findes også under Udfordringer.
+
+## Balancen
+Økonomien er gjort markant sværere efter Jespers ønske. Alle priser, chancer og beregnede tider før og efter står i `BALANCE.md`, som laves af `tools/balance.py`. Tallene ligger samlet øverst i `fase5.js`. Intet, en spiller allerede ejer, er ændret, og gammel erfaring regnes om til samme niveau.
+
+## Grafik
+De 12 talentikoner og bosskufferten er fra ChatGPT (`art/phase5-talents`, `7694372`) og pakkes af `tools/ikoner5.py`. Låst, valgt, lært og fuldt lært kan skelnes på tegn og ramme og ikke kun på farve. Kan billedet ikke hentes, står teksten der stadig.
 
 ## Valg, der er truffet
 - Talenter, sæt, kuffert og erfaring er slået fra i dagens og ugens udfordring, boss rush og world boss, så listerne kan sammenlignes. Hop, stjerner og afvigelser derfra tæller dog med i missionerne.
@@ -24,22 +31,10 @@ Spilleren finder det hele under »★ Karakter« på forsiden. Missionerne finde
 - Data ligger i nøglen `qcF5` og følger med i gem-koden. Gamle koder virker stadig og sletter intet.
 - `kamptest.py` måler kampen uden sætbonus og talenter, så den stadig kan sammenlignes med det udgivne spil. Bonusserne har deres egne kontroller i `fase5test.py`.
 
-## Test af `a0b7438` (Windows 11, Microsoft Edge)
-| Test | Kontroller | Resultat |
-|---|---|---|
-| Fase 5 alene: kuffert, sæt, talenter, missioner, bytte, gemte data, hele kæden samlet, ni skærmstørrelser på dansk og engelsk (`fase5test.py`) | 228 | PASS |
-| Kampen er uændret, gammel og ny tegning | 29 + 29 | PASS |
-| 16 bosser og Banditten | 176 + 15 | PASS |
-| Spiller, pynt, rustning og våben | 35 + 120 + 62 | PASS |
-| Alkymist, hjem og kort, fund fra gennemgangen | 152 + 222 + 49 | PASS |
-| Del-knap | 58 | PASS |
-| Hele spillet spillet igennem samlet | 36 | PASS |
-| Alle skærme (`qa.py`) | | 0 fejl |
-
-Fundet og rettet undervejs: på 667 x 375 blev alkymistens kort skubbet lidt ud af skærmen af de nye faner.
+@@TEST@@
 
 ## NOT TESTED
 - Rigtig telefon.
 - Login, rekordlister og gem i skyen med den nye udgave.
-- Balance. Alle tal er første bud og ligger samlet øverst i `fase5.js`.
+- Balancen med rigtige spillere. Den er beregnet, ikke målt.
 - Gennemgang af andre end udvikleren.
