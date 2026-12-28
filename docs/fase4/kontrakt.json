@@ -346,8 +346,7 @@
    "dead": {"seq": [[0, "dead0"]]},
    "hurt": "hurt0"
   },
-  "arkSkala": {"lasse-gang": 0.93},
-   "held": {},
+  "held": {},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "sigh_tell", "sigh_release", "ride_tell", "ride"]
  },
  "morten": {
