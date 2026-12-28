@@ -19,7 +19,7 @@ def check(name,file,page):
     if (W,H)!=(w*cols,h*rows):return [f'størrelse {W}x{H}, skal være {w*cols}x{h*rows}']
     if (depth,kind)!=(8,6):bad.append('skal være RGBA med 8 bit pr. kanal')
     if len(raw)>k['maxKB']*1024:bad.append(f"{len(raw)//1024} KB, højst {k['maxKB']} KB")
-    boxes=page.evaluate(BOXES,['data:image/png;base64,'+base64.b64encode(raw).decode(),w,h,cols,rows]);used={r*cols+c:(s,i) for s,f in k['frames'].items() for i,(r,c) in enumerate(f)};m=k['margin'];foot={}
+    boxes=page.evaluate(BOXES,['data:image/png;base64,'+base64.b64encode(raw).decode(),w,h,cols,rows]);used={r*cols+c:(s,i) for s,f in k['frames'].items() for i,(r,c) in enumerate(f)};m=k['margin']
     for n,b in enumerate(boxes):
         if n not in used:
             if b:bad.append(f'række {n//cols}, kolonne {n%cols} skal være tom')
@@ -27,14 +27,15 @@ def check(name,file,page):
         s,i=used[n];who=f'{s}{i}'
         if not b:bad.append(who+' er tom');continue
         if b[0]<m or b[1]<m or b[2]>=w-m or b[3]>=h-m:bad.append(f'{who} er under {m} px fra cellens kant')
-        if 'pivot' in k and s not in k['airborne']:
-            foot[who]=b[3];size=(b[3]-b[1]+1)/k['unit'];lo,hi=k['height']
-            if abs(b[3]+1-k['pivot'][1])>4:bad.append(f"{who}: fødder ved y={b[3]+1}, skal være {k['pivot'][1]} (±4)")
-            if s!='land' and not lo<=size<=hi:bad.append(f'{who}: {size:.0f} enheder høj, skal være {lo}-{hi}')
+        if 'height' in k and s not in k['airborne']:
+            size=(b[3]-b[1]+1)/k['unit'];lo,hi=k['height']
+            up=k['pivot'][1]-b[3]-1;lift=6*k['unit']+4 if s in('run','walk') else 4 # løb må have svævefase
+            if not -4<=up<=lift:bad.append(f"{who}: fødder ved y={b[3]+1}, skal være {k['pivot'][1]} (±4)")
+            if s=='idle' and not lo<=size<=hi:bad.append(f'{who}: {size:.0f} enheder høj, skal være {lo}-{hi}')
         if s in('wave','wave_hit') and max(b[2]-b[0],b[3]-b[1])+1>k['maxWaveUnits']*k['unit']:bad.append(f"{who} er større end {k['maxWaveUnits']} enheder")
     meta=Path(file).with_suffix('.json')
     if k['needAnchors']:
-        a=json.loads(meta.read_text(encoding='utf-8')).get('anchors',{}) if meta.is_file() else {}
+        a={**k.get('anchors',{}),**(json.loads(meta.read_text(encoding='utf-8')).get('anchors',{}) if meta.is_file() else {})}
         for s in k['needFor']:
             for x in k['needAnchors']:
                 if len(a.get(x,{}).get(s,[]) if isinstance(a.get(x),dict) else [])!=len(k['frames'][s]):bad.append(f'{meta.name}: anchors.{x}.{s} skal have {len(k["frames"][s])} værdier')

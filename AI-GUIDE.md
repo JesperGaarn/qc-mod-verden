@@ -127,8 +127,8 @@ Samme placering af de fem bygninger som i Aalborg-billedet. Ingen tekst, ingen p
 - **Hver morgen:** En planlagt opgave tjekker, at det live spil kører, og laver en kort rapport om spillerne.
 
 - **Målrettet test sker isoleret:** Når én ting testes, åbnes en testscene, der kun indeholder den (fx kun QC og Tang), med hurtig genstart og angreb, der kan gentages. Scenen bruger spillets rigtige kode og billeder og egne, midlertidige gemte data. Intet fjernes fra kladden eller det udgivne spil. Fase 4: `python tools/arena.py`. Før godkendelse testes hele spillet også i den normale kladde.
-- **Kampen må ikke ændre sig ved et uheld:** `python tools/kamptest.py` sammenligner kampen mod Tang trin for trin med et gemt facit.
-- **Spriteark** følger `docs/fase4/kontrakt.json` og kontrolleres med `python tools/atlas.py`.
+- **Kampen må ikke ændre sig ved et uheld:** `python tools/kamptest.py` sammenligner kampen mod alle bosser trin for trin med et gemt facit. Ved ændret tegning køres også `--ny`, `python tools/spillertest.py` og `python tools/bosstest.py`.
+- **Spriteark** følger `docs/fase4/kontrakt.json` og kontrolleres med `python tools/atlas.py`. Opskrift til bosserne: `docs/fase4/BOSSER.md`.
 - Alt bygges først på kladden: https://jespergaarn.github.io/qc-mod-verden/kladde/
 - Det går først live, når Jesper skriver "release".
 - "Nyt i spillet" nævner kun nyheder i selve spillet – ikke ren grafik.

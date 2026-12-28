@@ -51,7 +51,8 @@ OFFSCREEN = """()=>{const W=innerWidth,H=innerHeight,bad=[];
 
 report = {'url': URL, 'errors': [], 'screens': []}
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    try: b = p.chromium.launch(channel='msedge')
+    except Exception: b = p.chromium.launch()
     for name, w, h, touch in SIZES:
         c = b.new_context(viewport={'width': w, 'height': h}, has_touch=touch, is_mobile=touch)
         g = c.new_page()
@@ -83,3 +84,4 @@ probs = [s for s in report['screens'] if s['offscreen']]
 print(f"Fejl: {len(report['errors'])}  Skærme med noget uden for skærmen: {len(probs)}  Billeder: {len(report['screens'])} i {OUT}")
 for e in report['errors'][:20]: print('FEJL', e)
 for s in probs: print('UDENFOR', s['size'], s['screen'], s['offscreen'][:4])
+sys.exit(bool(report['errors']))

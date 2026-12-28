@@ -1,0 +1,28 @@
+{
+ "note": "Løse dele til spilleren, butikken og HUD. ark: [kolonner, rækker, navne rækkevis], bredde i spillets enheder. Bruges af tools/dele.py. null = tom celle.",
+ "ark": {
+  "udstyr-vaaben": [4, 2, ["w1", "w2", "w3", "pen", "t1", "t2", "t3", null]],
+  "udstyr-skjold": [4, 2, ["d1", "d2", "d3", null, null, null, null, null]],
+  "udstyr-skuldre-knae": [4, 2, ["s1", "s2", "s3", "mod", "l1", "l2", "l3", null]],
+  "udstyr-detaljer": [4, 2, ["lampe", "visir", "zci", "rotor", "fjeder", "fjedersko", null, null]],
+  "shop-vaben": [4, 2, ["gun0", "gun1", "gun2", "gun3", "gun4", "gun5", null, null]],
+  "shop-hatte-1": [4, 2, ["hat1", "hat2", "hat3", "hat4", "hat5", "hat6", "hat7", "hat8"]],
+  "shop-hatte-2": [4, 2, ["hat9", "hat10", "hat11", "hat12", "hat13", "hat14", "hat15", null]],
+  "shop-ansigt": [4, 2, ["fac1", "fac2", "fac3", "fac4", "fac5", "fac6", "fac7", null]],
+  "shop-vinger-auraer": [4, 2, ["wng1", "wng2", "wng3", "wng4", "aur1", "aur2", "aur3", "aur4"]],
+  "shop-spor": [4, 2, ["tra1", "tra2", "tra3", "tra4", "tra5", "tra6", "tra7", "tra8"]],
+  "shop-pets": [3, 2, ["pet1", "pet2", "pet3", "pet4", null, "pet6"]],
+  "thomas-skaldet": [1, 1, ["pet5"]],
+  "shop-dragter": [3, 3, ["out1", "out2", "out3", "out4", "out5", "out6", "out7", "out8", "out9"]],
+  "ground-flair": [2, 2, ["gul1", "gul2", "gul3", "gul4"]],
+  "pickups-rewards": [4, 2, ["stjerne", "moent", "hjerte", "hjerte2", "pot-im", "pot-am", "kuffert", "kuffert2"]],
+  "potion-stun": [1, 1, ["b-stun"]], "potion-skade": [1, 1, ["b-skade"]], "potion-skjold": [1, 1, ["b-skjold"]], "potion-fart": [1, 1, ["b-fart"]], "potion-helbred": [1, 1, ["b-helbred"]]
+ },
+ "glød": ["aur", "gul"],
+ "ignorer": ["pet5"],
+ "kunStørste": ["gun3"],
+ "udklip": {"kappe": ["shop-dragter", 26, [[640, 478], [600, 480], [545, 508], [470, 565], [440, 610], [447, 632], [470, 640], [468, 662], [500, 668], [520, 690], [578, 700], [600, 690], [602, 650], [565, 646], [548, 625], [546, 600], [562, 565], [570, 525], [600, 520], [640, 520]]]},
+ "stykker": {"tra": 3, "wng": 0},
+ "bredde": {"w1": 6, "w2": 7, "w3": 17, "pen": 6, "t1": 11, "t2": 9, "t3": 18, "d1": 19, "d2": 20, "d3": 20, "s": 15, "mod": 16, "l": 9, "lampe": 14, "visir": 22, "zci": 10, "rotor": 11, "fjeder": 7, "fjedersko": 9,
+  "gun0": 24, "gun1": 22, "gun2": 23, "gun3": 25, "gun4": 24, "gun5": 24, "hat": 34, "fac1": 9, "fac2": 26, "fac3": 24, "fac4": 14, "fac5": 34, "fac6": 28, "fac7": 14, "wng": 52, "aur": 54, "tra": 11, "pet": 30, "out": 44, "gul": 60, "stjerne": 24, "moent": 20, "hjerte": 22, "pot": 24, "kuffert": 40, "b-": 34}
+}
