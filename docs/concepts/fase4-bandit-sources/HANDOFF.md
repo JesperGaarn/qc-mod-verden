@@ -1,0 +1,6 @@
+# Banditten – særskilt fra 16 hovedbosser
+28/12/2026, Jespers bestilling. Originale grafik-kilder, ikke færdig runtime-atlas. Eksisterende code FIG.bandit/bandit(f,o) har den gråhårede, overskæggede kollega med blå skjorte, jeans, mappe og hammer. Bevar udseendet i både jagt, miniboss og kort/menu. Ingen gameplay/timing/hitbox/AI, shop, live eller main ændringer.
+## Kildemapping (4x2, 1774x887 RGBA, rækkefølge venstre mod højre)
+basis: idle, yell, run A, run B / run C, run D, swingT, swing.
+ekstra: crouch, leap up, leap down, land / swing follow-through, hurt, dead, exhausted idle.
+Kontrol: transparent hjørner, 16 synlige celler; basis yell hammer kun 5 px fra top og swing 3 px fra venstre ved alpha>=128. Ekstra min 8 px. Tjek alle cellers alfa-kanter, fjern løs alpha-støj, normalisér pivot og skala, valider at løb A/C og B/D er tilstrækkeligt forskellige (meget ens), animer eksisterende tilstande; ekstra poser kun når spillets eksisterende states matcher. Bevar gamle procedural fallback, eksisterende retningsspejling, hitflash og reduced-motion. Isoler Banditten i testarena for både chase og miniboss; kør regression af normal kladde. Dokumentér PASS/FAIL/NOT TESTED. Ingen release.
