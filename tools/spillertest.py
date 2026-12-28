@@ -30,7 +30,7 @@ def main(ud):
     with sync_playwright() as p:
         b=kamptest.browser(p);g=b.new_page(viewport={'width':844,'height':390},device_scale_factor=2);fejl=[];ude=[]
         g.on('pageerror',lambda e:fejl.append(str(e)));g.on('request',lambda r:ude.append(r.url) if not r.url.startswith((f'http://127.0.0.1:{s.server_port}/','data:','blob:')) else None)
-        g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S');g.evaluate(OPSTIL);H=''
+        g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S',polling=100);g.evaluate(OPSTIL);H=''
         for dragt,fig,navn in(('qc','ny','Ny QC-dragt'),('nd','ny','Ny NDT-dragt (omfarvet forslag)'),('qc','gammel','Nuværende figur')):
             H+=f'<h2>{navn}</h2><div class=r>'
             for q,v in VENT.items():

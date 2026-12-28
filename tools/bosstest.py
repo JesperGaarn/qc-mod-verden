@@ -43,7 +43,7 @@ def test(k):
     s=arena.serve()
     with sync_playwright() as p:
         b=kamptest.browser(p);g=b.new_page(viewport={'width':844,'height':390},device_scale_factor=2);fejl=[];g.on('pageerror',lambda e:fejl.append(str(e)))
-        g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1&boss={k}');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S');r={}
+        g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1&boss={k}');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S',polling=100);r={}
         for n in(1,-1): # banen toner ind i rigtig tid efter hver start, så billederne først tages bagefter
             g.evaluate('()=>{ARENA.after=null;ARENA.speed=0;ARENA.start();NT.S.clock=9;NT.draw()}');g.wait_for_timeout(900);g.evaluate('()=>{for(let i=0;i<90;i++)NT.draw()}');r[n]=g.evaluate(KØR,[k,n])
         alle={f'{p}{i}' for p,c in K[k]['frames'].items() for i in range(len(c))}

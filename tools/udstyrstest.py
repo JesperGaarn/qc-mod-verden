@@ -16,7 +16,7 @@ MÅL="""()=>{const r={},k=F4.k,F=F4.felter(),W=F4.ark.qc.width,[w,h]=k.cell;r.fe
  const tid=f=>{const v=[];for(let k=0;k<6;k++){const t=performance.now();for(let i=0;i<150;i++)f();document.getElementById('c').getContext('2d').getImageData(0,0,1,1);if(k)v.push((performance.now()-t)/150)}return v.sort((a,b)=>a-b)[2]};UDS.eq={hjelm:'h2',skul:'s2',bryst:'b2',ben:'l2',stov:'f2',vaab:'w2',skjo:'d2'};STIL('løb','ny','qc');F4.farvet.clear();let t=performance.now();NT.draw();r.farv=performance.now()-t;r.ny=tid(()=>NT.draw());F4.on=false;r.gammel=tid(()=>NT.draw());F4.on=true;
  const prøv=f=>{STIL('stå','ny','qc');const u=f();F4.stat.ny=F4.stat.gammel=0;NT.draw();const v=[F4.stat.ny,F4.stat.gammel];u&&u();return v},H=NT.SHOP;r.fald={};for(const n of['hat','out','fac','gun','wng','aur'])r.fald[n]=prøv(()=>{const a=H[n];H[n]=1;return()=>{H[n]=a}});for(const n of['g','h','x'])r.fald['udseende '+n]=prøv(()=>{UDS.me={[n]:1};return()=>{UDS.me={}}});r.fald.slukket=prøv(()=>{F4.gear=false;return()=>{F4.gear=true}});r.brug=prøv(()=>{});return r}"""
 def side(b,s,fejl):
-    g=b.new_page(viewport={'width':844,'height':390},device_scale_factor=2);g.set_default_timeout(15000);g.on('pageerror',lambda e:fejl.append(str(e)));g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S');return g
+    g=b.new_page(viewport={'width':844,'height':390},device_scale_factor=2);g.set_default_timeout(15000);g.on('pageerror',lambda e:fejl.append(str(e)));g.goto(f'http://127.0.0.1:{s.server_port}/kladde/arena?frys=1');g.wait_for_function('window.ARENA&&ARENA.klar&&!!NT.S',polling=100);return g
 def job(a):
     slags,x=a;s=arena.serve();fejl=[];R=None
     with sync_playwright() as p:
