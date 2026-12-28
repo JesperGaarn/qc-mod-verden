@@ -673,7 +673,18 @@
   "held": {},
   "airborne": ["hurt", "dead", "crouch", "leap_up", "leap_down", "raise_tell", "raise_release", "rush_tell", "rush", "pause"]
  },
- "scanner": {
+ "bandit": {"navn": "Banditten",
+   "note": "Ikke en af de 16 bosser: jager på den hemmelige bane og er miniboss. Poserne vælges i tools/arena/bandit.js, derfor er play tom.", "play": {},
+   "cell": [480, 512], "grid": [8, 2], "pivot": [240, 488], "unit": 2.5, "maxKB": 6000, "webpKB": 700, "margin": 8, "height": [126, 137],
+   "needAnchors": [], "needFor": [], "rens": ["bandit-basis", "bandit-ekstra"],
+   "sources": {
+    "bandit-basis": [["idle0", "yell0", "run0", "run1"], ["run2", "run3", "swing_tell0", "swing0"]],
+    "bandit-ekstra": [["crouch0", "leap_up0", "leap_down0", "land0"], ["swing_after0", "hurt0", "dead0", "tired0"]]},
+   "frames": {"idle": [[0, 0]], "yell": [[0, 1]], "run": [[0, 2], [0, 3], [0, 4], [0, 5]], "swing_tell": [[0, 6]], "swing": [[0, 7]],
+    "crouch": [[1, 0]], "leap_up": [[1, 1]], "leap_down": [[1, 2]], "land": [[1, 3]], "swing_after": [[1, 4]], "hurt": [[1, 5]], "dead": [[1, 6]], "tired": [[1, 7]]},
+   "airborne": ["yell", "run", "swing_tell", "swing", "crouch", "leap_up", "leap_down", "land", "swing_after", "hurt", "dead", "tired"]
+  },
+  "scanner": {
   "png": "kladde/img/sprites/vfx/scanner.png",
   "cell": [128, 128],
   "grid": [4, 2],

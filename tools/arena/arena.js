@@ -18,14 +18,16 @@ if(!window.ARENA){
  const o=A.opt={boss:B[Q.get('boss')]?Q.get('boss'):'tang',scene:Q.get('scene')||'arena',angreb:Q.get('angreb')||'auto',udstyr:Q.get('udstyr')||'intet',dragt:Q.get('dragt')||'nd',vred:Q.get('vred')==='1',usaarlig:Q.get('usaarlig')==='1',felter:Q.get('felter')==='1',figur:Q.get('figur')||'ny'};
  F4.on=o.figur==='ny';F4.gear=Q.get('nytudstyr')==='1';A.ready=fetch('kontrakt.json').then(r=>r.json()).then(k=>F4.load(k.player,k)).then(()=>{A.klar=true});
  let base=null,turn=0,loopRun=0;
- const start=A.start=()=>{
+ // Minibossen sættes ind med de samme tal som i spillet. Alt andet klarer spillets egen miniStep.
+ const nyMini=S=>{S.mini={x:base.a+330,y:-330,vy:0,vx:0,st:'enter',t:0,f:-1,hp:13,max:13,hurt:0,run:0}};
+ const start=A.start=()=>{const jagt=o.scene==='jagt',mini=o.scene==='mini';
   for(const k in NT.keys)NT.keys[k]=false;
   const eq=GEAR[o.udstyr]||{};NT.SHOP.eq={...eq};NT.SHOP.arm=Object.values(eq);
-  const R=[0,1,2,3,4,5,6,7,8,11,13,14,15,16,17,18,9,10],nr=B[o.boss][0];
+  const R=[0,1,2,3,4,5,6,7,8,11,13,14,15,16,17,18,9,10],nr=jagt?12:B[o.boss][0];
   NT.run={order:[nr,...R.filter(i=>i!==nr)],rate:[],lv:0,score:0,st:0,st0:0,w:1,up:{tryk:0,fart:0,sko:0,liv:0}};
-  NT.fresh(0,false,nr);const S=NT.S;Object.assign(S,{cd3:0,amb:0,mm:0,bugs:[],gear:[],stars:[],pots:[],tip:0});base={a:S.L.A0,b:S.L.A1};turn=0;
+  NT.fresh(0,false,nr);const S=NT.S;Object.assign(S,{cd3:0,amb:0,mm:0,bugs:[],gear:[],stars:[],pots:[],tip:0});if(jagt){base={a:-1e9,b:1e9};turn=0;return}base={a:S.L.A0,b:S.L.A1};turn=0;
   S.p.x=S.p.safe=base.a+60;
-  if(o.scene==='spiller'){S.L.A0=1e9}else{NT.step(STEP);if(o.vred)S.boss.hp=S.boss.max/2;if(o.scene==='tang'){S.boss.y=0;S.boss.vy=0}}
+  if(o.scene==='spiller'||mini){S.L.A0=1e9;if(mini)nyMini(S)}else{NT.step(STEP);if(o.vred)S.boss.hp=S.boss.max/2;if(o.scene==='tang'){S.boss.y=0;S.boss.vy=0}}
   if(o.dragt==='qc'){S.pos=Math.round((NT.run.order.length-2)*.6)}
  };
  // Et valgt angreb startes i spillets egen tilstandsmaskine. Timing og træf regnes stadig af bossStep.
@@ -34,7 +36,8 @@ if(!window.ARENA){
   if(!['play','pause','won','dead'].includes(S.mode))return start();
   if((S.mode==='dead'&&S.end>1.2)||(S.mode==='won'&&S.end>2.4))return start();
   if(S.mode!=='play'){return view()}
-  if(o.scene!=='arena'||o.usaarlig)S.life=S.max;
+  if(!['arena','jagt'].includes(o.scene)||o.usaarlig)S.life=S.max;
+  if(o.scene==='mini'){if(!S.mini&&(A.væk=(A.væk||0)+1)>90){A.væk=0;nyMini(S)}p.x=Math.max(base.a+14,Math.min(base.b-20,p.x))}
   if(o.scene==='tang'&&b)b.hp=o.vred?b.max/2:b.max;
   if(o.scene==='spiller'){if(p.x>base.b-20){p.x=base.b-20;p.vx=0}if(p.x<base.a+14){p.x=base.a+14;p.vx=0}
    if(loopRun){if(p.x>base.b-60)loopRun=-1;if(p.x<base.a+60)loopRun=1;NT.keys.r=loopRun>0;NT.keys.l=loopRun<0}}
@@ -59,7 +62,7 @@ if(!window.ARENA){
  const knapper=row(),fyld=()=>{knapper.replaceChildren(...[['auto','Auto'],...alle().map(v=>[v,v==='crouch'?'Hop':ANG[v]||v.slice(0,-1)]),['alle','Alle']].map(([v,t])=>bt(t,()=>{o.angreb=v;turn=0;if(v!=='auto'&&v!=='alle')attack(v)},()=>o.angreb===v)));draws.forEach(x=>x())};
  const vælg=pick('boss',Object.entries(B).map(([k,v])=>[k,'Boss: '+v[1]+(F4.on&&v[0]===0?' (ny)':'')]));vælg.addEventListener('change',()=>{o.angreb='auto';draws.length=fast;fyld()});
  const box=$$('details',{id:'arena',open:innerHeight>450},$$('summary',{textContent:'Testarena · fase 4'}),
-  row(pick('scene',[['arena','Kamp: QC mod boss'],['tang','Kun bossens animationer'],['spiller','Kun spilleren']]),bt('↻ Genstart (R)',start)),
+  row(pick('scene',[['arena','Kamp: QC mod boss'],['tang','Kun bossens animationer'],['spiller','Kun spilleren'],['mini','Banditten som miniboss'],['jagt','Bandittens jagt']]),bt('↻ Genstart (R)',start)),
   row(vælg),knapper,row(bt('Vred',()=>{o.vred=!o.vred;start()},()=>o.vred)),
   row(bt('Løb frem og tilbage',()=>{loopRun=loopRun?0:1;NT.keys.l=NT.keys.r=false},()=>loopRun),bt('Hop',()=>NT.jump()),bt('Skyd',()=>{NT.keys.t=true;setTimeout(()=>NT.keys.t=false,120)}),bt('Skade',()=>{NT.S.p.inv=0;NT.hurt()})),
   row(pick('udstyr',Object.keys(GEAR).map(k=>[k,'Udstyr: '+k])),pick('dragt',[['nd','NDT-dragt (bane 1-10)'],['qc','QC-dragt (fra bane 11)']]),bt('Nyt udstyr (prototype)',()=>{F4.gear=!F4.gear},()=>F4.gear),bt('Ny figur',()=>{o.figur=F4.on?'gammel':'ny';F4.on=!F4.on},()=>F4.on)),

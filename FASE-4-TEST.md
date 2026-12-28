@@ -133,6 +133,19 @@ Kilder: `art/phase4-tl` (`e25f1d7`), `art/phase4-gl` (`2ac0f36`), `art/phase4-am
 - Hver rolle har nu ét fast udseende i stedet for seks tilfældige. Varianternes angreb og replikker er uændrede.
 - Group Leads tavle er delvist dækket af talebobler, når den er løftet helt op.
 
+## Banditten (miniboss og jagt)
+Kilde: `art/phase4-bandit` (`8c56301`), 16 poser. Billede: `docs/fase4/bandit-i-arena.png`. Han er ikke en af de 16 bosser og har sit eget modul, `tools/arena/bandit.js`. Vælg »Banditten som miniboss« eller »Bandittens jagt« i arenaen.
+
+| Test | Status |
+|---|---|
+| Pakning af arket | PASS |
+| `python tools/bandittest.py`: begge roller, begge retninger og samme kamp med ny og nuværende tegning | PASS (15 af 15) |
+| Alle øvrige arenatest kørt igen | PASS |
+| Fysisk telefon og uafhængig visuel gennemgang | NOT TESTED |
+
+- To poser bruges ikke: `dead0` og `tired0`. Han forsvinder i dag, når han er slået, og det er ikke ændret.
+- Kortet og baggrundene viser stadig den nuværende tegning.
+
 ## Udstyr på den nye figur (prototype)
 Forslag, gennemgang og tegneopgaver står i `docs/fase4/UDSTYR.md`. Prototypen er slået fra og findes kun i arenaen. Jesper skal vælge løsning, før den gøres færdig.
 
