@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,kamptest
 from alkymitest import server
 from playwright.sync_api import sync_playwright
+import dansk
 SPION="()=>{window.QCAMB=0;window.QCMINI=[0,0,0,0,0,0];window.TXT=[];window.LINJER=0;const P=CanvasRenderingContext2D.prototype,f=P.fillText;P.fillText=function(t,...a){TXT.push(String(t));return f.call(this,t,...a)}}"
 BOSS="""lv=>{NT.run={order:[lv,...[0,1,2,3,4,5,6,7,8].filter(x=>x!==lv),9,10],rate:[],lv:0,score:0,st:0,st0:0,w:1,up:{tryk:0,fart:0,sko:0,liv:0}};NT.run.ch=[];NT.map();[...document.querySelectorAll('#bt button')].find(b=>/^Spil bane/.test(b.textContent)).click();const S=NT.S,D=1/120,set=()=>{for(let i=0;i<90;i++)NT.draw();TXT.length=0;NT.draw();return TXT.some(t=>/^Pas på /.test(t))};S.cd3=0;for(let i=0;i<360;i++){S.p.x=S.L.A0-150;S.p.y=Math.min(0,S.p.y);S.p.vy=0;S.p.inv=1;S.life=S.max;S.left=99;S.cw=S.tw=99;NT.step(D)}const før=set();S.p.x=S.L.A0+60;for(let i=0;i<420;i++){S.p.inv=1;S.p.x=Math.min(S.p.x,S.L.A0+90);S.cw=S.tw=99;S.life=S.max;NT.step(D)}S.vs=null;return[S.boss&&S.boss.k,før,set()]}"""
 def main():

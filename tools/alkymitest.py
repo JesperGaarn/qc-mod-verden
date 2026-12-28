@@ -8,6 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,kamptest
 from playwright.sync_api import sync_playwright
+import dansk
 class Stille(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 def server():

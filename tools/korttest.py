@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,kamptest
 from alkymitest import server
 from playwright.sync_api import sync_playwright
+import dansk
 STR=[(1024,576),(960,540),(1100,500),(1138,640),(1366,640),(1200,560),(568,320),(640,360),(667,375),(720,360),(736,414),(740,360),(780,360),(800,360),(812,375),(844,390),(851,393),(873,393),(892,412),(896,414),(915,412),(926,428),(932,430),(960,432),(1024,600),(1024,768),(1080,810),(1112,834),(1180,820),(1194,834),(1280,720),(1280,800),(1366,768),(1366,1024),(1440,900),(1536,864),(1600,900),(1920,1080),(2560,1080)]
 # Skjuler intet for spillet. Skriver kun ned, hvilke tekster og figurer der tegnes.
 SPION="""()=>{window.TXT=new Set();window.FIGS=new Set();const P=CanvasRenderingContext2D.prototype,f=P.fillText,d=P.drawImage;P.fillText=function(t,...a){TXT.add(String(t));return f.call(this,t,...a)};P.drawImage=function(im,...a){if(im.src&&/kort-figurer/.test(im.src)&&a.length===8)FIGS.add(a[0]/160+a[1]/171*9);return d.call(this,im,...a)};

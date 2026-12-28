@@ -49,10 +49,10 @@ function alkTegn(){const B=S.brew,p=S.p;if(!B)return;for(const o of B.kast){g.sa
  if(B.fart>0&&Math.abs(p.vx)>60)for(let i=0;i<3;i++)limb(2.5,ALKO.fart.c,p.x-p.f*(20+i*5),p.y-12-i*13,p.x-p.f*(36+i*7),p.y-12-i*13);
  const b=S.boss;if(b&&b.stun>0&&b.st!=='dead')for(let i=0;i<4;i++){const a=(calm?0:T*4)+i*1.57;if(!F4.ikon(g,'stjerne',b.x+Math.cos(a)*30,b.y-BH(b)-14+Math.sin(a)*8,14))el(b.x+Math.cos(a)*30,b.y-BH(b)-14+Math.sin(a)*8,4,4,SUN)}}
 // Aktive virkninger vises under pauseknappen, adskilt fra Immun og Turbo i midten.
-function alkHud(){const B=S.brew;if(!B||S.mode!=='play')return;let y=62;for(const k of['skjold','skade','fart'])if(B[k]>0){const X=cssW-130;rr(X,y,120,18,8,'#3a1638d9');rr(X+2,y+2,Math.max(12,116*B[k]/f5Sek(k)),14,6,ALKO[k].c);txt(ALKO[k].n,X+60,y+9.5,12,PAPER,INK);y+=22}}
+function alkHud(){const B=S.brew;if(!B||S.mode!=='play')return;let y=62;for(const k of['skjold','skade','fart'])if(B[k]>0){const X=cssW-130;rr(X,y,120,18,8,'#3a1638d9');rr(X+2,y+2,Math.min(116,Math.max(12,116*B[k]/f5Sek(k))),14,6,ALKO[k].c);txt(ALKO[k].n,X+60,y+9.5,12,PAPER,INK);y+=22}}
 // Knapperne er rigtige knapper, så de virker med touch, mus og skærmlæser. De skrives kun om, når noget ændrer sig.
 let alkSig='';
-function alkUI(){const e=$('brew'),B=S.brew,vis=!!B&&(S.mode==='play'||S.mode==='pause'),sig=vis?JSON.stringify([B.s,alkLåst()]):'';if(sig===alkSig)return;alkSig=sig;e.hidden=!vis;if(!vis)return;
+function alkUI(){const e=$('brew'),B=S.brew,vis=!!B&&B.s.length>0&&(S.mode==='play'||S.mode==='pause'),sig=vis?JSON.stringify([B.s,alkLåst()]):'';if(sig===alkSig)return;alkSig=sig;e.hidden=!vis;if(!vis)return;
  B.s.forEach((s,i)=>{const b=e.children[i],brugt=!!s&&!!s.u,tom=!s||!!s.tom;b.className=tom&&!brugt?'tom':brugt?'brugt':'';b.disabled=tom||brugt||alkLåst();const n=s?ALKO[s.k].n:'';b.setAttribute('aria-label',!s?'Tom eliksirplads':n+(brugt?': brugt':s.tom?': ikke på lager':': kan bruges én gang'));b.replaceChildren();if(!s)return;b.append(alkIkon(s.k),mk('b','',brugt||tom?'0/1':'1/1'),mk('i','',brugt?'BRUGT':tom?'TOM':String(i+1)))})}
 {const e=mk('div');e.id='brew';e.hidden=true;for(const i of[0,1]){const b=mk('button');b.type='button';b.addEventListener('pointerdown',v=>{v.preventDefault();v.stopPropagation();wake();alkBrug(i)});e.append(b)}$('stage').append(e)}
 addEventListener('keydown',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||KM[e.code]!=null)return;const i={Digit1:0,Digit2:1,Numpad1:0,Numpad2:1}[e.code];if(i==null||S.mode!=='play'||!S.brew)return;e.preventDefault();if(!e.repeat)alkBrug(i)});

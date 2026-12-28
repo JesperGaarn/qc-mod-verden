@@ -1,5 +1,5 @@
 # Fase 6: Bossjagt, Dybet, World Boss 2.0 og værksted
-EN={'Normal':'Normal','Heroisk':'Heroic','Mytisk':'Mythic','Mareridt':'Nightmare',
+EN={'Flaskerne giver stålskjold eller slagkraft':'The bottles give a steel shield or power','Normal':'Normal','Heroisk':'Heroic','Mytisk':'Mythic','Mareridt':'Nightmare',
 'Magnetmesteren':'The Magnet Master','Fabriksgården':'The Factory Yard','Skrot':'Scrap','Magnetkerne':'Magnet core','Magnetkerne ':'Magnet core ',
 'Stå på en gul plade, når magneten trækker eller skubber. Skyd, når kernen er åben.':'Stand on a yellow plate when the magnet pulls or pushes. Shoot when the core is open.',
 'Træk, skub og faldende skrot':'Pull, push and falling scrap','Pladerne flytter sig, og gulvet får strøm':'The plates move, and the floor gets electrified','Pladerne hænger højt, og en stålkugle ruller':'The plates hang high, and a steel ball rolls','Sidste fase uden plader: hop i takt med strømmen':'Final phase without plates: jump in time with the current',

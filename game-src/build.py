@@ -28,7 +28,7 @@ def _w(m):
     return m.group(0)
 js=_lit.sub(_w,js)
 assert not _re.search(r'[A-Za-z0-9$]_T\(',js),'oversættelsen er smeltet sammen med et andet ord'
-js="const LANG=(()=>{try{return JSON.parse(localStorage.getItem('qcLang'))||'da'}catch(e){return 'da'}})(),EN="+_jj.dumps(EN,ensure_ascii=False)+",_T=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;\n"+js
+js="const LANG=(()=>{try{let l=null;try{l=JSON.parse(localStorage.getItem('qcLang'))}catch(e){}if(l!=='da'&&l!=='en'){l=Object.keys(localStorage).some(k=>/^(qc|ndt)/.test(k)&&k!=='qcLang')?'da':'en';localStorage.setItem('qcLang',JSON.stringify(l))}return l}catch(e){return 'en'}})(),EN="+_jj.dumps(EN,ensure_ascii=False)+",_T=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;\n"+js
 # ---- fase 4: F4-koden (spriteanimation), kontrakt og oversigten over løse dele lægges FØR spillet, så F4 findes ved kørsel.
 # Spillerens ark og de løse dele hentes med det samme. Bossernes ark hentes først ved banestart (F4.need).
 _f4=''.join(open('f4/'+n+'.js').read() for n in('spiller','boss','bandit','udstyr'))

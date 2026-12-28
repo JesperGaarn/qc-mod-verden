@@ -8,6 +8,7 @@ Kræver Playwright og Microsoft Edge eller Chromium.
 import json,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+import dansk
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena
 FACIT=arena.ROOT/'docs/fase4/kamp-facit.json'
 CASES=[{'navn':f'{u}{"-vred" if v else ""}{"-qc" if q else ""}','udstyr':u,'vred':v,'dragt':'qc' if q else 'nd'} for u,v,q in(('intet',0,0),('intet',1,0),('intet',0,1),('1-hånds',0,0),('stav',0,0),('fuldt',1,0))]

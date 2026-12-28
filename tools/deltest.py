@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];LINK='https://jespergaarn.github.io/qc-mod-verden/'
 # Kører før spillets kode. "svar" bestemmer, hvad enheden svarer.
-FØR="""(()=>{const Q=new URLSearchParams(location.search),D=window.DEL={svar:Q.get('svar')||'del',delt:[],kopi:[],aktiv:[],gammel:Q.get('gammel')!=='0'},m=new Map(Q.get('sprog')==='en'?[['qcLang','"en"']]:[]),def=(o,k,v)=>Object.defineProperty(o,k,{configurable:true,get:v});
+FØR="""(()=>{const Q=new URLSearchParams(location.search),D=window.DEL={svar:Q.get('svar')||'del',delt:[],kopi:[],aktiv:[],gammel:Q.get('gammel')!=='0'},m=new Map(Q.get('sprog')==='en'?[['qcLang','"en"']]:[['qcLang','"da"']]),def=(o,k,v)=>Object.defineProperty(o,k,{configurable:true,get:v});
  def(window,'localStorage',()=>({getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{m.set(k,String(v))},removeItem:k=>{m.delete(k)},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}));
  const fejl=n=>Promise.reject(new DOMException('test',n));
  def(navigator,'share',()=>D.svar.startsWith('kopi')?undefined:d=>{D.aktiv.push(navigator.userActivation?navigator.userActivation.isActive:null);D.delt.push(d);if(D.svar==='kaster')throw new TypeError('test');return D.svar==='annuller'?fejl('AbortError'):D.svar==='afvist'||D.svar==='altafvist'?fejl('NotAllowedError'):Promise.resolve()});

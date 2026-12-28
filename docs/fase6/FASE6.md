@@ -50,6 +50,12 @@ Hele `tools/alletest.py`: PASS, 0 FAIL. Derefter fik træk- og skubvarslet pile 
 
 Testen viser også, at prøven ikke kalder den rigtige World Boss-tabel.
 
+## Rettelser efter Jespers ja (28. december)
+- **Luthers bane:** butleren og Turbo er væk. Der ligger og falder nu alkymistens flasker: Stålskjold (tager ét slag) og Slagkraft. De virker med det samme og bruger ikke af spillerens lager. Det gælder også i udfordringer. Billede: [luther-flasker.png](luther-flasker.png). Andre baner har stadig blå og gul potion.
+- **Sprog:** nye spillere starter på engelsk. Et gemt sprogvalg respekteres, og en gammel spiller uden sprogvalg beholder dansk. En dansk spiller på en helt ny enhed starter på engelsk og kan skifte på forsiden.
+- Facit for kampen er kun ændret for Luther. De andre 15 er uændrede.
+- Test: `sprogtest.py` 25 PASS, og hele `alletest.py` PASS igen.
+
 ## Ikke testet
 Rigtig telefon. Balance med mennesker. Login, rekordlister og cloud med den nye kladde. World Boss med en server og rigtige spillere.
 

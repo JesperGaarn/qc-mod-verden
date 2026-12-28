@@ -10,6 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,atlas,kamptest
 from playwright.sync_api import sync_playwright
+import dansk
 K=atlas.K
 EFTER={'reachT':'reach','mosleT':'mosle','spinT':'spin','rideT':'ride','carT':'car','rushT':'rush','pauseT':'pause'}
 ANGREB={k:a.split() for k,a in re.findall(r"(\w+):\[\d+,'[^']+','([^']+)'\]",arena.JS.read_text(encoding='utf-8'))}

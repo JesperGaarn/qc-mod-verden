@@ -7,6 +7,7 @@ import json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,atlas,kamptest
 from playwright.sync_api import sync_playwright
+import dansk
 UBRUGT={'dead0','tired0'} # spillet har ingen tilstand til dem: han forsvinder, når han er slået
 KØR="""([scene,ny,side])=>{ARENA.after=null;let q=7;Math.random=()=>{q=q*16807%2147483647;return q/2147483647};F4.on=ny;const S=NT.S,p=S.p,D=1/120,set=new Set(),bil={},log=[],cv=document.getElementById('c');S.clock=9;F4.banstat.ny=F4.banstat.gammel=0;
  const x0=S.mini?S.mini.x:0;

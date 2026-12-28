@@ -3,6 +3,7 @@
 if(!window.ARENA){
  const mem=new Map(),raf=window.requestAnimationFrame.bind(window);
  // Gemte data ligger kun i hukommelsen og forsvinder ved genindlæsning.
+ mem.set('qcLang','"da"'); // kasteordenes træffelt følger tekstens bredde, så facit er på dansk
  Object.defineProperty(window,'localStorage',{value:{getItem:k=>mem.has(k)?mem.get(k):null,setItem:(k,v)=>{mem.set(k,String(v))},removeItem:k=>{mem.delete(k)},clear:()=>mem.clear(),key:i=>[...mem.keys()][i]??null,get length(){return mem.size}}});
  history.replaceState(null,'',location.pathname+location.search+'#test');
  const A=window.ARENA={speed:/[?&]frys=1/.test(location.search)?0:1,stepOnce:0,mem,after:null};

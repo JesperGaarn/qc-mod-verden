@@ -8,6 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,kamptest,spillertest
 from playwright.sync_api import sync_playwright
+import dansk
 # Hjælpere i siden. TEGN tegner figuren alene på et lærred og giver dens pixels, så to udgaver kan sammenlignes.
 KLAR="""()=>{const X=NT.F4X();window.TOM={hat:0,out:0,fac:0,gun:0,wng:0,aur:0,gul:0,pet:0,tra:0,tag:0};window.ME0={g:0,h:0,c:0,s:0,m:0,v:0,x:0};const IT={};for(const s of['hjelm','skul','bryst','ben','stov','vaab','skjo','stav'])IT[s]=0;
  window.CTX=(shop={},AL={},me={},T=1.3,calm=false,luft=0)=>({...X,T,calm,SHOP:{...X.SHOP,...TOM,...shop},ME:{...ME0,...me},AL,WM:AL.stav?'stav':AL.vaab?'melee':'pistol',p:{on:!luft,thr:0,sw:0}});

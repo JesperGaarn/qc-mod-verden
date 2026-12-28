@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,kamptest
 from playwright.sync_api import sync_playwright
+import dansk
 OPSTIL="""()=>{window.STIL=(q,fig,dragt)=>{F4.on=fig==='ny';Object.assign(ARENA.opt,{scene:'arena',angreb:'auto',udstyr:'intet',dragt});ARENA.after=null;ARENA.start();const S=NT.S,p=S.p,k=NT.keys;S.imm=99;for(const z in k)k[z]=false;
  const n=(s,f)=>{for(let i=0;i<Math.round(s*120);i++){S.cw=99;S.tw=99;S.left=99;NT.step(1/120);f&&f()}};window.TRIN=n;p.x=S.L.A0+130;n(1.2);const hop=()=>{NT.jump();k.j=true};
  ({stå:()=>n(.3),løb:()=>{p.x=S.L.A0+60;k.r=true;n(.5)},skud:()=>{k.t=true;n(.06)},rekyl:()=>{k.t=true;n(.12);k.t=false},løbskud:()=>{p.x=S.L.A0+60;k.r=true;n(.4);k.t=true;n(.1)},

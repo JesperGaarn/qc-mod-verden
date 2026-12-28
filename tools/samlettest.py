@@ -7,6 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent));import arena,kamptest,spil
 from playwright.sync_api import sync_playwright
+import dansk
 TUR="""async niv=>{const r=[],ok=(n,v,x)=>r.push([n,!!v,x===undefined?'':JSON.stringify(x)]),D=1/120,vent=()=>new Promise(f=>setTimeout(f,0)),knap=re=>[...document.querySelectorAll('#bt button')].find(b=>re.test(b.textContent)&&!b.disabled),N=NT.SHOP,A=NT.ALK,arm=Object.keys(NT.AIT),slot={};arm.forEach(k=>(slot[NT.AIT[k][0]]??=[]).push(k));window.QCAMB=0;window.QCHID=niv===4?0:.6;
  NT.menu();knap;document.getElementById('hs_door').click();const kort=[...document.querySelectorAll('.niv .buy')];kort[niv-1].click();ok('niveau '+niv+' starter på kortet',NT.S.mode==='map'&&NT.run.w===niv);
  const n=NT.run.order.length,set=[],alk=Object.keys(NT.ALKO);let mini=0,bandit=0,kister=0,brugt=0,baner=0,sæt=new Set(),mode=new Set(),tegn=0;
