@@ -15,7 +15,7 @@ FPS=30;UD=arena.ROOT/'docs/fase4/trailer'
 # Klokken: spillet ser kl. 12, kører kun frem, når vi beder om det, og lydene lægges i en lydfil i stedet for højttaleren.
 START="""(()=>{let q=[],id=0,vt=0;window.requestAnimationFrame=f=>{q.push(f);return++id};window.FREM=()=>{vt+=1000/30;const l=q;q=[];for(const f of l)f(vt)};
  const D=Date,m=new D();m.setHours(12,0,0,0);const o=m-D.now();window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}};
- window.LYDSTART=0;const O=window.OfflineAudioContext;window.AudioContext=window.webkitAudioContext=class{constructor(){const c=new O(2,48000*70,48000);Object.defineProperty(c,'currentTime',{get:()=>vt/1000});Object.defineProperty(c,'state',{get:()=>'running'});window.LYD=c;return c}};
+ window.LYDSTART=0;const O=window.OfflineAudioContext;window.AudioContext=window.webkitAudioContext=class{constructor(){const c=new O(2,48000*70,48000);Object.defineProperty(c,'currentTime',{get:()=>vt/1000});Object.defineProperty(c,'state',{get:()=>'running'});const co=c.createOscillator.bind(c);c.createOscillator=()=>{const o=co(),st=o.start.bind(o);o.start=t=>st(t??vt/1000);return o};window.LYD=c;return c}};
  addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#over,#over *,#stage *{animation:none!important;transition:none!important}#ldscr{display:none!important}#tekst{position:fixed;left:50%;transform:translateX(-50%);z-index:9000;padding:7px 20px 6px;border-radius:14px;background:#2a1230e8;color:#fff6ea;border:3px solid #ffd83d;font:400 25px/1.15 "Lilita One",sans-serif;white-space:nowrap;pointer-events:none}';document.head.append(s)})})()"""
 HJ="""()=>{window.QCAMB=0;window.QCMINI=[0,0,0,0,0,0];window.QCHID=0;window.D=1/120;const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
  window.TEKST=(t,sted)=>{let e=document.getElementById('tekst');if(!e){e=document.createElement('div');e.id='tekst';document.body.append(e)}e.hidden=!t;e.textContent=t||'';e.style.top=sted==='op'?'66px':'auto';e.style.bottom=sted==='op'?'auto':'16px'};
@@ -30,10 +30,10 @@ HJ="""()=>{window.QCAMB=0;window.QCMINI=[0,0,0,0,0,0];window.QCHID=0;window.D=1/
 FULD="{hjelm:'h3',skul:'s3',bryst:'b3',ben:'l3',stov:'f3',%s}"
 # navn, sekunder, opsætning, hvert billede (i = nummer), tekst
 KLIP=[('hjem',5,"()=>{UDS({});NT.menu();TEKST('Velkommen til Aalborg')}",""),
- ('kort',5,"()=>{UDS({});const o=[0,1,2,3,4,5,6,7,8,11,13,14,15,16,17,18,9,10];NT.run={order:o,rate:[5,4,5,5],lv:4,score:0,st:14,st0:14,w:1,hid:0,ch:[{p:1,z:0,o:1,r:[2,0,3]},{p:6,z:2,o:0},{p:9,z:1,o:0},{p:12,z:0,o:0}],up:{tryk:0,fart:0,sko:0,liv:0}};NT.map(3);TEKST('')}",""),
+ ('kort',3,"()=>{UDS({});const o=[0,1,2,3,4,5,6,7,8,11,13,14,15,16,17,18,9,10];NT.run={order:o,rate:[5,4,5,5],lv:4,score:0,st:14,st0:14,w:1,hid:0,ch:[{p:1,z:0,o:1,r:[2,0,3]},{p:6,z:2,o:0},{p:9,z:1,o:0},{p:12,z:0,o:0}],up:{tryk:0,fart:0,sko:0,liv:0}};NT.map(3);TEKST('')}",""),
  ('ndt',5,"()=>{UDS({});const S=BANE(0);S.p.x=S.L.ground[0][0]+60;TEKST('NDT på vej ind i den første bane')}","STYR()"),
- ('qc',4,"()=>{UDS({});BANE(5,11);TEKST('Senere bliver du visuel QC')}","STYR()"),
- ('tang',4,"()=>{UDS({});BANE(0,0,200);TEKST('16 bosser venter')}","STYR()"),
+ ('qc',5,"()=>{UDS({});BANE(5,11);TEKST('Senere bliver du visuel QC')}","STYR()"),
+ ('tang',5,"()=>{UDS({});BANE(0,0,200);TEKST('16 bosser venter')}","STYR()"),
  ('bo',3,"()=>{UDS({});BANE(1,1,200);TEKST('Hver boss har sine egne angreb')}","STYR()"),
  ('gl',3,"()=>{UDS({});BANE(14,3,200);TEKST('')}","STYR()"),
  ('lasse',3,"()=>{UDS({});BANE(6,4,200);TEKST('')}","STYR({afstand:180})"),
@@ -62,7 +62,7 @@ def optag(a):
         g.evaluate('()=>{NT.draw();LYDSTART=LYD.currentTime}');n=round(sek*FPS)
         for i in range(n):
             g.evaluate('()=>{const i=%d;%s;FREM()}'%(i,hver));g.screenshot(path=str(m/f'{i:04}.jpg'),type='jpeg',quality=93)
-        w=g.evaluate("""async sek=>{const b=await LYD.startRendering(),a=Math.round(LYDSTART*48000),n=Math.round(sek*48000),d=b.getChannelData(0),o=new Int16Array(n);for(let i=0;i<n;i++)o[i]=Math.max(-1,Math.min(1,d[a+i]||0))*32767;let s='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)}""",sek);(m/'lyd.raw').write_bytes(base64.b64decode(w));slut=g.evaluate("()=>[NT.S.mode,NT.S.boss&&NT.S.boss.k,NT.ALK.n]");b.close()
+        w=g.evaluate("""async sek=>{const b=await LYD.startRendering(),a=Math.round(LYDSTART*48000),n=Math.round(sek*48000),d=b.getChannelData(0),o=new Int16Array(n);for(let i=0;i<n;i++)o[i]=Math.max(-1,Math.min(1,d[a+i]||0))*32767;let s='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));window.TOP=o.reduce((a,v)=>Math.max(a,Math.abs(v)),0)/32767;return btoa(s)}""",sek);(m/'lyd.raw').write_bytes(base64.b64decode(w));top=g.evaluate("TOP");fejl+=[f"lyden er for høj: {top}"] if top>.9 else [];slut=g.evaluate("()=>[Math.round(TOP*100)/100,NT.S.mode,NT.S.boss&&NT.S.boss.k,NT.ALK.n]");b.close()
     s.shutdown();return navn,n,fejl,slut
 def main(ff,kilde,arb,*kun):
     arb=Path(arb);arb.mkdir(parents=True,exist_ok=True);UD.mkdir(parents=True,exist_ok=True);bad=0
@@ -81,7 +81,7 @@ def main(ff,kilde,arb,*kun):
         ind+=['-loop',1,'-framerate',FPS,'-t',slutkort,'-i',Path(kilde)/'title-card.png','-f','s16le','-ar',48000,'-ac',1,'-t',slutkort,'-i','NULL.raw'] if 0 else ['-loop',1,'-framerate',FPS,'-t',slutkort,'-i',Path(kilde)/'title-card.png','-i',Path(kilde)/'tema.mp3']
         k=f'[{2*n}:v]';F.append((k+f'split[ka][kb];[ka]scale=-2:1920,crop=1080:1920,boxblur=24:2,eq=brightness=-0.1[kc];[kb]scale=1080:-2[kd];[kc][kd]overlay=0:(H-h)/2' if høj else k+'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2')+f',setsar=1,format=yuv420p,fade=t=in:d=0.4,fade=t=out:st={slutkort-.8}:d=0.8[v{n}]')
         F.append(f'aevalsrc=0:s=48000:d={slutkort}[z]');F.append(''.join(L)+f'[v{n}][z]concat=n={n+1}:v=1:a=1[v][s]');T=t+slutkort
-        F.append(f'[s]volume=1.1,aformat=channel_layouts=stereo[s2];[{2*n+1}:a]atrim=0:{T},afade=t=in:d=0.5,afade=t=out:st={T-2}:d=2,volume=0.95[mu];[mu][s2]amix=inputs=2:duration=first:dropout_transition=1000,volume=1.7,alimiter=limit=0.8:level=0[a]')
+        F.append(f'[s]volume=1.1,aformat=channel_layouts=stereo[s2];[{2*n+1}:a]atrim=0:{T},afade=t=in:d=0.5,afade=t=out:st={T-2}:d=2,volume=0.95[mu];[mu][s2]amix=inputs=2:duration=first:dropout_transition=1000,volume=1.5[a]')
         kør(*ind,'-filter_complex',';'.join(F),'-map','[v]','-map','[a]',*enc,'-c:a','aac','-b:a','192k','-t',T,'-movflags','+faststart',ud)
         r=subprocess.run([ff,'-hide_banner','-i',str(ud),'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr;print('PASS',ud.name,f'{T} s',ud.stat().st_size//1024,'KB',' '.join(x.strip().split('] ')[-1] for x in r.splitlines() if 'Duration' in x or 'max_volume' in x or 'Video:' in x and 'h264' in x)[:400])
     from concurrent.futures import ThreadPoolExecutor
