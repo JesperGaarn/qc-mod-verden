@@ -1,0 +1,103 @@
+{
+  "parent_sha256": "8112f34b4838bdf33a8f9b0ee165208f6a49e5561e237824670f7c89f9575fb1",
+  "sheet": "vind-angreb1.png",
+  "replaced": [
+    {
+      "pose": "gust1",
+      "cell": 3,
+      "old": {
+        "bbox": [
+          146,
+          54,
+          365,
+          429
+        ],
+        "visible": [
+          219,
+          375
+        ],
+        "margin": [
+          146,
+          54,
+          79,
+          14
+        ],
+        "alpha_zero_percent": 74.59,
+        "floor": 429,
+        "pixel_sha256": "4e43a93ed5c3c5eb2d350f395beaa7f72f408fce86c6df0f8ed535fdfba406a6"
+      },
+      "new": {
+        "bbox": [
+          129,
+          54,
+          421,
+          429
+        ],
+        "visible": [
+          292,
+          375
+        ],
+        "margin": [
+          129,
+          54,
+          23,
+          14
+        ],
+        "alpha_zero_percent": 70.97,
+        "floor": 429,
+        "pixel_sha256": "0d7b2c0a7db9f12703460badb6bd86762e1bf52ee33b03b5a4fe4a6b54537620"
+      },
+      "generated_source": "exec-77e1fc30-4d66-4214-aa43-1fd53d8844f2.png",
+      "source_bbox": [
+        357,
+        131,
+        1172,
+        1179
+      ],
+      "source_SHA256": "327d8bd3ba9a134fcb7f1c72909e5a7714b0f7a7df07b76047628297394c70f0",
+      "scale": 0.35782442748091603,
+      "anchor": [
+        222.0,
+        429
+      ],
+      "placement": [
+        129,
+        54,
+        292,
+        375
+      ]
+    }
+  ],
+  "unchanged": [
+    {
+      "cell": 0,
+      "pixel_sha256": "b3b6010ff4cc15b6290581653ce2687fc449eed715656afd45e2966e68b93718"
+    },
+    {
+      "cell": 1,
+      "pixel_sha256": "791d277b304befb0341969eab57bc5c4a61ca8e243618923730aedc35764393e"
+    },
+    {
+      "cell": 2,
+      "pixel_sha256": "93237ee16782eab175b0812ec1e5f41fbae2653d1e22116aec5cd7e8fc023f09"
+    },
+    {
+      "cell": 4,
+      "pixel_sha256": "6f2f38fd6707f817e4c8206f1f9ba91e388892ad0e19a4758dff7edb6c5ce241"
+    },
+    {
+      "cell": 5,
+      "pixel_sha256": "eaa7db63c2ab9e626c2507ea8ddb02df063b907cd7037185ea6bb2034f6a6c06"
+    },
+    {
+      "cell": 6,
+      "pixel_sha256": "f1ed26c86326b4864850e95a5c97f4e390c9a059df28861854afb64b5b3383ef"
+    },
+    {
+      "cell": 7,
+      "pixel_sha256": "55c699853de5e9efc4695a18290fcdbfa8a505d71a2f33bc73ccfb65dc699c77"
+    }
+  ],
+  "new_sha256": "d50c226098c357aa9848efe1d591a36e444146ab371328f57c61c08c84e18401",
+  "unchanged_count": 7
+}

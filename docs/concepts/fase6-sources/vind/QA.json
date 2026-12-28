@@ -441,35 +441,37 @@
             0
           ],
           "source_bbox": [
-            0,
-            0,
-            233,
-            399
+            357,
+            131,
+            1172,
+            1179
           ],
           "anchor": [
             222.0,
             429
           ],
           "placement": [
-            146,
+            129,
             54,
-            219,
+            292,
             375
           ],
           "alpha_bbox": [
-            146,
+            129,
             54,
-            365,
+            421,
             429
           ],
           "margins": [
-            146,
+            129,
             54,
-            79,
+            23,
             14
           ],
           "visible_height": 375,
-          "alpha_zero_percent": 74.59
+          "alpha_zero_percent": 70.97,
+          "source_revision": "exec-77e1fc30-4d66-4214-aa43-1fd53d8844f2.png",
+          "revision_scale": 0.35782442748091603
         },
         {
           "pose": "feather_tell0",
@@ -620,7 +622,7 @@
           "alpha_zero_percent": 69.66
         }
       ],
-      "sha256": "8112f34b4838bdf33a8f9b0ee165208f6a49e5561e237824670f7c89f9575fb1"
+      "sha256": "d50c226098c357aa9848efe1d591a36e444146ab371328f57c61c08c84e18401"
     },
     "angreb2": {
       "poses": [
@@ -923,5 +925,6 @@
       ],
       "sha256": "5a1ea4b2d355a6e84235730d7694dc4d22c34ebb4945deb21da6941c6f3e575b"
     }
-  }
+  },
+  "revision_note": "Only named cells regenerated; uniform scale field describes original atlas, replacement scale individually chosen to retain original visible height. Exact RGBA identity for all other cells."
 }

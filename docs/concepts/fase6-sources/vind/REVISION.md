@@ -1,0 +1,5 @@
+# Vindgiganten – gust revision 1
+Parent: art/phase6-vind @ 8ce935d7d5118a2324236a432e6a3f7048b81603, source PNG SHA verified locally against original Git blob. Scope: gust1 (row 0 col 3) ONLY.
+ImageGen revised single sprite from existing gust0/gust1. Both wings thrust forward with longer feather reach, rather than contracting. New width 292 vs old 219 and gust0 304 px: 96% of gust0 width versus 72% previously; forward edge x≈420 vs gust0 431. Head tilt and feet approach gust0 pose; small detail differences within regenerated cell. No new VFX.
+PASS: 1774×887 RGBA, 4×2; height 375 px (unchanged), floor y=429, min 14 px margin, 292 px width <442 contract; geometric foot pivot estimate. 7/7 other cells exact RGBA byte-identical; basis/angreb2 not touched (16 more poses unchanged). QA.json updated for changed frame/sheet hash; REVISION-QA.json documents before/after metrics. No timing, code, hitbox, gameplay changes.
+NOT TESTED: actual runtime gust cycle/mobile. Claude compare isolated encounter previous vs new; keep parent if not a visual improvement. No main/live/release.
