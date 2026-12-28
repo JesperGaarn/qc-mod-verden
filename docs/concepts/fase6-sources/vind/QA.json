@@ -1,0 +1,927 @@
+{
+  "canvas": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "grid_x": [
+    0,
+    443,
+    887,
+    1330,
+    1774
+  ],
+  "grid_y": [
+    0,
+    443,
+    887
+  ],
+  "floor_y_local": 429,
+  "uniform_scale": 0.9394618834080718,
+  "alpha_cleanup": "alpha <=20 set to zero; Lanczos resize",
+  "frames": {
+    "basis": {
+      "poses": [
+        {
+          "pose": "idle0",
+          "cell": [
+            0,
+            0
+          ],
+          "source_bbox": [
+            80,
+            11,
+            352,
+            436
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            93,
+            30,
+            256,
+            399
+          ],
+          "alpha_bbox": [
+            93,
+            30,
+            349,
+            429
+          ],
+          "margins": [
+            93,
+            30,
+            94,
+            14
+          ],
+          "visible_height": 399,
+          "alpha_zero_percent": 67.38
+        },
+        {
+          "pose": "idle1",
+          "cell": [
+            1,
+            0
+          ],
+          "source_bbox": [
+            81,
+            11,
+            353,
+            436
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            92,
+            30,
+            256,
+            399
+          ],
+          "alpha_bbox": [
+            92,
+            30,
+            348,
+            429
+          ],
+          "margins": [
+            92,
+            30,
+            96,
+            14
+          ],
+          "visible_height": 399,
+          "alpha_zero_percent": 67.33
+        },
+        {
+          "pose": "idle2",
+          "cell": [
+            2,
+            0
+          ],
+          "source_bbox": [
+            81,
+            11,
+            353,
+            436
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            93,
+            30,
+            256,
+            399
+          ],
+          "alpha_bbox": [
+            93,
+            30,
+            349,
+            429
+          ],
+          "margins": [
+            93,
+            30,
+            94,
+            14
+          ],
+          "visible_height": 399,
+          "alpha_zero_percent": 67.38
+        },
+        {
+          "pose": "idle3",
+          "cell": [
+            3,
+            0
+          ],
+          "source_bbox": [
+            81,
+            25,
+            354,
+            436
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            93,
+            43,
+            256,
+            386
+          ],
+          "alpha_bbox": [
+            93,
+            43,
+            349,
+            429
+          ],
+          "margins": [
+            93,
+            43,
+            95,
+            14
+          ],
+          "visible_height": 386,
+          "alpha_zero_percent": 67.46
+        },
+        {
+          "pose": "hurt0",
+          "cell": [
+            0,
+            1
+          ],
+          "source_bbox": [
+            84,
+            13,
+            361,
+            434
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            84,
+            33,
+            260,
+            396
+          ],
+          "alpha_bbox": [
+            84,
+            33,
+            344,
+            429
+          ],
+          "margins": [
+            84,
+            33,
+            99,
+            15
+          ],
+          "visible_height": 396,
+          "alpha_zero_percent": 67.16
+        },
+        {
+          "pose": "shift0",
+          "cell": [
+            1,
+            1
+          ],
+          "source_bbox": [
+            39,
+            12,
+            399,
+            434
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            44,
+            33,
+            338,
+            396
+          ],
+          "alpha_bbox": [
+            44,
+            33,
+            382,
+            429
+          ],
+          "margins": [
+            44,
+            33,
+            62,
+            15
+          ],
+          "visible_height": 396,
+          "alpha_zero_percent": 60.47
+        },
+        {
+          "pose": "open0",
+          "cell": [
+            2,
+            1
+          ],
+          "source_bbox": [
+            32,
+            10,
+            409,
+            434
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            36,
+            31,
+            354,
+            398
+          ],
+          "alpha_bbox": [
+            36,
+            31,
+            390,
+            429
+          ],
+          "margins": [
+            36,
+            31,
+            53,
+            15
+          ],
+          "visible_height": 398,
+          "alpha_zero_percent": 62.41
+        },
+        {
+          "pose": "open1",
+          "cell": [
+            3,
+            1
+          ],
+          "source_bbox": [
+            66,
+            30,
+            357,
+            434
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            88,
+            49,
+            273,
+            380
+          ],
+          "alpha_bbox": [
+            88,
+            49,
+            361,
+            429
+          ],
+          "margins": [
+            88,
+            49,
+            83,
+            15
+          ],
+          "visible_height": 380,
+          "alpha_zero_percent": 65.29
+        }
+      ],
+      "sha256": "844bae4e1e1b2dc1421974d6554723bd9f7f167e28cacc0f584c5a7cc8fa8878"
+    },
+    "angreb1": {
+      "poses": [
+        {
+          "pose": "gust_tell0",
+          "cell": [
+            0,
+            0
+          ],
+          "source_bbox": [
+            27,
+            13,
+            370,
+            429
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            13,
+            38,
+            322,
+            391
+          ],
+          "alpha_bbox": [
+            13,
+            38,
+            335,
+            429
+          ],
+          "margins": [
+            13,
+            38,
+            108,
+            14
+          ],
+          "visible_height": 391,
+          "alpha_zero_percent": 64.24
+        },
+        {
+          "pose": "gust_tell1",
+          "cell": [
+            1,
+            0
+          ],
+          "source_bbox": [
+            29,
+            24,
+            383,
+            428
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            14,
+            49,
+            333,
+            380
+          ],
+          "alpha_bbox": [
+            14,
+            49,
+            347,
+            429
+          ],
+          "margins": [
+            14,
+            49,
+            97,
+            14
+          ],
+          "visible_height": 380,
+          "alpha_zero_percent": 65.65
+        },
+        {
+          "pose": "gust0",
+          "cell": [
+            2,
+            0
+          ],
+          "source_bbox": [
+            90,
+            19,
+            414,
+            427
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            127,
+            46,
+            304,
+            383
+          ],
+          "alpha_bbox": [
+            127,
+            46,
+            431,
+            429
+          ],
+          "margins": [
+            127,
+            46,
+            12,
+            14
+          ],
+          "visible_height": 383,
+          "alpha_zero_percent": 67.71
+        },
+        {
+          "pose": "gust1",
+          "cell": [
+            3,
+            0
+          ],
+          "source_bbox": [
+            0,
+            0,
+            233,
+            399
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            146,
+            54,
+            219,
+            375
+          ],
+          "alpha_bbox": [
+            146,
+            54,
+            365,
+            429
+          ],
+          "margins": [
+            146,
+            54,
+            79,
+            14
+          ],
+          "visible_height": 375,
+          "alpha_zero_percent": 74.59
+        },
+        {
+          "pose": "feather_tell0",
+          "cell": [
+            0,
+            1
+          ],
+          "source_bbox": [
+            55,
+            22,
+            382,
+            429
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            60,
+            47,
+            307,
+            382
+          ],
+          "alpha_bbox": [
+            60,
+            47,
+            367,
+            429
+          ],
+          "margins": [
+            60,
+            47,
+            76,
+            15
+          ],
+          "visible_height": 382,
+          "alpha_zero_percent": 62.88
+        },
+        {
+          "pose": "feather_tell1",
+          "cell": [
+            1,
+            1
+          ],
+          "source_bbox": [
+            59,
+            9,
+            371,
+            429
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            66,
+            34,
+            293,
+            395
+          ],
+          "alpha_bbox": [
+            66,
+            34,
+            359,
+            429
+          ],
+          "margins": [
+            66,
+            34,
+            85,
+            15
+          ],
+          "visible_height": 395,
+          "alpha_zero_percent": 60.84
+        },
+        {
+          "pose": "chain_tell0",
+          "cell": [
+            2,
+            1
+          ],
+          "source_bbox": [
+            73,
+            12,
+            342,
+            429
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            71,
+            37,
+            253,
+            392
+          ],
+          "alpha_bbox": [
+            71,
+            37,
+            324,
+            429
+          ],
+          "margins": [
+            71,
+            37,
+            119,
+            15
+          ],
+          "visible_height": 392,
+          "alpha_zero_percent": 69.31
+        },
+        {
+          "pose": "chain_tell1",
+          "cell": [
+            3,
+            1
+          ],
+          "source_bbox": [
+            79,
+            11,
+            378,
+            429
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            80,
+            36,
+            281,
+            393
+          ],
+          "alpha_bbox": [
+            80,
+            36,
+            361,
+            429
+          ],
+          "margins": [
+            80,
+            36,
+            83,
+            15
+          ],
+          "visible_height": 393,
+          "alpha_zero_percent": 69.66
+        }
+      ],
+      "sha256": "8112f34b4838bdf33a8f9b0ee165208f6a49e5561e237824670f7c89f9575fb1"
+    },
+    "angreb2": {
+      "poses": [
+        {
+          "pose": "chain0",
+          "cell": [
+            0,
+            0
+          ],
+          "source_bbox": [
+            78,
+            17,
+            370,
+            429
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            78,
+            42,
+            274,
+            387
+          ],
+          "alpha_bbox": [
+            78,
+            42,
+            352,
+            429
+          ],
+          "margins": [
+            78,
+            42,
+            91,
+            14
+          ],
+          "visible_height": 387,
+          "alpha_zero_percent": 67.37
+        },
+        {
+          "pose": "chain1",
+          "cell": [
+            1,
+            0
+          ],
+          "source_bbox": [
+            92,
+            17,
+            357,
+            429
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            109,
+            42,
+            249,
+            387
+          ],
+          "alpha_bbox": [
+            109,
+            42,
+            358,
+            429
+          ],
+          "margins": [
+            109,
+            42,
+            86,
+            14
+          ],
+          "visible_height": 387,
+          "alpha_zero_percent": 69.22
+        },
+        {
+          "pose": "whirl_tell0",
+          "cell": [
+            2,
+            0
+          ],
+          "source_bbox": [
+            99,
+            16,
+            354,
+            425
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            102,
+            45,
+            240,
+            384
+          ],
+          "alpha_bbox": [
+            102,
+            45,
+            342,
+            429
+          ],
+          "margins": [
+            102,
+            45,
+            101,
+            14
+          ],
+          "visible_height": 384,
+          "alpha_zero_percent": 69.4
+        },
+        {
+          "pose": "whirl_tell1",
+          "cell": [
+            3,
+            0
+          ],
+          "source_bbox": [
+            110,
+            17,
+            348,
+            426
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            112,
+            45,
+            224,
+            384
+          ],
+          "alpha_bbox": [
+            112,
+            45,
+            336,
+            429
+          ],
+          "margins": [
+            112,
+            45,
+            108,
+            14
+          ],
+          "visible_height": 384,
+          "alpha_zero_percent": 70.57
+        },
+        {
+          "pose": "whirl0",
+          "cell": [
+            0,
+            1
+          ],
+          "source_bbox": [
+            40,
+            19,
+            411,
+            418
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            70,
+            54,
+            349,
+            375
+          ],
+          "alpha_bbox": [
+            70,
+            54,
+            419,
+            429
+          ],
+          "margins": [
+            70,
+            54,
+            24,
+            15
+          ],
+          "visible_height": 375,
+          "alpha_zero_percent": 62.45
+        },
+        {
+          "pose": "whirl1",
+          "cell": [
+            1,
+            1
+          ],
+          "source_bbox": [
+            88,
+            19,
+            427,
+            417
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            94,
+            55,
+            318,
+            374
+          ],
+          "alpha_bbox": [
+            94,
+            55,
+            412,
+            429
+          ],
+          "margins": [
+            94,
+            55,
+            32,
+            15
+          ],
+          "visible_height": 374,
+          "alpha_zero_percent": 64.14
+        },
+        {
+          "pose": "fall0",
+          "cell": [
+            2,
+            1
+          ],
+          "source_bbox": [
+            58,
+            51,
+            362,
+            417
+          ],
+          "anchor": [
+            221.5,
+            429
+          ],
+          "placement": [
+            75,
+            85,
+            286,
+            344
+          ],
+          "alpha_bbox": [
+            75,
+            85,
+            361,
+            429
+          ],
+          "margins": [
+            75,
+            85,
+            82,
+            15
+          ],
+          "visible_height": 344,
+          "alpha_zero_percent": 66.38
+        },
+        {
+          "pose": "fall1",
+          "cell": [
+            3,
+            1
+          ],
+          "source_bbox": [
+            31,
+            28,
+            393,
+            421
+          ],
+          "anchor": [
+            222.0,
+            429
+          ],
+          "placement": [
+            52,
+            60,
+            340,
+            369
+          ],
+          "alpha_bbox": [
+            52,
+            60,
+            392,
+            429
+          ],
+          "margins": [
+            52,
+            60,
+            52,
+            15
+          ],
+          "visible_height": 369,
+          "alpha_zero_percent": 64.6
+        }
+      ],
+      "sha256": "5a1ea4b2d355a6e84235730d7694dc4d22c34ebb4945deb21da6941c6f3e575b"
+    }
+  }
+}
