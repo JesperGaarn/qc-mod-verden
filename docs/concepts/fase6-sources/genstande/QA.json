@@ -1,0 +1,340 @@
+{
+  "canvas": [
+    1774,
+    887
+  ],
+  "mode": "RGBA",
+  "grid": [
+    4,
+    2
+  ],
+  "grid_x": [
+    0,
+    443,
+    887,
+    1330,
+    1774
+  ],
+  "grid_y": [
+    0,
+    443,
+    887
+  ],
+  "alpha_cleanup": "<=20 cleared before crop, Lanczos",
+  "pixels_per_game_unit": 6.4,
+  "sha256": "150810f755de40a98f77a79106cbbf63f5f412012e7aa8cadf604474831c9389",
+  "cells": [
+    {
+      "cell": 1,
+      "label_da": "Isoleret plade",
+      "label_en": "Insulated plate",
+      "manifest_id": "plate-normal",
+      "game_size": [
+        54,
+        11
+      ],
+      "source_content_size": [
+        406,
+        86
+      ],
+      "packed_size": [
+        346,
+        70
+      ],
+      "bbox": [
+        48,
+        186,
+        394,
+        256
+      ],
+      "margin": [
+        48,
+        186,
+        49,
+        187
+      ],
+      "visible": [
+        346,
+        70
+      ],
+      "transparent_percent": 88.3,
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "cell": 2,
+      "label_da": "Isoleret plade, i brug",
+      "label_en": "Insulated plate, active",
+      "manifest_id": "plate-active",
+      "game_size": [
+        54,
+        11
+      ],
+      "source_content_size": [
+        405,
+        97
+      ],
+      "packed_size": [
+        346,
+        70
+      ],
+      "bbox": [
+        49,
+        186,
+        395,
+        256
+      ],
+      "margin": [
+        49,
+        186,
+        49,
+        187
+      ],
+      "visible": [
+        346,
+        70
+      ],
+      "transparent_percent": 88.46,
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "cell": 3,
+      "label_da": "Ventil, lukket",
+      "label_en": "Valve, closed",
+      "manifest_id": "valve-closed",
+      "game_size": [
+        30,
+        52
+      ],
+      "source_content_size": [
+        180,
+        401
+      ],
+      "packed_size": [
+        192,
+        333
+      ],
+      "bbox": [
+        125,
+        55,
+        317,
+        388
+      ],
+      "margin": [
+        125,
+        55,
+        126,
+        55
+      ],
+      "visible": [
+        192,
+        333
+      ],
+      "transparent_percent": 79.0,
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "cell": 4,
+      "label_da": "Ventil, åben",
+      "label_en": "Valve, open",
+      "manifest_id": "valve-open",
+      "game_size": [
+        30,
+        52
+      ],
+      "source_content_size": [
+        150,
+        399
+      ],
+      "packed_size": [
+        192,
+        333
+      ],
+      "bbox": [
+        126,
+        55,
+        318,
+        388
+      ],
+      "margin": [
+        126,
+        55,
+        126,
+        55
+      ],
+      "visible": [
+        192,
+        333
+      ],
+      "transparent_percent": 79.68,
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "cell": 5,
+      "label_da": "Container som læ",
+      "label_en": "Shelter container",
+      "manifest_id": "container",
+      "game_size": [
+        62,
+        58
+      ],
+      "source_content_size": [
+        405,
+        293
+      ],
+      "packed_size": [
+        397,
+        371
+      ],
+      "bbox": [
+        23,
+        36,
+        420,
+        407
+      ],
+      "margin": [
+        23,
+        36,
+        23,
+        37
+      ],
+      "visible": [
+        397,
+        371
+      ],
+      "transparent_percent": 28.56,
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "cell": 6,
+      "label_da": "Stålkugle",
+      "label_en": "Steel ball",
+      "manifest_id": "steel-ball",
+      "game_size": [
+        44,
+        44
+      ],
+      "source_content_size": [
+        253,
+        263
+      ],
+      "packed_size": [
+        282,
+        282
+      ],
+      "bbox": [
+        81,
+        81,
+        363,
+        363
+      ],
+      "margin": [
+        81,
+        81,
+        81,
+        81
+      ],
+      "visible": [
+        282,
+        282
+      ],
+      "transparent_percent": 67.83,
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "cell": 7,
+      "label_da": "Skrotklump",
+      "label_en": "Scrap pile",
+      "manifest_id": "scrap",
+      "game_size": [
+        36,
+        34
+      ],
+      "source_content_size": [
+        367,
+        256
+      ],
+      "packed_size": [
+        230,
+        218
+      ],
+      "bbox": [
+        106,
+        113,
+        336,
+        331
+      ],
+      "margin": [
+        106,
+        113,
+        107,
+        113
+      ],
+      "visible": [
+        230,
+        218
+      ],
+      "transparent_percent": 83.48,
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    {
+      "cell": 8,
+      "label_da": "Anker med kædeled",
+      "label_en": "Anchor with chain links",
+      "manifest_id": "anchor",
+      "game_size": [
+        48,
+        60
+      ],
+      "source_content_size": [
+        348,
+        399
+      ],
+      "packed_size": [
+        307,
+        384
+      ],
+      "bbox": [
+        68,
+        30,
+        375,
+        414
+      ],
+      "margin": [
+        68,
+        30,
+        69,
+        30
+      ],
+      "visible": [
+        307,
+        384
+      ],
+      "transparent_percent": 74.31,
+      "alpha_range": [
+        0,
+        255
+      ]
+    }
+  ]
+}
