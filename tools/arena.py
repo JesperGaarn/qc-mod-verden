@@ -15,13 +15,19 @@ HOOKS=[('ndt(p.x,p.y-(S.auto?9:0),1.05,p.f,{run:','F4.tegn(ndt,g,'+CTX+'},p.x,p.
  ('for(const s of S.shots)shotDraw(s)','for(const s of S.shots)F4.skud(shotDraw,g,'+CTX+',qc:QC(),wm:WMODE(),fear:FEAR(S.pos)},s);F4.slut(g,S,T)'),
  ('('+BOSSER+')[b.k](b.f,{lk:b.lk,st,sayT','F4.boss(('+BOSSER+')[b.k],g,{S,T,calm,at,P:{book,ball,ftool,tag,paper,bottle,beer,capsule,junk}},b,b.f,{lk:b.lk,st,sayT'),
  ("if(b.k==='tang'&&b.tl>0){","if(b.k==='tang'&&b.tl>0&&!F4.arm(g,b,h)){")]
+ARK0="window.ARK=['qc','ndt','scanner'];"
 def page():
     s=(ROOT/'kladde/index.html').read_text(encoding='utf-8')
-    for a,b in HOOKS:
+    ark=json.dumps(sorted(f.stem for f in (JS.parent/'sprites').glob('*.webp')));inde='F4.tegn(ndt' in s # kladden har selv de nye figurer
+    if inde:
+        if any(s.count(b)!=1 for _,b in HOOKS) or s.count(ARK0)!=1:sys.exit('STOP: de nye figurer i kladden er koblet anderledes på end i tools/arena.py')
+        s=s.replace(ARK0,'window.ARK='+ark+';')
+    for a,b in [] if inde else HOOKS:
         if s.count(a)!=1:sys.exit('STOP: spillets tegnekode er ændret, ret HOOKS i tools/arena.py: '+a)
         s=s.replace(a,b)
     tag='<script src="arena.js"></script>';a=s.index('<script>');b=s.rindex('</body>')
-    return s[:a]+'<script>window.ARK='+json.dumps(sorted(f.stem for f in (JS.parent/'sprites').glob('*.webp')))+'</script><script src="spiller.js"></script><script src="boss.js"></script><script src="udstyr.js"></script>'+tag+s[a:b]+tag+s[b:]
+    egne='' if inde else '<script src="spiller.js"></script><script src="boss.js"></script><script src="udstyr.js"></script>'
+    return s[:a]+'<script>window.ARK='+ark+'</script>'+egne+tag+s[a:b]+tag+s[b:]
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):
