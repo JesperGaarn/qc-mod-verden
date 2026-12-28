@@ -1,0 +1,38 @@
+{
+  "fabriksgaard": {
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "top_75_mean_luma": 40.53,
+    "top_75_luma_stdev": 19.97,
+    "bottom_25_mean_luma": 26.97,
+    "bottom_25_luma_stdev": 0.87,
+    "sha256": "229380ca17d48f8647e0d5b3c83ed3cf97f345ebf54475b2aed581346195ce4a"
+  },
+  "kedelrum": {
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "top_75_mean_luma": 30.01,
+    "top_75_luma_stdev": 14.56,
+    "bottom_25_mean_luma": 23.97,
+    "bottom_25_luma_stdev": 2.25,
+    "sha256": "0bb2a8ea7201a625cc1ff395c3c53ab0b0410e8b112ed9f8f575b26fe96a5d81"
+  },
+  "havn-storm": {
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "top_75_mean_luma": 67.04,
+    "top_75_luma_stdev": 21.36,
+    "bottom_25_mean_luma": 46.15,
+    "bottom_25_luma_stdev": 2.44,
+    "sha256": "a9b1f53fc96542f3cf899f3164e8640f9c5a09122ccfde8f1b1a93dcd0b3c11d"
+  }
+}
