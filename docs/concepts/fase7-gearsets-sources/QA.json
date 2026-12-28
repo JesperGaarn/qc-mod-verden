@@ -1,0 +1,722 @@
+{
+  "date": "2026-12-29",
+  "dimensions": [
+    512,
+    512
+  ],
+  "alpha": "real PNG RGBA. Source faint alpha <=20 cleared before crop; final alpha <=5 cleared after Lanczos. RGB zeroed only in fully transparent pixels.",
+  "target_max_dimension_px": 410,
+  "target_ratio": 0.80078125,
+  "source_sheet_layout": "2x2: helmet, shoulders, vest, legguards. Measured transparent gutter split x=604, y=620 (1254x1254 sheets).",
+  "sets": {
+    "mag": {
+      "da": "Magnetforankring",
+      "en": "Magnetic Anchor",
+      "source_image_sha256": "f4ad3ddff09bebcd4c0e544e35e4e7f7a83b0cdc214586054aaad23752101e11",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_alpha_zero_fraction": 0.506249,
+      "split": [
+        604,
+        620
+      ]
+    },
+    "prs": {
+      "da": "Trykrespons",
+      "en": "Pressure Response",
+      "source_image_sha256": "5d3de9ae1977fd85c82d5e894a8a2350c74fe5c79f2506b8ea58e59a924b357b",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_alpha_zero_fraction": 0.53543,
+      "split": [
+        604,
+        620
+      ]
+    },
+    "rec": {
+      "da": "Feltinspektion",
+      "en": "Field Recon",
+      "source_image_sha256": "7b39a8ac0fcc0f1b0818c33df9b4699be881555b6264d3b6335d9cd506aa8c1d",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source_alpha_zero_fraction": 0.596628,
+      "split": [
+        604,
+        620
+      ]
+    }
+  },
+  "icons": [
+    {
+      "id": "set_mag_h",
+      "filename": "set_mag_h.png",
+      "en": "Anchor Helmet",
+      "da": "Ankerhjelm",
+      "family_en": "Magnetic Anchor",
+      "family_da": "Magnetforankring",
+      "source_crop_xyxy": [
+        0,
+        0,
+        604,
+        620
+      ],
+      "source_alpha_bbox_local": [
+        83,
+        53,
+        569,
+        570
+      ],
+      "source_content_size": [
+        486,
+        517
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        63,
+        51,
+        448,
+        461
+      ],
+      "content_size": [
+        385,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        63,
+        51,
+        64,
+        51
+      ],
+      "alpha_zero_fraction": 0.5595,
+      "alpha_opaque_fraction": 0.00275,
+      "major_opaque_components": 1,
+      "sha256": "cdc1a3a56fefe724b0448e55a0d0f1bc259c407546cce5739fe687737b0f0914",
+      "git_blob_sha1": "10c08804ddd972282ba5c546e5ed051d0019701a",
+      "bytes": 194191,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_mag_s",
+      "filename": "set_mag_s.png",
+      "en": "Anchor Shoulders",
+      "da": "Ankerskuldre",
+      "family_en": "Magnetic Anchor",
+      "family_da": "Magnetforankring",
+      "source_crop_xyxy": [
+        604,
+        0,
+        1254,
+        620
+      ],
+      "source_alpha_bbox_local": [
+        19,
+        135,
+        624,
+        517
+      ],
+      "source_content_size": [
+        605,
+        382
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        51,
+        126,
+        461,
+        385
+      ],
+      "content_size": [
+        410,
+        259
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        51,
+        126,
+        51,
+        127
+      ],
+      "alpha_zero_fraction": 0.72909,
+      "alpha_opaque_fraction": 0.00261,
+      "major_opaque_components": 1,
+      "sha256": "435dd029cefc9698d2af34a33fd1e506e8b8f025810179d69452a8f47dec01ec",
+      "git_blob_sha1": "bf06e319d7d9b98fa76929a68c6b0ae7147ec7d0",
+      "bytes": 139099,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_mag_b",
+      "filename": "set_mag_b.png",
+      "en": "Anchor Vest",
+      "da": "Ankervest",
+      "family_en": "Magnetic Anchor",
+      "family_da": "Magnetforankring",
+      "source_crop_xyxy": [
+        0,
+        620,
+        604,
+        1254
+      ],
+      "source_alpha_bbox_local": [
+        79,
+        44,
+        555,
+        586
+      ],
+      "source_content_size": [
+        476,
+        542
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        76,
+        51,
+        436,
+        461
+      ],
+      "content_size": [
+        360,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        76,
+        51,
+        76,
+        51
+      ],
+      "alpha_zero_fraction": 0.53241,
+      "alpha_opaque_fraction": 0.00294,
+      "major_opaque_components": 1,
+      "sha256": "75ec984dc1257f4efbaad49332427ca43afb8810a8fce8b7eb1d7370599375c2",
+      "git_blob_sha1": "8850eef514924bd7a286deaf1c04187aa9bcab4a",
+      "bytes": 209043,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_mag_l",
+      "filename": "set_mag_l.png",
+      "en": "Anchor Legguards",
+      "da": "Ankerbenværn",
+      "family_en": "Magnetic Anchor",
+      "family_da": "Magnetforankring",
+      "source_crop_xyxy": [
+        604,
+        620,
+        1254,
+        1254
+      ],
+      "source_alpha_bbox_local": [
+        79,
+        55,
+        585,
+        587
+      ],
+      "source_content_size": [
+        506,
+        532
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        61,
+        51,
+        451,
+        461
+      ],
+      "content_size": [
+        390,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        61,
+        51,
+        61,
+        51
+      ],
+      "alpha_zero_fraction": 0.52985,
+      "alpha_opaque_fraction": 0.00451,
+      "major_opaque_components": 2,
+      "sha256": "7c608325a61d93e19cbd7e6b236a9d0f8993d9c6a61734b4de3cff73f0fd7cb4",
+      "git_blob_sha1": "05991fbe773c20a6d1d9da53f666e8e430e164d4",
+      "bytes": 219431,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_prs_h",
+      "filename": "set_prs_h.png",
+      "en": "Pressure Helmet",
+      "da": "Trykhjelm",
+      "family_en": "Pressure Response",
+      "family_da": "Trykrespons",
+      "source_crop_xyxy": [
+        0,
+        0,
+        604,
+        620
+      ],
+      "source_alpha_bbox_local": [
+        42,
+        77,
+        581,
+        548
+      ],
+      "source_content_size": [
+        539,
+        471
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        51,
+        77,
+        461,
+        435
+      ],
+      "content_size": [
+        410,
+        358
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        51,
+        77,
+        51,
+        77
+      ],
+      "alpha_zero_fraction": 0.62635,
+      "alpha_opaque_fraction": 0.00236,
+      "major_opaque_components": 1,
+      "sha256": "6a5785fa37690e72270b3b3458607d31731fa8c8874cc2dfdce568e43a58e0b3",
+      "git_blob_sha1": "4d286bc921974c61081562ad003c9cd00955d9be",
+      "bytes": 190696,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_prs_s",
+      "filename": "set_prs_s.png",
+      "en": "Pressure Shoulders",
+      "da": "Trykskuldre",
+      "family_en": "Pressure Response",
+      "family_da": "Trykrespons",
+      "source_crop_xyxy": [
+        604,
+        0,
+        1254,
+        620
+      ],
+      "source_alpha_bbox_local": [
+        23,
+        127,
+        632,
+        490
+      ],
+      "source_content_size": [
+        609,
+        363
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        51,
+        134,
+        461,
+        378
+      ],
+      "content_size": [
+        410,
+        244
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        51,
+        134,
+        51,
+        134
+      ],
+      "alpha_zero_fraction": 0.73066,
+      "alpha_opaque_fraction": 0.00279,
+      "major_opaque_components": 1,
+      "sha256": "198465c6b6f680c30cc4435184b91de3b995b1b465cfe99542dc2bc476c15f30",
+      "git_blob_sha1": "73fb6edca4db619e1297d8819350cce7a97b1e32",
+      "bytes": 157964,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_prs_b",
+      "filename": "set_prs_b.png",
+      "en": "Pressure Vest",
+      "da": "Trykvest",
+      "family_en": "Pressure Response",
+      "family_da": "Trykrespons",
+      "source_crop_xyxy": [
+        0,
+        620,
+        604,
+        1254
+      ],
+      "source_alpha_bbox_local": [
+        91,
+        39,
+        553,
+        576
+      ],
+      "source_content_size": [
+        462,
+        537
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        79,
+        51,
+        432,
+        461
+      ],
+      "content_size": [
+        353,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        79,
+        51,
+        80,
+        51
+      ],
+      "alpha_zero_fraction": 0.54413,
+      "alpha_opaque_fraction": 0.00264,
+      "major_opaque_components": 1,
+      "sha256": "c1be9c11bce744f65d4ac469e76b0b13ee46bc3e8ce94d7822aabb3580856840",
+      "git_blob_sha1": "6e6f3c0f4b280a971d2f537b2719e27f07f9fdf0",
+      "bytes": 239645,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_prs_l",
+      "filename": "set_prs_l.png",
+      "en": "Pressure Legguards",
+      "da": "Trykbenværn",
+      "family_en": "Pressure Response",
+      "family_da": "Trykrespons",
+      "source_crop_xyxy": [
+        604,
+        620,
+        1254,
+        1254
+      ],
+      "source_alpha_bbox_local": [
+        91,
+        39,
+        569,
+        565
+      ],
+      "source_content_size": [
+        478,
+        526
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        69,
+        51,
+        442,
+        461
+      ],
+      "content_size": [
+        373,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        69,
+        51,
+        70,
+        51
+      ],
+      "alpha_zero_fraction": 0.57544,
+      "alpha_opaque_fraction": 0.00365,
+      "major_opaque_components": 2,
+      "sha256": "3437bb4361badad07a083cec8e981f770c622a052ad44f411439556450d77e9d",
+      "git_blob_sha1": "49aaf48cdb3cff043f9abf5c10957e6ba4e1bd1e",
+      "bytes": 236590,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_rec_h",
+      "filename": "set_rec_h.png",
+      "en": "Field Helmet",
+      "da": "Felthjelm",
+      "family_en": "Field Recon",
+      "family_da": "Feltinspektion",
+      "source_crop_xyxy": [
+        0,
+        0,
+        604,
+        620
+      ],
+      "source_alpha_bbox_local": [
+        110,
+        55,
+        560,
+        545
+      ],
+      "source_content_size": [
+        450,
+        490
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        67,
+        51,
+        444,
+        461
+      ],
+      "content_size": [
+        377,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        67,
+        51,
+        68,
+        51
+      ],
+      "alpha_zero_fraction": 0.59425,
+      "alpha_opaque_fraction": 0.00243,
+      "major_opaque_components": 1,
+      "sha256": "bee2fa544c038b11be8e194fbd3090906371bc04a1d99ab610150012087e5f58",
+      "git_blob_sha1": "dd03c14bb05016368509277ea5cbdcfebf88b3ff",
+      "bytes": 207313,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_rec_s",
+      "filename": "set_rec_s.png",
+      "en": "Field Shoulders",
+      "da": "Feltskuldre",
+      "family_en": "Field Recon",
+      "family_da": "Feltinspektion",
+      "source_crop_xyxy": [
+        604,
+        0,
+        1254,
+        620
+      ],
+      "source_alpha_bbox_local": [
+        44,
+        157,
+        609,
+        520
+      ],
+      "source_content_size": [
+        565,
+        363
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        51,
+        124,
+        461,
+        387
+      ],
+      "content_size": [
+        410,
+        263
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        51,
+        124,
+        51,
+        125
+      ],
+      "alpha_zero_fraction": 0.78347,
+      "alpha_opaque_fraction": 0.00283,
+      "major_opaque_components": 2,
+      "sha256": "5077da8a75bb222c4bcb16d19de02bf16f23d5783f35b0a86ae80959e3f20f60",
+      "git_blob_sha1": "da2eb24683edaa2cfe3a3a2f46a103356877e645",
+      "bytes": 127653,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_rec_b",
+      "filename": "set_rec_b.png",
+      "en": "Field Vest",
+      "da": "Feltvest",
+      "family_en": "Field Recon",
+      "family_da": "Feltinspektion",
+      "source_crop_xyxy": [
+        0,
+        620,
+        604,
+        1254
+      ],
+      "source_alpha_bbox_local": [
+        123,
+        29,
+        531,
+        581
+      ],
+      "source_content_size": [
+        408,
+        552
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        104,
+        51,
+        407,
+        461
+      ],
+      "content_size": [
+        303,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        104,
+        51,
+        105,
+        51
+      ],
+      "alpha_zero_fraction": 0.60073,
+      "alpha_opaque_fraction": 0.00241,
+      "major_opaque_components": 1,
+      "sha256": "da154dd3c5103096dd9fdc0e756c7908c643172329ba24bd340a30c989e0f526",
+      "git_blob_sha1": "913456884adec7cd27e01d88d9300a15e6d7058d",
+      "bytes": 192510,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "set_rec_l",
+      "filename": "set_rec_l.png",
+      "en": "Field Legguards",
+      "da": "Feltbenværn",
+      "family_en": "Field Recon",
+      "family_da": "Feltinspektion",
+      "source_crop_xyxy": [
+        604,
+        620,
+        1254,
+        1254
+      ],
+      "source_alpha_bbox_local": [
+        94,
+        48,
+        558,
+        571
+      ],
+      "source_content_size": [
+        464,
+        523
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        74,
+        51,
+        438,
+        461
+      ],
+      "content_size": [
+        364,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        74,
+        51,
+        74,
+        51
+      ],
+      "alpha_zero_fraction": 0.62878,
+      "alpha_opaque_fraction": 0.00368,
+      "major_opaque_components": 2,
+      "sha256": "917486ca2e5935611c1e3784e8a2c93682867fce23a6167e9b7a8fb57261c857",
+      "git_blob_sha1": "959561aa816c0901e01db19140d42a5734b591c8",
+      "bytes": 177786,
+      "technical_checks": "PASS"
+    }
+  ],
+  "contact_sheet": {
+    "filename": "CONTACT-SHEET.png",
+    "sha256": "9e436ca32862cc08ec6c733ae39b53a86e76cba703df52f7c0030ab4847f49b5",
+    "git_blob_sha1": "68f8c2e8f5e901d37b4ab33c6b482b24eca8eeaa",
+    "preview_tile": [
+      58,
+      42
+    ],
+    "preview_method": "square RGBA scaled to 42x42, centered in 58x42; dark #17212b, light #f6f1e4, grayscale dark #34404c; no upscaling for thumbnails"
+  },
+  "visual_review": {
+    "reviewer": "ChatGPT",
+    "status": "PASS (manual contact-sheet review, not runtime)",
+    "identity": "12/12 correctly ordered by family and slot; magnet angular clamp/pole-shoe plates, pressure circular valves and rounded pods, field slim strap/pocket/sensor shapes. Head/shoulders/chest/legguards all recognizable; no body/person/weapon, no rarity frame/text/logo baked into icons.",
+    "small_size": "58x42 native preview dark and light; each icon scaled proportionally to 42x42 transparent square, not stretched. Grayscale preview confirms family-specific motifs remain discernible. Shoulder pairs are naturally wide and thus shorter than helmets/vests in 58x42 box. Fine individual rivets/gauge ticks not intended to read at this scale.",
+    "runtime": "NOT TESTED – Claude to validate actual inventory renderer 58x42, dark/light, both languages, actual clipping and item-ID binding. No wearable overlay assets requested or created."
+  }
+}
