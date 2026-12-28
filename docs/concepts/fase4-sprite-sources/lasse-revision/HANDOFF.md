@@ -1,0 +1,6 @@
+# Lasse – ensartet løbehjul, reviderede 22 kildeposer
+28/12/2026, Jespers bestilling. Erstat de tidligere kilder fra art/phase4-lasse (ikke runtime direkte). Ens turkis løbehjul med brune bukser i alle 3 kilder, clean transparens uden de gamle gitterlinjer og grå baggrund. Følg BOSSER.md og kontrakt.json. 3 ark alle PNG RGBA 1774×887, 4×2 à443×443, 8/8/6 synlige poser ved alpha>=128, angrebs sidste to celler tomme ved alpha>=128.
+- Basis: idle0–3 / hurt0, dead0, crouch0, crouch1.
+- Gang: walk0–3 / walk4, walk5, leap_up0, leap_down0.
+- Angreb: sigh_tell0, sigh_tell1, sigh_release0, ride_tell0 / ride0, ride1, tom, tom.
+Kontrol: min margin 12 basis, 2 gang (leap_up tæt på top), 10 angreb. Normalisér til fælles størrelsesfaktor og hjulcenter/ground-pivot ved pakning; idle er ~418px, større end 330px mål, behandl ensartet. Løbehjul er visuelt mere ens men basal wheelbase/forhjulsposition varierer stadig lidt mellem ark; kontrollér faktisk pixelafstand/skalering og loop før godkendelse, justér ankre. Gang 2/3 kan være ens; sørg for overgange er naturlige. Ingen Monika/snore i ark. Eksisterende timing, hitbox, ride states, retning og fallback bevares. Isoler Lasse, test begge retninger og seks gangfaser og alle angreb, rapportér PASS/FAIL/NOT TESTED + screenshot/video og regression. Ingen release.
