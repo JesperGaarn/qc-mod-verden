@@ -10,7 +10,7 @@ T=Path(__file__).resolve().parent
 BOSSER='tang bo jul jari palle luther lasse morten jorgen jhh piet kasper tl gl amr tr'.split()
 SÆT=[('kampen er uændret',['kamptest.py']),('kampen er ens med ny tegning',['kamptest.py','--ny']),('bosser 1-8',['bosstest.py',*BOSSER[:8]]),('bosser 9-16',['bosstest.py',*BOSSER[8:]]),('Banditten',['bandittest.py']),('spilleren',['spillertest.py']),
  ('pynt',['udstyrstest.py','pynt','andet']),('rustning og våben',['udstyrstest.py','rust','kamp','billede']),('Del-knappen',['deltest.py']),
- ('alkymisten',['alkymitest.py']),('fase 5',['fase5test.py']),('hjem og kort',['korttest.py']),('fund fra gennemgangen',['fundtest.py']),('hele spillet samlet',['samlettest.py']),('alle skærme',['qa.py','kladde','{ud}/qa'])]
+ ('alkymisten',['alkymitest.py']),('fase 5',['fase5test.py']),('fase 6',['fase6test.py']),('fase 6 balance',['balance6.py']),('hjem og kort',['korttest.py']),('fund fra gennemgangen',['fundtest.py']),('hele spillet samlet',['samlettest.py']),('alle skærme',['qa.py','kladde','{ud}/qa'])]
 def kør(a):
     navn,c=a;t=time.time()
     try:

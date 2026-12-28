@@ -22,7 +22,7 @@ function alkymist(fane='bryg',retur){if(!alkÅben())return;wake();const box=mk('
  show('Alkymisten','',[],box,sted);retur?topBack(retur,'Kortet'):topBack()}
 // ---- i banen. S.brew findes kun, når eliksirer er tilladt. Udfordringer med fælles rekordliste er uden eliksirer.
 let alkSidst=null;
-function alkStart(boss){if(run.spx)return null;const s=boss&&alkSidst?alkSidst.s:[0,1].map(i=>{const k=ALK.v[i];return k?{k,u:0,tom:!(ALK.n[k]>0)}:null});return alkSidst={s,skade:0,skjold:0,fart:0,kast:[]}}
+function alkStart(boss){if(run.spx&&!f6Prog())return null;const s=boss&&alkSidst?alkSidst.s:[0,1].map(i=>{const k=ALK.v[i];return k?{k,u:0,tom:!(ALK.n[k]>0)}:null});return alkSidst={s,skade:0,skjold:0,fart:0,kast:[]}}
 const alkLåst=()=>S.mode!=='play'||!!S.vs||S.cd3>0;
 function alkNej(k){const p=S.p,b=S.boss;if(k==='stun')return b&&b.st!=='dead'&&b.st!=='enter'?'':'Gem den til bossen';if(k==='helbred')return S.life<S.max?'':'Du har fuldt liv';if((k==='fart'||k==='skade')&&(S.t3||S.auto))return'Virker ikke her';return''}
 // Hele forbruget sker i ét hug, så to hurtige tryk aldrig kan bruge den samme eliksir to gange.

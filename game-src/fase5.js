@@ -49,7 +49,7 @@ function f5Rens(q){const a={v:2,xp:f5Int(q?.xp,99999),t:{},b:{},tør:f5Int(q?.t�
 const F5=f5Rens(store.get('qcF5',null)),f5Gem=()=>store.set('qcF5',F5);
 const f5Kode=()=>[F5.xp,F5TK.map(k=>F5.t[k]|0),F5B.map(k=>F5.b[k]|0),F5.tør,F5.m,2,F5.del],f5FraKode=q=>{if(!Array.isArray(q))return;Object.assign(F5,f5Rens({xp:q[0],t:Object.fromEntries(F5TK.map((k,i)=>[k,q[1]?.[i]])),b:Object.fromEntries(F5B.map((k,i)=>[k,q[2]?.[i]])),tør:q[3],m:q[4],v:q[5],del:q[6]}));f5Gem()};
 // ---- talenter og sæt
-const f5Fri=()=>!run.spx&&window.QCF5!==0,f5R=k=>f5Fri()?F5.t[k]|0:0;
+const f5Fri=()=>(!run.spx||f6Prog())&&window.QCF5!==0,f5R=k=>f5Fri()?F5.t[k]|0:0;
 const f5Point=()=>f5Lv(F5.xp).l-1-Object.values(F5.t).reduce((x,y)=>x+y,0);
 const f5Kan=k=>!!F5T[k]&&f5Point()>0&&(F5.t[k]|0)<F5T[k].m&&f5Åbent(F5.t,k);
 function f5Lær(k){if(!alkÅben()||!f5Kan(k))return false;F5.t[k]=(F5.t[k]|0)+1;f5Gem();return true}
@@ -57,8 +57,8 @@ function f5Nulstil(){if(!alkÅben())return false;F5.t={};f5Gem();return true}
 const f5Bæres=s=>{if(!ARM())return 0;aMigrate();return s.d.filter(k=>SHOP.eq[AIT[k][0]]===k&&aOwn(k)).length};
 // Lægges oven på udrustningens egne lofter, så et talent aldrig er spildt.
 function f5Plus(t){if(!f5Fri())return t;const læg=o=>{for(const n in o)t[n]=(t[n]||0)+o[n]};for(const s of F5S){const n=f5Bæres(s);for(const g in s.b)if(n>=+g)læg(s.b[g])}
- for(const k of F5TK)if(F5T[k].s)for(let i=0;i<f5R(k);i++)læg(F5T[k].s);return t}
-const f5X=b=>f5R('slut')&&b.hp<b.max*.25?1.15:1,f5Sek=k=>ALKT[k].sek+f5R('bryg');
+ for(const k of F5TK)if(F5T[k].s)for(let i=0;i<f5R(k);i++)læg(F5T[k].s);return f6Plus(t)}
+const f5X=b=>(f5R('slut')&&b.hp<b.max*.25?1.15:1)*(S.f6?f6X(b):1),f5Sek=k=>ALKT[k].sek+f5R('bryg');
 function f5Red(){const p=S.p;if(S.f5r||!f5R('hjælp'))return false;S.f5r=1;S.life=.5;p.inv=Math.max(p.inv,2);pop(p.x,p.y-112,'Førstehjælp!','#8cff9a');ring(p.x,p.y-26,'#8cff9a',56);snd(500,1200,.3,'triangle',.08);return true}
 // ---- missioner
 const f5Valg=(l,h,n)=>{const r=l.slice(),u=[];for(let i=0;i<n;i++){u.push(r.splice(h%r.length,1)[0]);h=Math.floor(h/7)+dayHash('m'+h)%1e6}return u};
@@ -73,7 +73,8 @@ function f5Tæl(k,n=1){if(!F5.m)f5Frisk();const m=F5.m;let nyt=0,ændret=0;f5Mis
 function f5Hent(i){f5Frisk();const x=f5Mis(F5.m)[i];if(!x||F5.m.n[i]<x[1]||F5.m.h[i])return false;f5Betal(i);return true}
 // ---- erfaring og bossens kuffert
 function f5Xp(n){const a=f5Lv(F5.xp).l;F5.xp=Math.min(99999,F5.xp+n);f5Gem();return f5Lv(F5.xp).l-a}
-function f5Del(w){const c=Math.random(),v=c<.7?0:c<.94?1:2,fri=r=>Object.keys(AIT).filter(k=>AIT[k][2]===r&&AIT[k][5]<=w&&!aOwn(k));for(let r=v;r>=0;r--){const l=fri(r);if(l.length)return l[Math.floor(Math.random()*l.length)]}const l=fri(1);return l[0]||null}
+// Et heldigt fund kan være en dublet, som kan genbruges. Den sikre del er altid en, man ikke har.
+function f5Del(w,alle){const c=Math.random(),v=c<.7?0:c<.94?1:2,fri=r=>Object.keys(AIT).filter(k=>AIT[k][2]===r&&AIT[k][5]<=w&&(alle||!aOwn(k)));for(let r=v;r>=0;r--){const l=fri(r);if(l.length)return l[Math.floor(Math.random()*l.length)]}const l=fri(1);return l[0]||null}
 // Kaldes én gang, når en bane er klaret, lige før resultatet vises.
 function f5Før(){if(run.spx||window.QCF5===0)return null;return{k:D().kind,boss:!AUTO(D().kind),igen:run.rp!=null,w:EW(),qc:QC(),ren:!(run.lvs&&run.lvs.hits)}}
 function f5Sejr(o){if(!o)return[];f5Frisk();const r=[],T=MATN();if(o.ren)f5Tæl('urørt');let xp=Math.round(((o.boss?F5TAL.xpBoss:F5TAL.xpBane)+(o.ren?F5TAL.xpRen:0))*(1+F5TAL.xpNiv*(o.w-1)));if(o.igen)xp=Math.round(xp/2);
@@ -81,11 +82,11 @@ function f5Sejr(o){if(!o)return[];f5Frisk();const r=[],T=MATN();if(o.ren)f5Tæl(
   const n=o.igen?1:1+o.w+f5R('øje'),i=(o.qc?3:0)+Math.floor(Math.random()*3);SHOP.mat[i]+=n;r.push(['Bossens kuffert','+'+n+' '+T[i]]);
   if(!o.igen||Math.random()<F5TAL.bossdelIgen){F5.del=Math.min(9999,F5.del+1);r.push(['Bossdel','+1'])}
   // Tælleren mod den sikre del røres kun af nye sejre, og den nulstilles kun, når der faktisk kom en del.
-  const sikker=!o.igen&&F5.tør>=F5TAL.sikker-1;if(!o.igen)F5.tør=Math.min(99,F5.tør+1);if(sikker||Math.random()<(o.igen?F5TAL.dropIgen:F5TAL.drop)+F5TAL.held*f5R('held')){const k=ARM()?f5Del(o.w):null;if(k){SHOP.arm=SHOP.arm||[];SHOP.arm.push(k);if(!o.igen)F5.tør=0;r.push([RAR[AIT[k][2]][0]+' udrustning',AIT[k][1],k])}else{F5.del=Math.min(9999,F5.del+F5TAL.ejet);r.push(['Du ejer alt, den kan give','+'+F5TAL.ejet+' bossdele'])}}
+  const sikker=!o.igen&&F5.tør>=F5TAL.sikker-1;if(!o.igen)F5.tør=Math.min(99,F5.tør+1);if(sikker||Math.random()<(o.igen?F5TAL.dropIgen:F5TAL.drop)+F5TAL.held*f5R('held')){const k=ARM()?f5Del(o.w,!sikker):null;if(k){const ny=f6Giv(k)==='ny';if(!o.igen&&ny)F5.tør=0;r.push([RAR[AIT[k][2]][0]+(ny?' udrustning':' dublet'),AIT[k][1],k])}else{F5.del=Math.min(9999,F5.del+F5TAL.ejet);r.push(['Du ejer alt, den kan give','+'+F5TAL.ejet+' bossdele'])}}
   if(ny)r.push(['Nyt trofæ',D().boss])}
  const op=f5Xp(xp);r.push(['Erfaring','+'+xp]);if(op)r.push(['Nyt karakterniveau',f5Lv(F5.xp).l+' · nyt talentpoint']);saveShop();f5Gem();return r}
 function f5Vis(r){if(!r.length)return;let u=$('ty');if(!u){u=mk('ul');u.id='ty';$('ex').append(u)}const e=mk('li','f5n');if(r[0][0]==='Bossens kuffert'){const i=mk('img','f5ku');i.src='img/fase5/kuffert.webp';i.alt='';i.onerror=()=>i.remove();e.append(i)}for(const[a,b,k]of r){const s=mk('span',k?'r'+AIT[k][2]:'',a+': ');s.append(mk('b','',b));e.append(s)}const f=u.querySelector('.rate');f?f.after(e):u.prepend(e)}
-function cleared(){const o=f5Før(),n=S.f5v?null:o;S.f5v=1;clearedGrund();f5Vis(f5Sejr(n))}
+function cleared(){if(S.f6)return f6Vundet();const o=f5Før(),n=S.f5v?null:o;S.f5v=1;clearedGrund();f5Vis(f5Sejr(n))}
 // ---- skærmene
 const f5Tekst=o=>{const t=Object.entries(o).map(([a,v])=>ASTN[a](v)).join(', ');return LANG==='en'?t:t.replace(/(\d)\.(\d)/g,'$1,$2')};
 const f5Nyt=()=>f5Klar()+(f5Point()>0?1:0);

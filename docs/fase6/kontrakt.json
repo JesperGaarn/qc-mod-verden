@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "note": "Aftale om boss-ark til fase 6. Spillet ejer tid, bevægelse og træf. Felterne er målt i den spilbare prøve. Koden tegner bosserne selv, indtil arkene er pakket.",
+ "sheet": {"size": [1774, 887], "grid": [4, 2], "format": "PNG RGBA", "margin": 10, "facing": "right", "shadow": false},
+ "pivot": "midt mellem fødderne, på gulvlinjen",
+ "bosses": {
+  "magnet": {"name": "Magnetmesteren", "hit": [84, 126], "drawHeight": 137, "idlePx": 400, "sheets": {
+   "magnet-basis.png": ["idle0", "idle1", "idle2", "idle3", "hurt0", "dead0", "open0", "open1"],
+   "magnet-gang.png": ["roll0", "roll1", "roll2", "roll3", "throw_tell0", "throw_tell1", "shock_tell0", "shock_tell1"],
+   "magnet-angreb.png": ["pull_tell0", "pull_tell1", "pull0", "pull1", "push_tell0", "push_tell1", "push0", "push1"]}},
+  "tryk": {"name": "Trykvogteren", "hit": [80, 132], "drawHeight": 132, "idlePx": 390, "sheets": {
+   "tryk-basis.png": ["idle0", "idle1", "idle2", "idle3", "hurt0", "dead0", "open0", "open1"],
+   "tryk-gang.png": ["walk0", "walk1", "walk2", "walk3", "walk4", "walk5", "over_tell0", "over_tell1"],
+   "tryk-angreb.png": ["steam_tell0", "steam_tell1", "wave_tell0", "wave_tell1", "wave0", "rain_tell0", "rain_tell1", "rain0"]}},
+  "vind": {"name": "Vindgiganten", "hit": [116, 190], "drawHeight": 190, "idlePx": 400, "sheets": {
+   "vind-basis.png": ["idle0", "idle1", "idle2", "idle3", "hurt0", "shift0", "open0", "open1"],
+   "vind-angreb1.png": ["gust_tell0", "gust_tell1", "gust0", "gust1", "feather_tell0", "feather_tell1", "chain_tell0", "chain_tell1"],
+   "vind-angreb2.png": ["chain0", "chain1", "whirl_tell0", "whirl_tell1", "whirl0", "whirl1", "fall0", "fall1"]}}
+ }
+}
