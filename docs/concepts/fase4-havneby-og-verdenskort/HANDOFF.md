@@ -1,0 +1,17 @@
+# QC Havnebyen og verdenskort – visuel overhaul
+28-12-2026. Jespers bestilling. Begge originale PNG 1672×941. Designoplæg og kildebaggrunde til særskilt draft; ingen live-release.
+
+## Hjemmebane
+Sammenhængende havneby: QC-hallen med værkstedsanneks, butiksgade med alkymist og udrustning, torv med springvand og udfordringer, parkeringsfelt ved havnen.
+Spillets eksisterende homePic/HPR og homeScene/homeIso bruger præcise klikzoner på gammel grafik. Flyt ALLE til reviderede zoner; ikke bare baggrundsskift. Forslag til centerpunkter i kildebilledets pixelkoordinater (mål endeligt ved integration):
+- door / QC-hallen: (505,360); bench / Værksted: (215,410)
+- shop / kosmetik: (1055,380); alchemist: (1310,399); rack / Udrustning: (1370,675)
+- buzz / minispil: (255,765); chal / udfordringer: (915,555); dip / diplomer: (326,594); tv / Top 10: (1050,590)
+- me / personlig figur og udseende: behold som dynamisk overlay (f.eks. på fri sti); ikke over klikzoner.
+Brug målrettede, separate klikområder på facader/døre og dynamiske tekstlabels; desktop/mobil skal kunne nå alle funktioner. Bevar menu, al eksisterende navigation, valuta, status, event-/natlag, personlig spiller, fallback og eksisterende biler. Den tegnede generiske varevogn er statisk dekoration og skal ikke dubleres af gammel biltegning; animation må evt. være særskilt. Alkymistbygningen er nu integreret i illustrationen; brug eksisterende alkymistikoner og funktioner fra art/phase4-alchemist. Ingen ny fri bevægelse endnu. Brug container-fit/letterboxing eller responsive viewport med korrekt hit-test transformation, aldrig crop væsentlige bygninger væk.
+
+## Verdenskort
+Ny original baggrund, ingen fasttegnede bosser/kister/stier. mapScene, mapSeq, PK/P/KI, run.order, run.ch, S.chHit/S.lvHit, skjult afstikker og Piet-gate er eksisterende dynamisk logik; behold. Erstat papir/grid/nåle og gamle dekorationsstriber med den tegnede baggrund. Visualisér en bred lys sti med mørk kant og grøn gennemført sektion, dæmpet stiplet fremtidig rute, tydelig guldmarkering på aktiv node, eksisterende figur/ny sprites når tilgængelige, silhouette/lås for ukendte, eksisterende antal stjerner, kistekøb og skip. Aldrig afsløre låst boss. Mål korridorer i kildens koordinater: ca. y=225,475,750, x≈140–1530; justér nodehøjde og horisontal/vertikal afstand ud fra M/RW og etiketter; nye kortets kunst må ikke dominere kontrast. Kontroller vend ved højre/venstre kant og hemmelige grene, evt. skal scene scrolle/navigere ved smalle visninger fremfor at komprimere til ulæselige klikmål. For få baner placér rute i egnede korridorer dynamisk, intet fast antal. Brug boostede labels (lys/dyb tekst med bagplade), trykflader og faktisk eksisterende knapper i bunden. Tooltip/level-details kan bruge eksisterende funktioner. Ingen ændring af tilfældighed, reward-cost, run order, spilbarhed, rating, star-gate eller gemning.
+
+## Test
+Separate hjemmebane- og verdenskort-testscener, mobil/landskab/desktop, alle klikzoner, få/mange baner, dynamiske chest positions, aktiv/låst/completed, skjult Bandit, Piet-rating-gate, affixes, reduceret bevægelse, nat/jul/hjælp, zoom/resize og afslut/tilbage. Dokumentér PASS/FAIL/NOT TESTED og faktiske screenshots. Komprimer webp efter eksisterende pipeline, behold PNG-kilder. Ingen merge, main eller release. Kun oplæg, ingen runtime-test.
