@@ -24,7 +24,7 @@ def page():
     ark=json.dumps(sorted(f.stem for f in (JS.parent/'sprites').glob('*.webp')));inde='F4.tegn(ndt' in s # kladden har selv de nye figurer
     if inde:
         if any(s.count(b)!=1 for _,b in HOOKS) or s.count(ARK0)!=1:sys.exit('STOP: de nye figurer i kladden er koblet anderledes på end i tools/arena.py')
-        s=s.replace(ARK0,'window.ARK='+ark+';')
+        s=s.replace(ARK0,'window.ARK='+ark+';').replace("F4.base='img/sprites/'","F4.base='arena-sprites/'") # arenaens egne ark, også dem kladden ikke har
     for a,b in ([] if inde else HOOKS)+BANDIT:
         if s.count(a)!=1:sys.exit('STOP: spillets tegnekode er ændret, ret HOOKS i tools/arena.py: '+a)
         s=s.replace(a,b)
