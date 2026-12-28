@@ -3,7 +3,7 @@
 window.F4={on:true,K:{},ark:{},k:null,mem:new WeakMap(),stat:{ny:0,gammel:0,pose:''},
  load(k,K){this.k=k;for(const n in K)if(K[n].play)this.K[n]=K[n];this.sk=K.scanner;return Promise.all(['qc','ndt','scanner',...Object.keys(this.K)].filter(n=>ARK.includes(n)).map(async n=>{const im=new Image();im.src=(F4.base||'arena-sprites/')+n+'.webp';try{await im.decode();this.ark[n]=im}catch(e){console.warn('Mangler ark',n)}}))},
  // Kun den nøgne standardfigur. Alt udstyr og alt valgt udseende bruger spillets egen figur.
- plain(c,o){const s=c.SHOP,m=c.ME;return this.on&&this.k&&o.wm==='pistol'&&!o.diz&&!c.S.auto&&(o.fear||0)<5&&!Object.keys(c.AL).length&&!s.out&&!s.fac&&!s.hat&&!s.gun&&!s.wng&&!s.aur&&(s.tag===0||s.tag===2)&&!Object.values(m).some(v=>v)},
+ plain(c,o){const s=c.SHOP,m=c.ME;return this.on&&this.k&&o.wm==='pistol'&&!o.diz&&!c.S.auto&&!s.out&&!s.fac&&!s.hat&&!s.gun&&!s.wng&&!s.aur&&(s.tag===0||s.tag===2)&&!Object.values(m).some(v=>v)},
  // Hvilken pose hører til tilstanden? Hukommelsen her er kun til visning: hvornår blev der skudt og ramt.
  pose(c,o){const p=c.p,T=c.T,M=this.mem.get(p)||{inv:p.inv||0,shot:-9,hit:-9};this.mem.set(p,M);
   if((p.inv||0)>M.inv+.5)M.hit=T;M.inv=p.inv||0;if(p.thr>0)M.shot=T-(.15-p.thr);

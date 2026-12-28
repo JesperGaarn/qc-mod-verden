@@ -22,7 +22,9 @@ _F4HOOKS=[('ndt(p.x,p.y-(S.auto?9:0),1.05,p.f,{run:','F4.tegn(ndt,g,'+_F4CTX+'},
  ('for(const s of S.shots)shotDraw(s)','for(const s of S.shots)F4.skud(shotDraw,g,'+_F4CTX+',qc:QC(),wm:WMODE(),fear:FEAR(S.pos)},s);F4.slut(g,S,T)'),
  ('('+_F4B+')[b.k](b.f,{lk:b.lk,st,sayT','F4.boss(('+_F4B+')[b.k],g,{S,T,calm,at,P:{book,ball,ftool,tag,paper,bottle,beer,capsule,junk}},b,b.f,{lk:b.lk,st,sayT'),
  ("if(b.k==='tang'&&b.tl>0){","if(b.k==='tang'&&b.tl>0&&!F4.arm(g,b,h)){"),
- ("portLoad('qc'),lvLoad(lv))","portLoad('qc'),lvLoad(lv),F4.need(d.kind))")]
+ ("portLoad('qc'),lvLoad(lv))","portLoad('qc'),lvLoad(lv),F4.need(d.kind))"),
+ ("glow('me',HR.me);ndt(p[0],p[1]-bob('me')*-1,1.1,1,{qc:1,fear:0,still:calm})",
+  "glow('me',HR.me);F4.tegn(ndt,g,{S,p:{on:1},T,calm,ME,SHOP,LOOK,AL:aLook()},p[0],p[1]-bob('me')*-1,1.1,1,{qc:1,fear:0,still:calm,wm:'pistol'})")]
 for _a,_b in _F4HOOKS:
     if js.count(_a)!=1:sys.exit('STOP fase4: tegnekoden er ændret, ret hooks i build.py: '+_a)
     js=js.replace(_a,_b)
