@@ -404,35 +404,37 @@
             0
           ],
           "source_bbox": [
-            71,
-            12,
-            387,
-            424
+            239,
+            104,
+            1007,
+            1176
           ],
           "anchor": [
             221.5,
             429
           ],
           "placement": [
-            63,
+            85,
             38,
-            300,
+            280,
             391
           ],
           "alpha_bbox": [
-            63,
+            85,
             38,
-            363,
+            365,
             429
           ],
           "margins": [
-            63,
+            85,
             38,
-            80,
+            78,
             14
           ],
           "visible_height": 391,
-          "alpha_zero_percent": 66.92
+          "alpha_zero_percent": 68.56,
+          "source_revision": "exec-b0941589-eac4-44a9-9204-b5f5a87d246c.png",
+          "revision_scale": 0.36473880597014924
         },
         {
           "pose": "walk3",
@@ -515,35 +517,37 @@
             1
           ],
           "source_bbox": [
-            69,
-            18,
-            388,
-            430
+            216,
+            102,
+            1005,
+            1174
           ],
           "anchor": [
             222.0,
             429
           ],
           "placement": [
-            81,
+            73,
             38,
-            302,
+            288,
             391
           ],
           "alpha_bbox": [
-            81,
+            73,
             38,
-            383,
+            361,
             429
           ],
           "margins": [
-            81,
+            73,
             38,
-            61,
+            83,
             15
           ],
           "visible_height": 391,
-          "alpha_zero_percent": 67.96
+          "alpha_zero_percent": 68.6,
+          "source_revision": "exec-a367d368-46b5-46e6-9f9a-f76f7ae2adec.png",
+          "revision_scale": 0.36473880597014924
         },
         {
           "pose": "over_tell0",
@@ -620,7 +624,7 @@
           "alpha_zero_percent": 53.88
         }
       ],
-      "sha256": "59a2d64b68583056711d8960a2d2a456d4d32ca6864fd109e092d1507c75aa98"
+      "sha256": "a4c927bab421652603cb0acd057fb4914ee575812fb1d1717cde76fc2bc860f6"
     },
     "angreb": {
       "poses": [
@@ -923,5 +927,6 @@
       ],
       "sha256": "105d9ce95b1c6e852ffa8ebb204d2b455fe8736d56b1db999ff9122630652a59"
     }
-  }
+  },
+  "revision_note": "Only named cells regenerated; uniform scale field describes original atlas, replacement scale individually chosen to retain original visible height. Exact RGBA identity for all other cells."
 }

@@ -1,0 +1,164 @@
+{
+  "parent_sha256": "59a2d64b68583056711d8960a2d2a456d4d32ca6864fd109e092d1507c75aa98",
+  "sheet": "tryk-gang.png",
+  "replaced": [
+    {
+      "pose": "walk2",
+      "cell": 2,
+      "old": {
+        "bbox": [
+          63,
+          38,
+          363,
+          429
+        ],
+        "visible": [
+          300,
+          391
+        ],
+        "margin": [
+          63,
+          38,
+          80,
+          14
+        ],
+        "alpha_zero_percent": 66.92,
+        "floor": 429,
+        "pixel_sha256": "15605c81ecae5c1885dea2b712811250e476217a0676c25d52dad582bc26f956"
+      },
+      "new": {
+        "bbox": [
+          85,
+          38,
+          365,
+          429
+        ],
+        "visible": [
+          280,
+          391
+        ],
+        "margin": [
+          85,
+          38,
+          78,
+          14
+        ],
+        "alpha_zero_percent": 68.56,
+        "floor": 429,
+        "pixel_sha256": "de1b7ba75195e39659d24ab34c4c3c088dee06aadcdad286f49187bb4637f68f"
+      },
+      "generated_source": "exec-b0941589-eac4-44a9-9204-b5f5a87d246c.png",
+      "source_bbox": [
+        239,
+        104,
+        1007,
+        1176
+      ],
+      "source_SHA256": "e116de736d98f71fe0ce94dc5d402ba1d2d4bfd697ada3cfd44cf744a60e1416",
+      "scale": 0.36473880597014924,
+      "anchor": [
+        221.5,
+        429
+      ],
+      "placement": [
+        85,
+        38,
+        280,
+        391
+      ]
+    },
+    {
+      "pose": "walk5",
+      "cell": 5,
+      "old": {
+        "bbox": [
+          81,
+          38,
+          383,
+          429
+        ],
+        "visible": [
+          302,
+          391
+        ],
+        "margin": [
+          81,
+          38,
+          61,
+          15
+        ],
+        "alpha_zero_percent": 67.96,
+        "floor": 429,
+        "pixel_sha256": "44d9c9b4e38bf1b7f4b9115f7546e3b1fb3b561f148b349aee9f195468c88b07"
+      },
+      "new": {
+        "bbox": [
+          73,
+          38,
+          361,
+          429
+        ],
+        "visible": [
+          288,
+          391
+        ],
+        "margin": [
+          73,
+          38,
+          83,
+          15
+        ],
+        "alpha_zero_percent": 68.6,
+        "floor": 429,
+        "pixel_sha256": "a501bd778a1746cdda725b8a194304db0421113f9cffde9899c7cd7c6149d37a"
+      },
+      "generated_source": "exec-a367d368-46b5-46e6-9f9a-f76f7ae2adec.png",
+      "source_bbox": [
+        216,
+        102,
+        1005,
+        1174
+      ],
+      "source_SHA256": "d8458f1df46c883d5cf3ac03aca58adb8a9650544c7b19529edee9b62f2107fb",
+      "scale": 0.36473880597014924,
+      "anchor": [
+        222.0,
+        429
+      ],
+      "placement": [
+        73,
+        38,
+        288,
+        391
+      ]
+    }
+  ],
+  "unchanged": [
+    {
+      "cell": 0,
+      "pixel_sha256": "4993d470eb2934b80eb28c1a92019684993ba2c0e1d3980d38064e9bc19ca9ba"
+    },
+    {
+      "cell": 1,
+      "pixel_sha256": "778dc43b614457fec0ad15c7997c2fc25eb8d235b958b10bc38a2d38ba91551b"
+    },
+    {
+      "cell": 3,
+      "pixel_sha256": "8dfe149ce0fafae2373637647834804f2f4cca6fec10b4105e8d59026dfee727"
+    },
+    {
+      "cell": 4,
+      "pixel_sha256": "2e3f8e23522859a0ff1602131b5abc054eaf9a7485b1b77482a46eb332e59342"
+    },
+    {
+      "cell": 6,
+      "pixel_sha256": "2e02cde7cd8c3c26fcb0b8678f93e59ea778d12fa96d4f2f6b59e7048429d917"
+    },
+    {
+      "cell": 7,
+      "pixel_sha256": "a87a6f3a6a9f4580035cc6a48ff3e4bcf5b0d8bc5054e659d7535be22e138ce2"
+    }
+  ],
+  "new_sha256": "a4c927bab421652603cb0acd057fb4914ee575812fb1d1717cde76fc2bc860f6",
+  "unchanged_count": 6
+}
