@@ -14,11 +14,11 @@ function alkBryg(k){const o=ALKO[k];if(!alkÅben()||!o||ALK.n[k]>=ALKMAX||!o.m.e
 function alkVælg(k){if(!alkÅben()||!ALKO[k])return false;const i=ALK.v.indexOf(k);if(i>=0){ALK.v.splice(i,1);alkGem();return true}if(ALK.v.length>=2||!(ALK.n[k]>0))return false;ALK.v.push(k);alkGem();return true}
 const alkMed=()=>ALK.v.filter(k=>ALK.n[k]>0),alkIkon=k=>{const e=mk('img','alki');e.src='img/alkymi/'+k+'.webp';e.alt='';e.draggable=false;return e};
 function alkymist(fane='bryg',retur){if(!alkÅben())return;wake();const box=mk('div','bench alk'),w=mk('div','cards wide'),sted=retur?'map':'menu',igen=f=>alkymist(f,retur);
- if(fane==='med'){const pl=mk('div','alkp');for(const i of[0,1]){const k=ALK.v[i],b=mk('button','alks'+(k?' fuld':''));if(k){b.append(alkIkon(k),mk('span','',ALKO[k].n),mk('b','',ALK.n[k]>0?'Fjern':'Udsolgt'));b.onclick=()=>{alkVælg(k);igen('med')}}else{b.append(mk('span','','Tom plads '+(i+1)));b.disabled=true}pl.append(b)}box.append(pl)}else box.append(invRow());const hj=mk('p','asum alkh',fane==='med'?'Tag op til to forskellige eliksirer med. Hver kan bruges én gang pr. bane.':'Bryg eliksirer af det udstyr, du samler på banerne.');box.append(hj);
+ if(fane==='med'){const pl=mk('div','alkp');for(const i of[0,1]){const k=ALK.v[i],b=mk('button','alks'+(k?' fuld':''));if(k){b.append(alkIkon(k),mk('span','',ALKO[k].n),mk('b','',ALK.n[k]>0?'Fjern':'Udsolgt'));b.onclick=()=>{alkVælg(k);igen('med')}}else{b.append(mk('span','','Tom plads '+(i+1)));b.disabled=true}pl.append(b)}box.append(pl)}else if(fane==='bryg')box.append(invRow());if(fane==='byt')f5BytVis(box,igen);else{const hj=mk('p','asum alkh',fane==='med'?'Tag op til to forskellige eliksirer med. Hver kan bruges én gang pr. bane.':'Bryg eliksirer af det udstyr, du samler på banerne.');box.append(hj);
  for(const k of ALKK){const o=ALKO[k],med=ALK.v.includes(k),e=mk('div','card'+(fane==='med'&&med?' sel':''));e.append(alkIkon(k),mk('strong','',o.n),mk('span','alkt',o.t));
   if(fane==='bryg'){const c=mk('div','cost');o.m.forEach((n,i)=>{if(n){const t=mk('span',SHOP.mat[i]>=n?'ok':'');t.title=MATN()[i];t.setAttribute('aria-label',MATN()[i]+' '+Math.min(SHOP.mat[i],n)+'/'+n);t.append(icon(20,18,()=>tIcon(i,10,10,.46)),mk('b','',n));c.append(t)}});const fuld=ALK.n[k]>=ALKMAX,b=mk('button','buy',fuld?'Fuldt lager':'Bryg');b.disabled=fuld||!o.m.every((n,i)=>SHOP.mat[i]>=n);b.onclick=()=>{if(alkBryg(k)){[420,640,980].forEach((f,i)=>setTimeout(()=>snd(f,f*1.25,.14,'sine',.08),i*90));igen('bryg')}};e.append(c,mk('span','nt','På lager: '+ALK.n[k]),b)}
-  else{const b=mk('button','buy',med?'Fjern':ALK.n[k]<1?'Ikke på lager':ALK.v.length>1?'Pladser fyldt':'Tag med');b.disabled=!med&&(ALK.n[k]<1||ALK.v.length>1);b.onclick=()=>{if(alkVælg(k)){snd(600,1000,.12,'triangle',.08);igen('med')}};e.append(mk('span','nt','På lager: '+ALK.n[k]),b)}w.append(e)}
- const f1=btn('Bryg',()=>igen('bryg'),1),f2=btn('Medbring ('+ALK.v.length+'/2)',()=>igen('med'),1);(fane==='bryg'?f1:f2).classList.add('on');for(const x of[f1,f2])x.classList.add('sm');const fr=mk('div','alkf');fr.append(f1,f2);box.prepend(fr);box.append(w);
+  else{const b=mk('button','buy',med?'Fjern':ALK.n[k]<1?'Ikke på lager':ALK.v.length>1?'Pladser fyldt':'Tag med');b.disabled=!med&&(ALK.n[k]<1||ALK.v.length>1);b.onclick=()=>{if(alkVælg(k)){snd(600,1000,.12,'triangle',.08);igen('med')}};e.append(mk('span','nt','På lager: '+ALK.n[k]),b)}w.append(e)}}
+ const f1=btn('Bryg',()=>igen('bryg'),1),f2=btn('Medbring ('+ALK.v.length+'/2)',()=>igen('med'),1);const f3=btn('Byt',()=>igen('byt'),1);({bryg:f1,med:f2,byt:f3})[fane].classList.add('on');for(const x of[f1,f2,f3])x.classList.add('sm');const fr=mk('div','alkf');fr.append(f1,f2,f3);box.prepend(fr);if(fane!=='byt')box.append(w);
  show('Alkymisten','',[],box,sted);retur?topBack(retur,'Kortet'):topBack()}
 // ---- i banen. S.brew findes kun, når eliksirer er tilladt. Udfordringer med fælles rekordliste er uden eliksirer.
 let alkSidst=null;
@@ -27,10 +27,10 @@ const alkLåst=()=>S.mode!=='play'||!!S.vs||S.cd3>0;
 function alkNej(k){const p=S.p,b=S.boss;if(k==='stun')return b&&b.st!=='dead'&&b.st!=='enter'?'':'Gem den til bossen';if(k==='helbred')return S.life<S.max?'':'Du har fuldt liv';if((k==='fart'||k==='skade')&&(S.t3||S.auto))return'Virker ikke her';return''}
 // Hele forbruget sker i ét hug, så to hurtige tryk aldrig kan bruge den samme eliksir to gange.
 function alkBrug(i){const B=S.brew;if(!B||alkLåst())return false;const s=B.s[i];if(!s||s.u||s.tom||!(ALK.n[s.k]>0))return false;const k=s.k,p=S.p,nej=alkNej(k);if(nej){pop(p.x,p.y-70,nej,PAPER);return false}
- s.u=1;ALK.n[k]--;alkGem();const o=ALKO[k];pop(p.x,p.y-72,o.n+'!',o.c);[520,780,1170].forEach((f,i)=>setTimeout(()=>snd(f,f*1.2,.12,'triangle',.07),i*60));
+ s.u=1;if(!(f5R('genbrug')&&Math.random()<.2))ALK.n[k]--;alkGem();f5Tæl('eliksir');const o=ALKO[k];pop(p.x,p.y-72,o.n+'!',o.c);[520,780,1170].forEach((f,i)=>setTimeout(()=>snd(f,f*1.2,.12,'triangle',.07),i*60));
  if(k==='stun'){const b=S.boss,t=.5,x=b.x-p.x,y=Math.min(0,b.y)-BH(b)*.5-(p.y-34);B.kast.push({x:p.x,y:p.y-34,vx:cl(x/t,-620,620),vy:y/t-.5*900*t,t:0});p.thr=.15;if(Math.abs(x)>4)p.f=x<0?-1:1}
  else if(k==='helbred'){S.life=Math.min(S.max,S.life+ALKT.helbred.liv);ring(p.x,p.y-26,o.c,46)}
- else{B[k]=ALKT[k].sek;ring(p.x,p.y-26,o.c,46)}return true}
+ else{B[k]=f5Sek(k);ring(p.x,p.y-26,o.c,46)}return true}
 const alkX=k=>S.brew&&S.brew[k]>0?ALKT[k].x:1;
 // Skjoldet tager ét slag. Kaldes fra hurt, efter at usårlighed og blokering er prøvet.
 function alkSkjold(){const B=S.brew,p=S.p;if(!B||!(B.skjold>0))return false;B.skjold=0;p.inv=.9;pop(p.x,p.y-90,'Skjoldet tog det!',ALKO.skjold.c);ring(p.x,p.y-26,ALKO.skjold.c,52);burst(p.x,p.y-26,ALKO.skjold.c,10);snd(1300,500,.2,'square',.06);return true}
@@ -49,7 +49,7 @@ function alkTegn(){const B=S.brew,p=S.p;if(!B)return;for(const o of B.kast){g.sa
  if(B.fart>0&&Math.abs(p.vx)>60)for(let i=0;i<3;i++)limb(2.5,ALKO.fart.c,p.x-p.f*(20+i*5),p.y-12-i*13,p.x-p.f*(36+i*7),p.y-12-i*13);
  const b=S.boss;if(b&&b.stun>0&&b.st!=='dead')for(let i=0;i<4;i++){const a=(calm?0:T*4)+i*1.57;if(!F4.ikon(g,'stjerne',b.x+Math.cos(a)*30,b.y-BH(b)-14+Math.sin(a)*8,14))el(b.x+Math.cos(a)*30,b.y-BH(b)-14+Math.sin(a)*8,4,4,SUN)}}
 // Aktive virkninger vises under pauseknappen, adskilt fra Immun og Turbo i midten.
-function alkHud(){const B=S.brew;if(!B||S.mode!=='play')return;let y=62;for(const k of['skjold','skade','fart'])if(B[k]>0){const X=cssW-130;rr(X,y,120,18,8,'#3a1638d9');rr(X+2,y+2,Math.max(12,116*B[k]/ALKT[k].sek),14,6,ALKO[k].c);txt(ALKO[k].n,X+60,y+9.5,12,PAPER,INK);y+=22}}
+function alkHud(){const B=S.brew;if(!B||S.mode!=='play')return;let y=62;for(const k of['skjold','skade','fart'])if(B[k]>0){const X=cssW-130;rr(X,y,120,18,8,'#3a1638d9');rr(X+2,y+2,Math.max(12,116*B[k]/f5Sek(k)),14,6,ALKO[k].c);txt(ALKO[k].n,X+60,y+9.5,12,PAPER,INK);y+=22}}
 // Knapperne er rigtige knapper, så de virker med touch, mus og skærmlæser. De skrives kun om, når noget ændrer sig.
 let alkSig='';
 function alkUI(){const e=$('brew'),B=S.brew,vis=!!B&&(S.mode==='play'||S.mode==='pause'),sig=vis?JSON.stringify([B.s,alkLåst()]):'';if(sig===alkSig)return;alkSig=sig;e.hidden=!vis;if(!vis)return;

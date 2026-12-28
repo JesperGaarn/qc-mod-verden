@@ -1,4 +1,7 @@
 EN={
+"Bosser giver nu en kuffert med værktøj, og nogle gange udrustning. Der er et trofæ for hver boss":"Bosses now drop a case of tools, and sometimes equipment. There is a trophy for every boss",
+"Karakter: få erfaring, lær talenter, og bær hele sæt for ekstra bonus":"Character: gain experience, learn talents and wear full sets for extra bonuses",
+"Nye missioner hver dag og hver uge":"New missions every day and every week",
 "Ny tegning af det hele: din figur, alle bosser og Banditten bevæger sig nu rigtigt":"Everything is redrawn: your character, all bosses and the Bandit now move properly",
 "Rustning, våben, hatte, dragter, vinger, auraer, spor og kæledyr kan ses på figuren i alle bevægelser":"Armour, weapons, hats, outfits, wings, auras, trails and pets show on your character in every move",
 "Alkymisten: bryg eliksirer af dit udstyr, og tag to forskellige med. Hver kan bruges én gang pr. bane":"The Alchemist: brew potions from your gear and bring two different ones. Each can be used once per level",

@@ -16,7 +16,7 @@ if(!window.ARENA){
  const B=A.bosser={tang:[0,'Tang','throwT reachT'],bo:[1,'Lasse Bo','fartT ballT mosleT'],jul:[2,'Julian','flatT lobT'],jari:[3,'Jari','spinT tagT'],palle:[4,'Palle','jokeT'],luther:[5,'Luther','wineT champT'],lasse:[6,'Lasse','sighT rideT'],morten:[7,'Stagis','cashT carT'],jorgen:[8,'Jørgen','junkT'],jhh:[9,'Jan','yellT tagT'],piet:[10,'Piet','sheetT rainT'],kasper:[11,'Kasper','carT beerT yellT'],tl:[13,'Team Lead','taskT meetT coffeeT rushT mailT'],gl:[14,'Group Lead','kpiT budgetT shieldT rushT waveT'],amr:[15,'AMR','stopT earT glassT checkT whistleT'],tr:[16,'TR','bookT voteT pauseT rushT strikeT']};
  const ANG={throwT:'Kast',reachT:'Arm'},alle=()=>[...B[o.boss][2].split(' '),'crouch'];
  const o=A.opt={boss:B[Q.get('boss')]?Q.get('boss'):'tang',scene:Q.get('scene')||'arena',angreb:Q.get('angreb')||'auto',udstyr:Q.get('udstyr')||'intet',dragt:Q.get('dragt')||'nd',vred:Q.get('vred')==='1',usaarlig:Q.get('usaarlig')==='1',felter:Q.get('felter')==='1',figur:Q.get('figur')||'ny'};
- F4.on=o.figur==='ny';A.ready=fetch('kontrakt.json').then(r=>r.json()).then(k=>F4.load(k.player,k)).then(()=>{A.klar=true});
+ window.QCF5=0;/* sætbonus og talenter er slået fra her, så kampen kan sammenlignes med den udgivne */F4.on=o.figur==='ny';A.ready=fetch('kontrakt.json').then(r=>r.json()).then(k=>F4.load(k.player,k)).then(()=>{A.klar=true});
  let base=null,turn=0,loopRun=0;
  // Minibossen sættes ind med de samme tal som i spillet. Alt andet klarer spillets egen miniStep.
  const nyMini=S=>{S.mini={x:base.a+330,y:-330,vy:0,vx:0,st:'enter',t:0,f:-1,hp:13,max:13,hurt:0,run:0}};
