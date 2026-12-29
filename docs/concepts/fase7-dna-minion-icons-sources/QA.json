@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-29",
+  "source_description": "Original ImageGen 3x2 atlas; no reused or externally sourced illustrations",
+  "source_sha256": "191c92382f2887c5b7155024af05306b3c02b7c702826cccb6fe50f74eae674c",
+  "source_dimensions": [
+    1536,
+    1024
+  ],
+  "source_split_x": [
+    497,
+    1045
+  ],
+  "source_split_y": 514,
+  "processing": "Clear alpha <=20, normalize alpha >=250 to opaque; trim alpha, scale Lanczos; clear final alpha <=5; center at 512x512. No composited backgrounds. DNA constrained to circle-safe radial envelope.",
+  "icons": [
+    {
+      "id": "dna_combat_precision",
+      "filename": "dna_combat_precision.png",
+      "en": "Precision Check",
+      "da": "Præcisionsmåling",
+      "motif": "Open metallic measuring brackets and centered amber target",
+      "source_crop_xyxy": [
+        0,
+        0,
+        497,
+        514
+      ],
+      "source_alpha_bbox_local": [
+        31,
+        23,
+        481,
+        488
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        57,
+        51,
+        454,
+        461
+      ],
+      "content_size": [
+        397,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        57,
+        51,
+        58,
+        51
+      ],
+      "alpha_zero_fraction": 0.62496,
+      "alpha_opaque_fraction": 0.3436,
+      "radial_extent_px": 206.59,
+      "circle_alpha_mass_loss_percent": {
+        "26": 0.0,
+        "27": 0.0,
+        "36": 0.0
+      },
+      "sha256": "635a86fde3addbd5ac86073bdd3f4a46cc8e1db2d23323f190d9ff3fb584ce1e",
+      "git_blob_sha1": "996cc0e3630e7c5b6564f83ad598371e50f6f6b5",
+      "bytes": 118306,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "dna_guard_ward",
+      "filename": "dna_guard_ward.png",
+      "en": "Safety Barrier",
+      "da": "Sikkerhedsbarriere",
+      "motif": "Three horizontal cyan barrier panels between hazard-striped posts",
+      "source_crop_xyxy": [
+        497,
+        0,
+        1045,
+        514
+      ],
+      "source_alpha_bbox_local": [
+        21,
+        101,
+        521,
+        417
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        51,
+        126,
+        461,
+        385
+      ],
+      "content_size": [
+        410,
+        259
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        51,
+        126,
+        51,
+        127
+      ],
+      "alpha_zero_fraction": 0.67374,
+      "alpha_opaque_fraction": 0.30976,
+      "radial_extent_px": 238.56,
+      "circle_alpha_mass_loss_percent": {
+        "26": 0.0647,
+        "27": 0.0667,
+        "36": 0.0225
+      },
+      "sha256": "be1fbe66aa95402a906546d451d05cc5bcff11f0879a4a766519beac89610fc6",
+      "git_blob_sha1": "42f0e6a2d1a1ac33ba6c715d3a6e005a6aabab9a",
+      "bytes": 110773,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "dna_collect_reclaim",
+      "filename": "dna_collect_reclaim.png",
+      "en": "Material Recovery",
+      "da": "Materialeredning",
+      "motif": "Silver wrench in gold recovery cradle with green arrow",
+      "source_crop_xyxy": [
+        1045,
+        0,
+        1536,
+        514
+      ],
+      "source_alpha_bbox_local": [
+        33,
+        25,
+        441,
+        488
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        75,
+        51,
+        436,
+        461
+      ],
+      "content_size": [
+        361,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        75,
+        51,
+        76,
+        51
+      ],
+      "alpha_zero_fraction": 0.64644,
+      "alpha_opaque_fraction": 0.33402,
+      "radial_extent_px": 229.36,
+      "circle_alpha_mass_loss_percent": {
+        "26": 0.0649,
+        "27": 0.0525,
+        "36": 0.0043
+      },
+      "sha256": "f4320cd2b7c2f1558213cc3bfd4e84462a3c46150dc81270688a0cb2b53f5d78",
+      "git_blob_sha1": "98f2022992089148fcd262ddc0ec6e198a74536d",
+      "bytes": 134230,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "minion_striker",
+      "filename": "minion_striker.png",
+      "en": "Striker",
+      "da": "Angriber",
+      "motif": "Angular golden lightning bolt",
+      "source_crop_xyxy": [
+        0,
+        514,
+        497,
+        1024
+      ],
+      "source_alpha_bbox_local": [
+        91,
+        37,
+        441,
+        485
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        96,
+        51,
+        416,
+        461
+      ],
+      "content_size": [
+        320,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        96,
+        51,
+        96,
+        51
+      ],
+      "alpha_zero_fraction": 0.72689,
+      "alpha_opaque_fraction": 0.25803,
+      "radial_extent_px": 247.38,
+      "circle_alpha_mass_loss_percent": null,
+      "sha256": "48cd7f270f1b3957db599e7f7abcf2b682ac4efefb0d121d0a7cb65bd439e90a",
+      "git_blob_sha1": "68c8b1e2593c2124510f00b62a3b6c2900f5025b",
+      "bytes": 94328,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "minion_guardian",
+      "filename": "minion_guardian.png",
+      "en": "Guardian",
+      "da": "Vagt",
+      "motif": "Blue pointed shield with white chevron",
+      "source_crop_xyxy": [
+        497,
+        514,
+        1045,
+        1024
+      ],
+      "source_alpha_bbox_local": [
+        62,
+        26,
+        478,
+        494
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        74,
+        51,
+        438,
+        461
+      ],
+      "content_size": [
+        364,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        74,
+        51,
+        74,
+        51
+      ],
+      "alpha_zero_fraction": 0.57875,
+      "alpha_opaque_fraction": 0.40893,
+      "radial_extent_px": 231.31,
+      "circle_alpha_mass_loss_percent": null,
+      "sha256": "3164c8dbceda637131a4eccb25935e5c5da54f5c69a148c6ea1152fae87211bf",
+      "git_blob_sha1": "aa80ce7c70c9c81d957b72839d6b702dd93332b3",
+      "bytes": 147625,
+      "technical_checks": "PASS"
+    },
+    {
+      "id": "minion_scout",
+      "filename": "minion_scout.png",
+      "en": "Scout",
+      "da": "Spejder",
+      "motif": "Round brass compass with red-white needle",
+      "source_crop_xyxy": [
+        1045,
+        514,
+        1536,
+        1024
+      ],
+      "source_alpha_bbox_local": [
+        31,
+        18,
+        436,
+        484
+      ],
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox_xyxy": [
+        78,
+        51,
+        434,
+        461
+      ],
+      "content_size": [
+        356,
+        410
+      ],
+      "content_max_dimension_ratio": 0.8008,
+      "margins_ltrb": [
+        78,
+        51,
+        78,
+        51
+      ],
+      "alpha_zero_fraction": 0.59332,
+      "alpha_opaque_fraction": 0.3937,
+      "radial_extent_px": 205.59,
+      "circle_alpha_mass_loss_percent": null,
+      "sha256": "c00b605c7ee011284f0bcd9b4a0b46a152f1887b628da6b6c2aa6823e144d1a3",
+      "git_blob_sha1": "273dde480ad214d5a6654b956e87659a730a92b5",
+      "bytes": 167112,
+      "technical_checks": "PASS"
+    }
+  ],
+  "runtime": "NOT TESTED (art handoff only)",
+  "contact_sheet": {
+    "filename": "CONTACT-SHEET.png",
+    "sha256": "494e7f8ce9281109331de4bb9a22180fac343ebf3a85bcc8acff296db04adb60",
+    "git_blob_sha1": "d8f6b52d2a66abaa72b36dbe6e74503f8fe6988b",
+    "native_preview_sizes_px": [
+      26,
+      27,
+      36
+    ],
+    "backgrounds": [
+      "#17212b",
+      "#f6f1e4"
+    ],
+    "circle_method": "8x supersampled circular alpha mask; report alpha mass removed at 26,27,36",
+    "grayscale_shape_check": "DNA 27px; minion 26px"
+  },
+  "manual_visual_review": {
+    "status": "PASS (contact sheet, not in-game)",
+    "observations": [
+      "All six motifs recognizable at 26/27/36 px on dark and light backgrounds.",
+      "Measuring sight and compass distinct in silhouette: open squared bracket versus enclosed round dial.",
+      "Barrier and shield distinct in silhouette: wide horizontal posts and panels versus pointed shield.",
+      "Reclaim wrench remains recognizable; green arrow is secondary at 26px.",
+      "No baked text, logo or rarity frame."
+    ],
+    "limitations": "No physical mobile or integrated UI/runtime test; preview is an offline raster simulation."
+  }
+}
